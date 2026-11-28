@@ -11,6 +11,7 @@ public class MiniBossAnimationController : MonoBehaviour
     [SerializeField] private string jumpPrepareTriggerName = "Jump Prepare";
     [SerializeField] private string jumpTriggerName = "Jump";
     [SerializeField] private string jumpLandingTriggerName = "Jump Landing";
+    [SerializeField] private string deathPrepareTriggerName = "Death Prepare";
     [SerializeField] private string deathTriggerName = "Death";
 
     private Animator animator;
@@ -33,6 +34,7 @@ public class MiniBossAnimationController : MonoBehaviour
         miniBossAI.JumpPrepareAnimation += PrepareJumpTrigger;
         miniBossAI.JumpAnimation += JumpTrigger;
         miniBossAI.JumpLandingAnimation += LandingJumpTrigger;
+        miniBossAI.DeathPrepareAnimation += DeathPrepareTrigger;
         miniBossAI.DeathAnimation += DeathTrigger;
     }
 
@@ -47,6 +49,7 @@ public class MiniBossAnimationController : MonoBehaviour
         miniBossAI.JumpPrepareAnimation -= PrepareJumpTrigger;
         miniBossAI.JumpAnimation -= JumpTrigger;
         miniBossAI.JumpLandingAnimation -= LandingJumpTrigger;
+        miniBossAI.DeathPrepareAnimation -= DeathPrepareTrigger;
         miniBossAI.DeathAnimation -= DeathTrigger;
     }
 
@@ -104,6 +107,12 @@ public class MiniBossAnimationController : MonoBehaviour
         animator.SetTrigger(jumpLandingTriggerName);
     }
 
+    private void DeathPrepareTrigger()
+    {
+        ResetAllTriggers();
+        animator.SetTrigger(deathPrepareTriggerName);
+    }
+
     private void DeathTrigger()
     {
         ResetAllTriggers();
@@ -121,6 +130,7 @@ public class MiniBossAnimationController : MonoBehaviour
         if (HasTrigger(jumpPrepareTriggerName)) animator.ResetTrigger(jumpPrepareTriggerName);
         if (HasTrigger(jumpTriggerName)) animator.ResetTrigger(jumpTriggerName);
         if (HasTrigger(jumpLandingTriggerName)) animator.ResetTrigger(jumpLandingTriggerName);
+        if (HasTrigger(deathPrepareTriggerName)) animator.ResetTrigger(deathPrepareTriggerName);
         if (HasTrigger(deathTriggerName)) animator.ResetTrigger(deathTriggerName);
     }
 

@@ -106,6 +106,8 @@ GameObject:
   - component: {fileID: 1221743611248709618}
   - component: {fileID: 4343450151138682763}
   - component: {fileID: -6035772600701282668}
+  - component: {fileID: 9082822878567999052}
+  - component: {fileID: 6104891395322752858}
   m_Layer: 0
   m_Name: MiniBossEnemy2D
   m_TagString: Untagged
@@ -131,6 +133,7 @@ Transform:
   - {fileID: 4377583167175872901}
   - {fileID: 4577101107620095615}
   - {fileID: 5166392367738128907}
+  - {fileID: 1511036873813235860}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &651916921045394371
@@ -290,6 +293,7 @@ MonoBehaviour:
   introTime: 2
   minIdleTime: 1
   maxIdleTime: 1.7
+  deathSmokeSpawn: {fileID: 1511036873813235860}
   attackDamage: 1
   attackRadius: 3
   attackRange: 4
@@ -412,6 +416,82 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::XpDropEnemy
   xp: {fileID: 11400000, guid: 9176ec461dd75c942ba53da31aadde20, type: 2}
   key: {fileID: 11400000, guid: 5d24b0409a64e1d40b95701b59fb5f8b, type: 2}
+--- !u!95 &9082822878567999052
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1798289926387313172}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 9d223f7dc35e41d41951517f8fc9c7f9, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &6104891395322752858
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1798289926387313172}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e39707d127a5cb41b8a0706296abf87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniBossAnimationController
+  idleTriggerName: Idle
+  introTriggerName: Intro
+  attackPrepareTriggerName: Prepare Attack
+  attackTriggerName: Attack
+  attackRecoverTriggerName: Recover Attack
+  heavyAttackTriggerName: Heavy Attack
+  jumpPrepareTriggerName: Jump Prepare
+  jumpTriggerName: Jump
+  jumpLandingTriggerName: Jump Landing
+  deathPrepareTriggerName: Death Prepare
+  deathTriggerName: Death
+--- !u!1 &3042129907573400800
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1511036873813235860}
+  m_Layer: 0
+  m_Name: SmokeSpawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1511036873813235860
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3042129907573400800}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.83, y: -1.36, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6572285903614451381}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4185391795003541766
 GameObject:
   m_ObjectHideFlags: 0

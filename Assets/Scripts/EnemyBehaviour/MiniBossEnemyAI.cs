@@ -15,6 +15,7 @@ public class MiniBossEnemyAI : BossAI
     [SerializeField] private float introTime = 2f;
     [SerializeField] private float minIdleTime = 1f;
     [SerializeField] private float maxIdleTime = 1.7f;
+    [SerializeField] private Transform deathSmokeSpawn;
 
     [Header("Attack:")]
     [SerializeField] private int attackDamage = 10;
@@ -72,6 +73,7 @@ public class MiniBossEnemyAI : BossAI
     public event Action JumpPrepareAnimation;
     public event Action JumpAnimation;
     public event Action JumpLandingAnimation;
+    public event Action DeathPrepareAnimation;
     public event Action DeathAnimation;
 
     private BOSS_STATE lastAttackState;
@@ -678,11 +680,40 @@ public class MiniBossEnemyAI : BossAI
     private void ToDead()
     {
         isDead = true;
-        //gameObject.SetActive(false);
+        StopAllCoroutines();
+        FlashColor();
+        StartCoroutine(DeathSequence());
         GetComponent<Collider2D>().enabled = false;
         bossArea.DisableDoors();
         // SONIDO ---------> Death //
+        DeathPrepareAnimation?.Invoke();
+    }
+
+    // Seqüencia de muerte del mini boss
+    private IEnumerator DeathSequence()
+    {
+        if (!GroundBeneath())
+        {
+            yield return new WaitUntil(() => GroundBeneath());
+        }
+
+        yield return new WaitForSeconds(1f);
+
+        ParticleManager.SpawnParticles("MiniBossDeathPreparation", transform.position, Quaternion.identity);
+
+        yield return new WaitForSeconds(3f);
+
+        yield return new WaitForSeconds(1f);
+
+        ParticleManager.SpawnParticles("MiniBossDeathExplosion", transform.position, Quaternion.identity);
+
         DeathAnimation?.Invoke();
+    }
+
+    // Instancia las particulas de despues de la muerte del mini boss
+    private void SpawnDeathSmoke()
+    {
+        ParticleManager.SpawnParticles("MiniBossDeathSmoke", deathSmokeSpawn.position, Quaternion.identity);
     }
 
     // Como reacciona el enemigo al recibir daño
