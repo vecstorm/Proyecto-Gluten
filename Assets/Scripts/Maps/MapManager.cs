@@ -1,12 +1,11 @@
 using UnityEngine;
-using System.Linq;
 
 public class MapManager : MonoBehaviour
 {
     [Header("Configuración MapCanva")]
     [SerializeField] private GameObject MapCanva;
 
-    // Array de escenas, lo creamos para poner el ID más alto  de las imagenes
+    // Array de escenas, lo creamos para poner el ID más alto de las imagenes
     private bool[] unlockedZones;
 
     private MapZoneImage[] mapZoneImages;
@@ -23,6 +22,7 @@ public class MapManager : MonoBehaviour
             {
                 Destroy(MapCanva);
             }
+
             Destroy(gameObject);
             return;
         }
@@ -50,6 +50,7 @@ public class MapManager : MonoBehaviour
             DontDestroyOnLoad(MapCanva);
 
             RectTransform rect = MapCanva.GetComponent<RectTransform>();
+
             if (rect != null && rect.localScale == Vector3.zero)
             {
                 rect.localScale = Vector3.one;
@@ -155,11 +156,9 @@ public class MapManager : MonoBehaviour
     // OPCIONAL: Esta función sirve para abrir o cerrar el mapa
     public void HabilityMap()
     {
-        // Con esta funcíón podemos habilitar o desabiliatr el mapaa pero tiene que llamarlo
         if (MapCanva != null)
         {
             MapCanva.SetActive(!MapCanva.activeSelf);
         }
-
     }
 }
