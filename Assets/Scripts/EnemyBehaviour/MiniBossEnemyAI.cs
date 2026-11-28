@@ -63,6 +63,17 @@ public class MiniBossEnemyAI : BossAI
     [SerializeField][Range(0f, 1f)] private float attackMovementDurationMultiplier = 0.2f;
     [SerializeField][Range(-1f, 0f)] private float jumpDurationMultiplier = -0.4f;
 
+    public event Action IdleAnimation;
+    public event Action IntroAnimation;
+    public event Action AttackPrepareAnimation;
+    public event Action AttackAnimation;
+    public event Action AttackRecoverAnimation;
+    public event Action HeavyAttackAnimation;
+    public event Action JumpPrepareAnimation;
+    public event Action JumpAnimation;
+    public event Action JumpLandingAnimation;
+    public event Action DeathAnimation;
+
     private BOSS_STATE lastAttackState;
 
     private int multiAttackCount = 0;
@@ -80,6 +91,8 @@ public class MiniBossEnemyAI : BossAI
 
     private bool alreadyJumpAttacking = false;
     private bool alreadyMultiJumpAttacking = false;
+
+    private bool startedIntro = false;
 
     private bool waitingToAct = false;
 
@@ -124,6 +137,8 @@ public class MiniBossEnemyAI : BossAI
 
     private void FixedUpdate()
     {
+        if (isDead) return;
+
         if (!bossActive)
         {
             state = defaultState;
@@ -190,6 +205,13 @@ public class MiniBossEnemyAI : BossAI
     // Comportamiento en estado INTRO
     private void OnIntro()
     {
+        if (!startedIntro)
+        {
+            startedIntro = true;
+
+            IntroAnimation?.Invoke();
+        }
+
         timer += Time.fixedDeltaTime;
 
         if (timer >= introTime)
@@ -284,6 +306,7 @@ public class MiniBossEnemyAI : BossAI
 
             ParticleManager.SpawnParticlesOnSurface("MiniBossJumpDust", transform.position, Vector3.down, groundLayer);
             // SONIDO ---------> Jump Land //
+            JumpLandingAnimation?.Invoke();
 
             if (alreadyMultiJumpAttacking)
             {
@@ -322,6 +345,7 @@ public class MiniBossEnemyAI : BossAI
     // Comportamiento de transición a PREPARING_JUMP
     private void ToPreparingJump()
     {
+        JumpPrepareAnimation?.Invoke();
         state = BOSS_STATE.PREPARING_JUMP;
     }
 
@@ -330,8 +354,9 @@ public class MiniBossEnemyAI : BossAI
     {
         ParticleManager.SpawnParticlesOnSurface("LandingSmoke", transform.position, Vector3.down, groundLayer, 5f);
         // SONIDO ---------> Jump TakeOff //
+        JumpAnimation?.Invoke();
 
-        transform.localScale = originalScale;
+        //transform.localScale = originalScale;
 
         jumpStartPosition = transform.position;
         jumpLandingPosition = new Vector3(targetTransform.position.x, transform.position.y, transform.position.z);
@@ -462,8 +487,11 @@ public class MiniBossEnemyAI : BossAI
         alreadyAttacking = true;
         rb.AddForce(-transform.right * attackAnticipationForce, ForceMode2D.Impulse);
         // SONIDO ---------> Attack Prepare //
+        AttackPrepareAnimation?.Invoke();
 
         yield return new WaitForSeconds(StatWithMultiplier(attackDelay, delayMultiplier));
+
+        AttackAnimation?.Invoke();
 
         attackHitboxActive = true;
 
@@ -475,6 +503,8 @@ public class MiniBossEnemyAI : BossAI
         hitTargets.Clear();
 
         yield return new WaitForSeconds(StatWithMultiplier(attackMovementDuration, attackMovementDurationMultiplier));
+
+        AttackRecoverAnimation?.Invoke();
 
         rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, 0f);
 
@@ -524,7 +554,7 @@ public class MiniBossEnemyAI : BossAI
     {
         alreadyJumpAttacking = true;
 
-        transform.localScale = new Vector3(originalScale.x, originalScale.y - 0.2f, originalScale.z);
+        //transform.localScale = new Vector3(originalScale.x, originalScale.y - 0.2f, originalScale.z);
 
         // SONIDO ---------> Jump Prepare //
 
@@ -648,9 +678,11 @@ public class MiniBossEnemyAI : BossAI
     private void ToDead()
     {
         isDead = true;
-        gameObject.SetActive(false);
+        //gameObject.SetActive(false);
+        GetComponent<Collider2D>().enabled = false;
         bossArea.DisableDoors();
         // SONIDO ---------> Death //
+        DeathAnimation?.Invoke();
     }
 
     // Como reacciona el enemigo al recibir daño
@@ -691,6 +723,9 @@ public class MiniBossEnemyAI : BossAI
         alreadyJumpAttacking = false;
         alreadyMultiJumpAttacking = false;
         waitingToAct = false;
+        startedIntro = false;
+
+        IdleAnimation?.Invoke();
 
         ResetColor();
         localMovement = Vector3.zero;

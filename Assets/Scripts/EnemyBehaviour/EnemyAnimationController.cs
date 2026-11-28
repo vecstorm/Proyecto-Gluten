@@ -10,7 +10,6 @@ public class EnemyAnimationController : MonoBehaviour
     [SerializeField] private string stunTriggerName = "Stun";
     [SerializeField] private string retreatTriggerName = "Retreat";
     [SerializeField] private string deathTriggerName = "Death";
-    [SerializeField] private bool controller = false;
 
     private Animator animator;
     private TroopAI troopAI;
