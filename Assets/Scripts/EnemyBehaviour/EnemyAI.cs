@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -29,6 +30,8 @@ public abstract class EnemyAI : MonoBehaviour
     protected Rigidbody2D rb;
     protected CharacterStats characterStats;
     protected readonly HashSet<IDamageable> hitTargets = new HashSet<IDamageable>();
+
+    public event Action EnemyDied;
 
     private SpriteRenderer spriteRenderer;
     protected Material material;
@@ -141,6 +144,11 @@ public abstract class EnemyAI : MonoBehaviour
     public void SetTargetTransform(Transform newTargetTransform)
     {
         targetTransform = newTargetTransform;
+    }
+
+    protected void InvokeEnemyDeath()
+    {
+        EnemyDied?.Invoke();
     }
 
     public abstract void ResetEnemy();

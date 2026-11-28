@@ -463,6 +463,8 @@ public class MeleeEnemyAI : TroopAI
         state = ENEMY_STATE.DEAD;
         localMovement = Vector3.zero;
 
+        InvokeEnemyDeath();
+
         InvokeAnimationTrigger(ENEMY_STATE.DEAD);
         // SONIDO ---------> Death //
     }

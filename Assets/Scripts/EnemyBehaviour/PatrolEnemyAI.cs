@@ -110,6 +110,7 @@ public class PatrolEnemyAI : TroopAI
 
         // SONIDO ---------> Death //
 
+        InvokeEnemyDeath();
         isDead = true;
         state = ENEMY_STATE.DEAD;
         hitbox.enabled = false;

@@ -409,6 +409,7 @@ public class ProjectileEnemyAI : TroopAI
         isDead = true;
         state = ENEMY_STATE.DEAD;
         hitbox.enabled = false;
+        InvokeEnemyDeath();
         InvokeAnimationTrigger(ENEMY_STATE.DEAD);
     }
 

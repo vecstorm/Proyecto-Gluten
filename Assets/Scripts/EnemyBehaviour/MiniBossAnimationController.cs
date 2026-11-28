@@ -7,7 +7,9 @@ public class MiniBossAnimationController : MonoBehaviour
     [SerializeField] private string attackPrepareTriggerName = "Prepare Attack";
     [SerializeField] private string attackTriggerName = "Attack";
     [SerializeField] private string attackRecoverTriggerName = "Recover Attack";
+    [SerializeField] private string heavyAttackPrepareTriggerName = "Heavy Attack Prepare";
     [SerializeField] private string heavyAttackTriggerName = "Heavy Attack";
+    [SerializeField] private string heavyAttackRecoverTriggerName = "Heavy Attack Recover";
     [SerializeField] private string jumpPrepareTriggerName = "Jump Prepare";
     [SerializeField] private string jumpTriggerName = "Jump";
     [SerializeField] private string jumpLandingTriggerName = "Jump Landing";
@@ -30,7 +32,9 @@ public class MiniBossAnimationController : MonoBehaviour
         miniBossAI.AttackPrepareAnimation += PrepareAttackTrigger;
         miniBossAI.AttackAnimation += AttackTrigger;
         miniBossAI.AttackRecoverAnimation += RecoverAttackTrigger;
+        miniBossAI.HeavyAttackPrepareAnimation += HeavyAttackPrepareTrigger;
         miniBossAI.HeavyAttackAnimation += HeavyAttackTrigger;
+        miniBossAI.HeavyAttackRecoverAnimation += HeavyAttackRecoverTrigger;
         miniBossAI.JumpPrepareAnimation += PrepareJumpTrigger;
         miniBossAI.JumpAnimation += JumpTrigger;
         miniBossAI.JumpLandingAnimation += LandingJumpTrigger;
@@ -45,7 +49,9 @@ public class MiniBossAnimationController : MonoBehaviour
         miniBossAI.AttackPrepareAnimation -= PrepareAttackTrigger;
         miniBossAI.AttackAnimation -= AttackTrigger;
         miniBossAI.AttackRecoverAnimation -= RecoverAttackTrigger;
+        miniBossAI.HeavyAttackPrepareAnimation -= HeavyAttackPrepareTrigger;
         miniBossAI.HeavyAttackAnimation -= HeavyAttackTrigger;
+        miniBossAI.HeavyAttackRecoverAnimation -= HeavyAttackRecoverTrigger;
         miniBossAI.JumpPrepareAnimation -= PrepareJumpTrigger;
         miniBossAI.JumpAnimation -= JumpTrigger;
         miniBossAI.JumpLandingAnimation -= LandingJumpTrigger;
@@ -83,10 +89,22 @@ public class MiniBossAnimationController : MonoBehaviour
         animator.SetTrigger(attackRecoverTriggerName);
     }
 
+    private void HeavyAttackPrepareTrigger()
+    {
+        ResetAllTriggers();
+        animator.SetTrigger(heavyAttackPrepareTriggerName);
+    }
+
     private void HeavyAttackTrigger()
     {
         ResetAllTriggers();
         animator.SetTrigger(heavyAttackTriggerName);
+    }
+
+    private void HeavyAttackRecoverTrigger()
+    {
+        ResetAllTriggers();
+        animator.SetTrigger(heavyAttackRecoverTriggerName);
     }
 
     private void PrepareJumpTrigger()
@@ -126,7 +144,9 @@ public class MiniBossAnimationController : MonoBehaviour
         if (HasTrigger(attackPrepareTriggerName)) animator.ResetTrigger(attackPrepareTriggerName);
         if (HasTrigger(attackTriggerName)) animator.ResetTrigger(attackTriggerName);
         if (HasTrigger(attackRecoverTriggerName)) animator.ResetTrigger(attackRecoverTriggerName);
+        if (HasTrigger(heavyAttackPrepareTriggerName)) animator.ResetTrigger(heavyAttackPrepareTriggerName);
         if (HasTrigger(heavyAttackTriggerName)) animator.ResetTrigger(heavyAttackTriggerName);
+        if (HasTrigger(heavyAttackRecoverTriggerName)) animator.ResetTrigger(heavyAttackRecoverTriggerName);
         if (HasTrigger(jumpPrepareTriggerName)) animator.ResetTrigger(jumpPrepareTriggerName);
         if (HasTrigger(jumpTriggerName)) animator.ResetTrigger(jumpTriggerName);
         if (HasTrigger(jumpLandingTriggerName)) animator.ResetTrigger(jumpLandingTriggerName);

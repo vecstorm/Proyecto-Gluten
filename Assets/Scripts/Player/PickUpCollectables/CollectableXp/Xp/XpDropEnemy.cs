@@ -2,28 +2,28 @@ using UnityEngine;
 
 public class XpDropEnemy : MonoBehaviour
 {
-
     [SerializeField] private XpData xp;
 	[SerializeField] private KeyData key;
 
-    CharacterStats characterStats;
+    EnemyAI enemyAI;
+
 	private void Awake()
 	{
-		characterStats = GetComponent<CharacterStats>();
+        enemyAI = GetComponent<EnemyAI>();
 	}
 
 	private void OnEnable()
 	{
-		characterStats.OnDeath += DropXp;
+        enemyAI.EnemyDied += DropXp;
 	}
 
 	private void OnDisable()
 	{
-		characterStats.OnDeath -= DropXp;
+        enemyAI.EnemyDied -= DropXp;
 	}
+
 	public void DropXp()
     {
-		if (characterStats.Team != CombatTeam.Enemy) return;
         if (xp == null) return;
 
         GameObject xpObject = Instantiate(xp.xpPickUp, transform.position, Quaternion.identity);
@@ -38,6 +38,5 @@ public class XpDropEnemy : MonoBehaviour
         {
             collectableXp.SetValueXp(xp.xp);
         }
-
     }
 }

@@ -69,7 +69,9 @@ public class MiniBossEnemyAI : BossAI
     public event Action AttackPrepareAnimation;
     public event Action AttackAnimation;
     public event Action AttackRecoverAnimation;
+    public event Action HeavyAttackPrepareAnimation;
     public event Action HeavyAttackAnimation;
+    public event Action HeavyAttackRecoverAnimation;
     public event Action JumpPrepareAnimation;
     public event Action JumpAnimation;
     public event Action JumpLandingAnimation;
@@ -524,17 +526,19 @@ public class MiniBossEnemyAI : BossAI
     private IEnumerator HeavyAttackProcess()
     {
         alreadyHeavyAttacking = true;
-        transform.localScale = new Vector3(originalScale.x, originalScale.y + 0.2f, originalScale.z);
+        //transform.localScale = new Vector3(originalScale.x, originalScale.y + 0.2f, originalScale.z);
         // SONIDO ---------> Heavy Attack Prepare //
+        HeavyAttackPrepareAnimation?.Invoke();
 
         yield return new WaitForSeconds(StatWithMultiplier(heavyAttackDelay, delayMultiplier));
 
+        HeavyAttackAnimation?.Invoke();
         heavyAttackHitboxActive = true;
 
         // Limpia los objetivos del ataque anterior
         hitTargets.Clear();
 
-        transform.localScale = originalScale;
+        //transform.localScale = originalScale;
 
         StartCoroutine(SpawnSpikes());
 
@@ -542,6 +546,8 @@ public class MiniBossEnemyAI : BossAI
         // SONIDO ---------> Heavy Attack Impact //
 
         yield return new WaitForSeconds(StatWithMultiplier(heavyAttackRecoverDuration, recoverDurationMultiplier));
+
+        HeavyAttackRecoverAnimation?.Invoke();
 
         //Debug.Log("HEAVY ATTACK PROCESS ENDED");
 
@@ -704,6 +710,8 @@ public class MiniBossEnemyAI : BossAI
         yield return new WaitForSeconds(3f);
 
         yield return new WaitForSeconds(1f);
+
+        InvokeEnemyDeath();
 
         ParticleManager.SpawnParticles("MiniBossDeathExplosion", transform.position, Quaternion.identity);
 
