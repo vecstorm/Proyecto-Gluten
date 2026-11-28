@@ -1675,7 +1675,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneExit
   sceneExitId: 1
-  destinationIndex: 1
+  destinationIndex: 0
   destinationSceneExitId: 1
 --- !u!4 &154544409
 Transform:
@@ -10952,7 +10952,7 @@ Transform:
   - {fileID: 154544409}
   - {fileID: 1934903905}
   - {fileID: 1372361138}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1186399055}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &956628767
 PrefabInstance:
@@ -12895,7 +12895,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 951016879}
   m_Father: {fileID: 1110765912}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1187126278
@@ -23764,6 +23765,5 @@ SceneRoots:
   m_Roots:
   - {fileID: 587436312}
   - {fileID: 1110765912}
-  - {fileID: 951016879}
   - {fileID: 270344780}
   - {fileID: 617173075}

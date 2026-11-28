@@ -36590,8 +36590,16 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1755780057282232126, guid: 7bee0321503cc9647a36e1374d1c6c42, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1607615940}
   m_SourcePrefab: {fileID: 100100000, guid: 7bee0321503cc9647a36e1374d1c6c42, type: 3}
+--- !u!1 &761891482 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1755780057282232126, guid: 7bee0321503cc9647a36e1374d1c6c42, type: 3}
+  m_PrefabInstance: {fileID: 761891481}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &762422188
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -41130,6 +41138,7 @@ GameObject:
   m_Component:
   - component: {fileID: 850945362}
   - component: {fileID: 850945363}
+  - component: {fileID: 850945364}
   m_Layer: 0
   m_Name: ChangeSceneManager
   m_TagString: Untagged
@@ -41170,7 +41179,44 @@ MonoBehaviour:
   - Tutorial1
   - Tutorial2
   - Tutorial3
-  player: {fileID: 0}
+  - Ascensores_grandes
+  - BajoBodega
+  - Bodega
+  - Bodegas_pg
+  - Bridge
+  - Cloacas_1
+  - Cloacas_2
+  - Connection
+  - DobleAscensor
+  - DoubleJumpZone
+  - Escaleras_DJ
+  - Final_pg
+  - FinalBoss
+  - FirstBossZone
+  - Gancho1
+  - Gancho2
+  - Gancho_pg
+  - OpenField
+  - Pasillo_1
+  - Pasillo_2
+  - Pasillo_pg
+  - Subida
+  - Tower
+  - WallJumpSkill
+  player: {fileID: 761891482}
+--- !u!114 &850945364
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 850945361}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bd4adf983ebc8246b8a2cf41a8c7544, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DontDestroyInChange
+  uniqueID: 
 --- !u!1001 &856559720
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -77023,6 +77069,19 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3079317257263090006, guid: 7bee0321503cc9647a36e1374d1c6c42, type: 3}
   m_PrefabInstance: {fileID: 761891481}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1607615940
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 761891482}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bd4adf983ebc8246b8a2cf41a8c7544, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DontDestroyInChange
+  uniqueID: 
 --- !u!1001 &1608561717
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -86210,6 +86269,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1832116352}
+  - component: {fileID: 1832116353}
   m_Layer: 0
   m_Name: ///MANAGERS
   m_TagString: Untagged
@@ -86233,6 +86293,19 @@ Transform:
   - {fileID: 850945362}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1832116353
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1832116351}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bd4adf983ebc8246b8a2cf41a8c7544, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DontDestroyInChange
+  uniqueID: 
 --- !u!1001 &1832234433
 PrefabInstance:
   m_ObjectHideFlags: 0
