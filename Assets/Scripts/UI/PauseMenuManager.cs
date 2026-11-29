@@ -13,6 +13,8 @@ public class MenuPauseManager : MonoBehaviour
 
     [SerializeField] private GameObject imageToDisable;
 
+    [SerializeField] private GameObject optionsPanel;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -29,6 +31,9 @@ public class MenuPauseManager : MonoBehaviour
     private void Update()
     {
         if (SceneManager.GetActiveScene().name == "SceneMenus")
+            return;
+
+        if (optionsPanel != null && optionsPanel.activeInHierarchy)
             return;
 
         if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
