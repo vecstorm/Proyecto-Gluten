@@ -321,6 +321,22 @@ public class AudioController : MonoBehaviour
         return instance;
     }
 
+    private void PlayEvent3D(FMODUnity.EventReference eventReference, string parameterName, int action, Transform source)
+    {
+        if (source == null)
+            return;
+
+        FMOD.Studio.EventInstance instance =
+            FMODUnity.RuntimeManager.CreateInstance(eventReference);
+
+        instance.set3DAttributes(FMODUnity.RuntimeUtils.To3DAttributes(source));
+
+        instance.setParameterByName(parameterName, action);
+
+        instance.start();
+        instance.release();
+    }
+
     /// <summary>
     /// Detiene y libera una instancia de sonido.
     /// </summary>
@@ -389,33 +405,37 @@ public class AudioController : MonoBehaviour
 
     #region Enemies
 
-    public void PlayPatrolEnemy(PatrolEnemySFX action)
+    public void PlayPatrolEnemy(PatrolEnemySFX action, Transform source)
     {
-        PlayEvent(patrolEnemySFX, "PatrolEnemyActions", (int)action);
+        PlayEvent3D(patrolEnemySFX, "PatrolEnemyActions", (int)action, source);
     }
 
-    public void PlayMeleeEnemy(MeleeEnemySFX action)
+    public void PlayMeleeEnemy(MeleeEnemySFX action, Transform source)
     {
-        PlayEvent(meleeEnemySFX, "MeleeEnemyActions", (int)action);
+        PlayEvent3D(meleeEnemySFX, "MeleeEnemyActions", (int)action, source);
     }
 
-    public FMOD.Studio.EventInstance PlayFlyingEnemy(FlyingEnemySFX action)
+    public FMOD.Studio.EventInstance PlayFlyingEnemy(FlyingEnemySFX action, Transform source)
     {
         FMOD.Studio.EventInstance instance =
             FMODUnity.RuntimeManager.CreateInstance(flyingEnemySFX);
 
-        instance.setParameterByName("FlyingEnemyActions", (int)action);
+        instance.set3DAttributes(FMODUnity.RuntimeUtils.To3DAttributes(source));
+
+        instance.setParameterByName("FlyingEnemyActions", (int)action, source);
         instance.start();
 
         return instance;
     }
 
-    public FMOD.Studio.EventInstance PlayRangedEnemy(RangedEnemySFX action)
+    public FMOD.Studio.EventInstance PlayRangedEnemy(RangedEnemySFX action, Transform source)
     {
         FMOD.Studio.EventInstance instance =
             FMODUnity.RuntimeManager.CreateInstance(rangedEnemySFX);
 
-        instance.setParameterByName("RangedEnemyActions", (int)action);
+        instance.set3DAttributes(FMODUnity.RuntimeUtils.To3DAttributes(source));
+
+        instance.setParameterByName("RangedEnemyActions", (int)action, source);
         instance.start();
 
         return instance;
@@ -425,17 +445,19 @@ public class AudioController : MonoBehaviour
 
     #region Bosses
 
-    public void PlayMiniBoss(MiniBossSFX action)
+    public void PlayMiniBoss(MiniBossSFX action, Transform source)
     {
-        PlayEvent(miniBossSFX, "MiniBossActions", (int)action);
+        PlayEvent3D(miniBossSFX, "MiniBossActions", (int)action, source);
     }
 
-    public FMOD.Studio.EventInstance PlayFinalBoss(FinalBossSFX action)
+    public FMOD.Studio.EventInstance PlayFinalBoss(FinalBossSFX action, Transform source)
     {
         FMOD.Studio.EventInstance instance =
             FMODUnity.RuntimeManager.CreateInstance(finalBossSFX);
 
-        instance.setParameterByName("FinalBossActions", (int)action);
+        instance.set3DAttributes(FMODUnity.RuntimeUtils.To3DAttributes(source));
+
+        instance.setParameterByName("FinalBossActions", (int)action, source);
         instance.start();
 
         return instance;

@@ -421,7 +421,7 @@ public class MeleeEnemyAI : TroopAI
         timer = stunnedTimerDuration;
         stunnedIcon.SetActive(true);
 
-        AudioController.Instance.PlayMeleeEnemy(MeleeEnemySFX.Stun);
+        AudioController.Instance.PlayMeleeEnemy(MeleeEnemySFX.Stun, transform);
         InvokeAnimationTrigger(ENEMY_STATE.STUNNED);
 
         state = ENEMY_STATE.STUNNED;
@@ -448,7 +448,7 @@ public class MeleeEnemyAI : TroopAI
         localMovement = Vector3.zero;
 
         InvokeAnimationTrigger(ENEMY_STATE.DEAD);
-        AudioController.Instance.PlayMeleeEnemy(MeleeEnemySFX.Death);
+        AudioController.Instance.PlayMeleeEnemy(MeleeEnemySFX.Death, transform);
     }
 
     #endregion
@@ -462,12 +462,12 @@ public class MeleeEnemyAI : TroopAI
     {
         alreadyAttacking = true;
 
-        AudioController.Instance.PlayMeleeEnemy(MeleeEnemySFX.AttackPrepare);
+        AudioController.Instance.PlayMeleeEnemy(MeleeEnemySFX.AttackPrepare, transform);
         InvokeAnimationTrigger(ENEMY_STATE.ATTACK);
 
         yield return new WaitForSeconds(attackPreparationTime);
 
-        AudioController.Instance.PlayMeleeEnemy(MeleeEnemySFX.Attack);
+        AudioController.Instance.PlayMeleeEnemy(MeleeEnemySFX.Attack, transform);
 
         hitboxCreated = true;
 
@@ -581,7 +581,7 @@ public class MeleeEnemyAI : TroopAI
 
     private void DamageReaction()
     {
-        AudioController.Instance.PlayMeleeEnemy(MeleeEnemySFX.Hurt);
+        AudioController.Instance.PlayMeleeEnemy(MeleeEnemySFX.Hurt, transform);
         FlashColor();
         ToChasing();
     }

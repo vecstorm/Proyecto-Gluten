@@ -119,21 +119,21 @@ public class EnemyAnimationController : MonoBehaviour
 
     public void OnPatrolStep()
     {
-        AudioController.Instance.PlayPatrolEnemy(PatrolEnemySFX.Footstep);
+        AudioController.Instance.PlayPatrolEnemy(PatrolEnemySFX.Footstep, transform);
     }
 
     public void OnMeleeStep()
     {
-        AudioController.Instance.PlayMeleeEnemy(MeleeEnemySFX.Footstep);
+        AudioController.Instance.PlayMeleeEnemy(MeleeEnemySFX.Footstep, transform);
     }
 
     public void OnFlyingFlap()
     {
-        AudioController.Instance.PlayFlyingEnemy(FlyingEnemySFX.Flapping);
+        AudioController.Instance.PlayFlyingEnemy(FlyingEnemySFX.Flapping, transform);
     }
 
     public void OnRangedStep()
     {
-        AudioController.Instance.PlayRangedEnemy(RangedEnemySFX.Footstep);
+        AudioController.Instance.PlayRangedEnemy(RangedEnemySFX.Footstep, transform);
     }
 }

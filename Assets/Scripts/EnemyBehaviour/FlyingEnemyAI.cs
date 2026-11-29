@@ -286,7 +286,7 @@ public class FlyingEnemyAI : TroopAI
             projectileController.SetMovement(projectileSpeed, targetTransform.position);
             projectileController.SetContactDamage(projectileDamage);
 
-            AudioController.Instance.PlayFlyingEnemy(FlyingEnemySFX.Shoot);
+            AudioController.Instance.PlayFlyingEnemy(FlyingEnemySFX.Shoot, transform);
             ParticleManager.SpawnParticles("FlyingEnemyShot", transform.position, transform.right);
 
             InvokeAnimationTrigger(ENEMY_STATE.ATTACK);
@@ -315,7 +315,7 @@ public class FlyingEnemyAI : TroopAI
             if (!alreadyUnwrapped)
             {
                 alreadyUnwrapped = true;
-                AudioController.Instance.PlayFlyingEnemy(FlyingEnemySFX.Transform);
+                AudioController.Instance.PlayFlyingEnemy(FlyingEnemySFX.Transform, transform);
                 InvokeAnimationTrigger(ENEMY_STATE.RAMMING);
             }
         }
@@ -331,7 +331,7 @@ public class FlyingEnemyAI : TroopAI
             if (!isRamming)
             {
                 isRamming = true;
-                chargeInstance = AudioController.Instance.PlayFlyingEnemy(FlyingEnemySFX.Charge);
+                chargeInstance = AudioController.Instance.PlayFlyingEnemy(FlyingEnemySFX.Charge, transform);
             }
         }
         else
@@ -471,7 +471,7 @@ public class FlyingEnemyAI : TroopAI
         if (isRamming)
         {
             AudioController.Instance.StopSFX(ref chargeInstance);
-            AudioController.Instance.PlayFlyingEnemy(FlyingEnemySFX.Explode);
+            AudioController.Instance.PlayFlyingEnemy(FlyingEnemySFX.Explode, transform);
             ParticleManager.SpawnParticles("ExplosionEffect", transform.position, Quaternion.identity);
             gameObject.SetActive(false);
         }
@@ -479,7 +479,7 @@ public class FlyingEnemyAI : TroopAI
         {
             AudioController.Instance.StopSFX(ref chargeInstance);
             localMovement = new Vector3(rb.linearVelocity.x, -1f);
-            AudioController.Instance.PlayFlyingEnemy(FlyingEnemySFX.Death);
+            AudioController.Instance.PlayFlyingEnemy(FlyingEnemySFX.Death, transform);
             ParticleManager.SpawnParticles("DeathImpact", transform.position, Quaternion.identity);
             hitbox.enabled = false;
             rb.gravityScale = 3f;
@@ -764,7 +764,7 @@ public class FlyingEnemyAI : TroopAI
 
     private void DamageReaction()
     {
-        AudioController.Instance.PlayFlyingEnemy(FlyingEnemySFX.Hurt);
+        AudioController.Instance.PlayFlyingEnemy(FlyingEnemySFX.Hurt, transform);
         FlashColor();
     }
 

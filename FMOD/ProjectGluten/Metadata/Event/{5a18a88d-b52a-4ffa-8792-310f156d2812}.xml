@@ -5,7 +5,7 @@
 			<value>RangedEnemySFX</value>
 		</property>
 		<property name="outputFormat">
-			<value>1</value>
+			<value>2</value>
 		</property>
 		<relationship name="folder">
 			<destination>{5ec3e043-b02c-4287-b0df-83d477e427e5}</destination>
@@ -203,6 +203,7 @@
 	<object class="MixerBusEffectChain" id="{ce3f6dd8-efac-449d-8797-08b5ed7ec417}">
 		<relationship name="effects">
 			<destination>{966efb01-136d-4835-86f6-17e8fd254c18}</destination>
+			<destination>{32ae89c3-9c1e-4a38-88f9-23a24e16de14}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{0494ec1a-0123-4c38-aa41-4684f1157cba}" />
@@ -310,5 +311,16 @@
 	</object>
 	<object class="MixerBusPanner" id="{8b5f37dd-f01c-4d3b-8d83-ba8c7471e6fe}" />
 	<object class="MixerBusFader" id="{966efb01-136d-4835-86f6-17e8fd254c18}" />
+	<object class="SpatialiserEffect" id="{32ae89c3-9c1e-4a38-88f9-23a24e16de14}">
+		<property name="minimumDistance">
+			<value>0</value>
+		</property>
+		<property name="maximumDistance">
+			<value>10000</value>
+		</property>
+		<property name="extentMode">
+			<value>1</value>
+		</property>
+	</object>
 	<object class="MixerBusFader" id="{f3a51f6c-8fbb-46aa-aedb-c74f082f9eac}" />
 </objects>

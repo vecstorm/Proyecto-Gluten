@@ -281,7 +281,7 @@ public class MiniBossEnemyAI : BossAI
             alreadyJumpAttacking = false;
 
             ParticleManager.SpawnParticlesOnSurface("MiniBossJumpDust", transform.position, Vector3.down, groundLayer);
-            AudioController.Instance.PlayMiniBoss(MiniBossSFX.JumpLand);
+            AudioController.Instance.PlayMiniBoss(MiniBossSFX.JumpLand, transform);
 
             if (alreadyMultiJumpAttacking)
             {
@@ -327,7 +327,7 @@ public class MiniBossEnemyAI : BossAI
     private void ToJump()
     {
         ParticleManager.SpawnParticlesOnSurface("LandingSmoke", transform.position, Vector3.down, groundLayer, 5f);
-        AudioController.Instance.PlayMiniBoss(MiniBossSFX.JumpTakeoff);
+        AudioController.Instance.PlayMiniBoss(MiniBossSFX.JumpTakeoff, transform);
 
         transform.localScale = originalScale;
 
@@ -459,7 +459,7 @@ public class MiniBossEnemyAI : BossAI
     {
         alreadyAttacking = true;
         rb.AddForce(-transform.right * attackAnticipationForce, ForceMode2D.Impulse);
-        AudioController.Instance.PlayMiniBoss(MiniBossSFX.AttackPrepare);
+        AudioController.Instance.PlayMiniBoss(MiniBossSFX.AttackPrepare, transform);
 
         yield return new WaitForSeconds(StatWithMultiplier(attackDelay, delayMultiplier));
 
@@ -467,7 +467,7 @@ public class MiniBossEnemyAI : BossAI
 
         rb.linearVelocity = transform.right * attackMovementSpeed;
 
-        AudioController.Instance.PlayMiniBoss(MiniBossSFX.AttackSwing);
+        AudioController.Instance.PlayMiniBoss(MiniBossSFX.AttackSwing, transform);
 
         // Limpia los objetivos del ataque anterior
         hitTargets.Clear();
@@ -491,7 +491,7 @@ public class MiniBossEnemyAI : BossAI
     {
         alreadyHeavyAttacking = true;
         transform.localScale = new Vector3(originalScale.x, originalScale.y + 0.2f, originalScale.z);
-        AudioController.Instance.PlayMiniBoss(MiniBossSFX.HeavyAttackPrepare);
+        AudioController.Instance.PlayMiniBoss(MiniBossSFX.HeavyAttackPrepare, transform);
 
         yield return new WaitForSeconds(StatWithMultiplier(heavyAttackDelay, delayMultiplier));
 
@@ -505,7 +505,7 @@ public class MiniBossEnemyAI : BossAI
         StartCoroutine(SpawnSpikes());
 
         ParticleManager.SpawnParticlesOnSurface("MiniBossHeavyDust", transform.position, Vector3.down, groundLayer, 5f);
-        AudioController.Instance.PlayMiniBoss(MiniBossSFX.HeavyAttackImpact);
+        AudioController.Instance.PlayMiniBoss(MiniBossSFX.HeavyAttackImpact, transform);
 
         yield return new WaitForSeconds(StatWithMultiplier(heavyAttackRecoverDuration, recoverDurationMultiplier));
 
@@ -524,7 +524,7 @@ public class MiniBossEnemyAI : BossAI
 
         transform.localScale = new Vector3(originalScale.x, originalScale.y - 0.2f, originalScale.z);
 
-        AudioController.Instance.PlayMiniBoss(MiniBossSFX.JumpPrepare);
+        AudioController.Instance.PlayMiniBoss(MiniBossSFX.JumpPrepare, transform);
 
         yield return new WaitForSeconds(StatWithMultiplier(jumpPreparationTime, delayMultiplier));
 
@@ -562,7 +562,7 @@ public class MiniBossEnemyAI : BossAI
             spike.transform.localScale = new Vector3(scaleMultiplier, scaleMultiplier, scaleMultiplier);
 
             ParticleManager.SpawnParticlesOnSurface("SpikeSpawn", hit.point, Vector3.down, groundLayer);
-            AudioController.Instance.PlayMiniBoss(MiniBossSFX.SpikeSpawn);
+            AudioController.Instance.PlayMiniBoss(MiniBossSFX.SpikeSpawn, transform);
 
             spike.GetComponent<AutoDestroy>().SetLifeTime(spikeLifeTime);
             spike.GetComponent<SpikeController>().SetContactDamage(spikeDamage);
@@ -648,13 +648,13 @@ public class MiniBossEnemyAI : BossAI
         isDead = true;
         gameObject.SetActive(false);
         bossArea.DisableDoors();
-        AudioController.Instance.PlayMiniBoss(MiniBossSFX.Death);
+        AudioController.Instance.PlayMiniBoss(MiniBossSFX.Death, transform);
     }
 
     // Como reacciona el enemigo al recibir daño
     private void DamageReaction()
     {
-        AudioController.Instance.PlayMiniBoss(MiniBossSFX.Hurt);
+        AudioController.Instance.PlayMiniBoss(MiniBossSFX.Hurt, transform);
         FlashColor();
     }
 

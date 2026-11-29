@@ -132,9 +132,6 @@ public class PlayerController : MonoBehaviour
 
     [Header("Parry Visual")]
 
-    [Tooltip("Color del personaje mientras realiza un parry")]
-    [SerializeField] private Color parryColor = Color.cyan;
-
     /// <summary>
     /// Renderer del sprite del personaje.
     /// </summary>
@@ -250,12 +247,6 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (currentState == PlayerState.Dead)
-        {
-            playerMovement.StopMovement();
-            return;
-        }
-
         if (hurtTimer > 0f)
             hurtTimer -= Time.fixedDeltaTime;
 
@@ -601,7 +592,6 @@ public class PlayerController : MonoBehaviour
                 ParticleManager.SpawnParticles("PlayerParry", parryPoint.position, Quaternion.identity);
                 characterStats.BeginParry();
                 AudioController.Instance.PlayPlayerCombat(PlayerCombatSFX.ParryStart);
-                SetSpriteColor(parryColor);
 
                 break;
 
@@ -616,7 +606,6 @@ public class PlayerController : MonoBehaviour
 
             case PlayerState.Dead:
 
-                playerMovement.StopMovement();
                 playerMovement.RestoreGravity();
 
                 playerHook.CancelHook();
@@ -661,7 +650,6 @@ public class PlayerController : MonoBehaviour
             case PlayerState.Parry:
 
                 characterStats.EndParry();
-                RestoreSpriteColor();
 
                 break;
         }
@@ -1467,7 +1455,7 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private void Dead()
     {
-        playerMovement.StopMovement();
+        playerMovement.StopHorizontalMovement();
     }
 
     #endregion

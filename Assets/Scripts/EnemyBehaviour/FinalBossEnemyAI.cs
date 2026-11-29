@@ -330,8 +330,8 @@ public class FinalBossEnemyAI : BossAI
 
         ResetArmsOffset();
 
-        AudioController.Instance.PlayFinalBoss(FinalBossSFX.Stun);
-        AudioController.Instance.PlayFinalBoss(FinalBossSFX.ArmourBreak);
+        AudioController.Instance.PlayFinalBoss(FinalBossSFX.Stun, transform);
+        AudioController.Instance.PlayFinalBoss(FinalBossSFX.ArmourBreak, transform);
 
         rightArm.ResetHand();
         rightArm.SetColliderActive(false);
@@ -416,7 +416,7 @@ public class FinalBossEnemyAI : BossAI
     {
         isFollowing = true;
 
-        AudioController.Instance.PlayFinalBoss(FinalBossSFX.MoveArm);
+        AudioController.Instance.PlayFinalBoss(FinalBossSFX.MoveArm, transform);
 
         primaryBossHand.transform.Rotate(new Vector3(0, 0, 90));
         primaryBossHand.BeginSafeTime();
@@ -429,7 +429,7 @@ public class FinalBossEnemyAI : BossAI
 
         yield return new WaitForSeconds(slamDelay);
 
-        AudioController.Instance.PlayFinalBoss(FinalBossSFX.SlamSwing);
+        AudioController.Instance.PlayFinalBoss(FinalBossSFX.SlamSwing, transform);
 
         anticipation = 0;
 
@@ -440,7 +440,7 @@ public class FinalBossEnemyAI : BossAI
         yield return new WaitUntil(() => primaryBossHand.ArmCollided);
 
         ParticleManager.SpawnParticlesOnSurface("BossSlamDust", primaryBossHand.transform.position, Vector3.down, groundLayer);
-        AudioController.Instance.PlayFinalBoss(FinalBossSFX.SlamImpact);
+        AudioController.Instance.PlayFinalBoss(FinalBossSFX.SlamImpact, transform);
 
         if (timesStunned >= knocksToAddDebris)
         {
@@ -460,7 +460,7 @@ public class FinalBossEnemyAI : BossAI
     {
         movementEnabled = false;
 
-        AudioController.Instance.PlayFinalBoss(FinalBossSFX.MoveArm);
+        AudioController.Instance.PlayFinalBoss(FinalBossSFX.MoveArm, transform);
 
         yield return new WaitUntil(() => BothArmsOnPosition());
 
@@ -472,7 +472,7 @@ public class FinalBossEnemyAI : BossAI
 
         yield return new WaitForSeconds(rainDelay);
 
-        AudioController.Instance.PlayFinalBoss(FinalBossSFX.CannonPrepare);
+        AudioController.Instance.PlayFinalBoss(FinalBossSFX.CannonPrepare, transform);
 
         yield return new WaitForSeconds(rainWaitDelay);
 
@@ -493,7 +493,7 @@ public class FinalBossEnemyAI : BossAI
     // Seqüencia de ataque shooting del enemigo
     private IEnumerator ShootingProcess()
     {
-        AudioController.Instance.PlayFinalBoss(FinalBossSFX.MoveArm);
+        AudioController.Instance.PlayFinalBoss(FinalBossSFX.MoveArm, transform);
 
         isFollowing = true;
 
@@ -530,14 +530,14 @@ public class FinalBossEnemyAI : BossAI
             spawneables.Add(newProjectile);
 
             ParticleManager.SpawnParticles("BossShootingImpact", secondaryBossHand.ProjectileSpawn.position, secondaryBossHand.transform.rotation);
-            AudioController.Instance.PlayFinalBoss(FinalBossSFX.CannonShoot);
+            AudioController.Instance.PlayFinalBoss(FinalBossSFX.CannonShoot, transform);
 
             EnemyProjectileController projectileController = newProjectile.GetComponent<EnemyProjectileController>();
             projectileController.SetLinearDirection(projectileSpeed, projectileDirection);
             projectileController.SetContactDamage(projectileDamage);
 
             yield return new WaitForSeconds(shotsDelay);
-            AudioController.Instance.PlayFinalBoss(FinalBossSFX.CannonLoad);
+            AudioController.Instance.PlayFinalBoss(FinalBossSFX.CannonLoad, transform);
 
             lastProjectileShot = i == projectileQuantity - 1;
         }
@@ -583,7 +583,7 @@ public class FinalBossEnemyAI : BossAI
             GameObject newProjectile = Instantiate(fallingDebrisPrefab, new Vector3(horizontalPosition, transform.position.y + debrisVerticalPosition, 0), Quaternion.identity);
             spawneables.Add(newProjectile);
 
-            AudioController.Instance.PlayFinalBoss(FinalBossSFX.DebrisSpawn);
+            AudioController.Instance.PlayFinalBoss(FinalBossSFX.DebrisSpawn, transform);
 
             EnemyProjectileController projectileController = newProjectile.GetComponent<EnemyProjectileController>();
             projectileController.SetContactDamage(debrisDamage);
@@ -597,7 +597,7 @@ public class FinalBossEnemyAI : BossAI
     {
         isFollowing = true;
 
-        AudioController.Instance.PlayFinalBoss(FinalBossSFX.MoveArm);
+        AudioController.Instance.PlayFinalBoss(FinalBossSFX.MoveArm, transform);
 
         primaryBossHand.transform.Rotate(new Vector3(0, 0, 180));
         primaryBossHand.BeginSafeTime();
@@ -622,7 +622,7 @@ public class FinalBossEnemyAI : BossAI
 
         yield return new WaitForSeconds(warningDelay);
 
-        AudioController.Instance.PlayFinalBoss(FinalBossSFX.PunchSwing);
+        AudioController.Instance.PlayFinalBoss(FinalBossSFX.PunchSwing, transform);
 
         primaryBossHand.transform.Rotate(new Vector3(0, 0, -180));
 
@@ -631,7 +631,7 @@ public class FinalBossEnemyAI : BossAI
         yield return new WaitUntil(() => primaryBossHand.ArmCollided);
 
         ParticleManager.SpawnParticlesOnSurface("BossPunchDust", primaryBossHand.transform.position, Vector3.down, groundLayer, 8f);
-        AudioController.Instance.PlayFinalBoss(FinalBossSFX.PunchImpact);
+        AudioController.Instance.PlayFinalBoss(FinalBossSFX.PunchImpact, transform);
 
         if (hitbox != null)
         {
@@ -773,7 +773,7 @@ public class FinalBossEnemyAI : BossAI
         Vector3 damageDirection = ((Vector3)damage.HitPoint - targetTransform.position).normalized;
 
         ParticleManager.SpawnParticles("ArmourImpact", damage.HitPoint, new Vector3(damageDirection.x, 0, 0));
-        AudioController.Instance.PlayFinalBoss(FinalBossSFX.ArmHurt);
+        AudioController.Instance.PlayFinalBoss(FinalBossSFX.ArmHurt, transform);
 
         if (currentArmourHealth <= 0)
         {
@@ -849,7 +849,7 @@ public class FinalBossEnemyAI : BossAI
         Vector3 damageDirection = (head.transform.position - characterStats.LastDamagePosition).normalized;
 
         ParticleManager.SpawnParticles("AttackImpact", head.transform.position, new Vector3(damageDirection.x, 0, 0));
-        AudioController.Instance.PlayFinalBoss(FinalBossSFX.HeadHurt);
+        AudioController.Instance.PlayFinalBoss(FinalBossSFX.HeadHurt, transform);
 
         if (state == BOSS_STATE.STUNNED)
         {
@@ -867,7 +867,7 @@ public class FinalBossEnemyAI : BossAI
     // Inicia el proceso de muerte del enemigo
     private void ToDead()
     {
-        AudioController.Instance.PlayFinalBoss(FinalBossSFX.Death);
+        AudioController.Instance.PlayFinalBoss(FinalBossSFX.Death, transform);
 
         isDead = true;
         gameObject.SetActive(false);

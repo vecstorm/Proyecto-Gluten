@@ -5,7 +5,7 @@
 			<value>MeleeEnemySFX</value>
 		</property>
 		<property name="outputFormat">
-			<value>1</value>
+			<value>2</value>
 		</property>
 		<relationship name="folder">
 			<destination>{5ec3e043-b02c-4287-b0df-83d477e427e5}</destination>
@@ -208,6 +208,7 @@
 	<object class="MixerBusEffectChain" id="{451c195b-3972-46e0-8c48-357d90cb3ba9}">
 		<relationship name="effects">
 			<destination>{bf8b9f3a-43a2-446d-9ab4-8033379bcc17}</destination>
+			<destination>{01c695df-8597-4408-8ead-e34d166d8153}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{04f62287-0117-4b66-8ea8-ba3c1d96cb61}" />
@@ -299,5 +300,6 @@
 	</object>
 	<object class="MixerBusPanner" id="{93a0e924-63b0-4813-b2cb-4f90a12cf5b8}" />
 	<object class="MixerBusFader" id="{bf8b9f3a-43a2-446d-9ab4-8033379bcc17}" />
+	<object class="SpatialiserEffect" id="{01c695df-8597-4408-8ead-e34d166d8153}" />
 	<object class="MixerBusFader" id="{9f9b08ca-9da4-465d-9a0d-fff376f29a4f}" />
 </objects>

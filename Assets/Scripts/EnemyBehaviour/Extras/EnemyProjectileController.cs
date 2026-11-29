@@ -49,13 +49,13 @@ public class EnemyProjectileController : MonoBehaviour
         }
 
         if (flyingEnemy || bossEnemyProjectile)
-            flyingProjectileInstance = AudioController.Instance.PlayFlyingEnemy(FlyingEnemySFX.ProjectileMovement);
+            flyingProjectileInstance = AudioController.Instance.PlayFlyingEnemy(FlyingEnemySFX.ProjectileMovement, transform);
 
         if (rangedEnemy)
-            rangedProjectileInstance = AudioController.Instance.PlayRangedEnemy(RangedEnemySFX.ProjectileMovement);
+            rangedProjectileInstance = AudioController.Instance.PlayRangedEnemy(RangedEnemySFX.ProjectileMovement, transform);
 
         if (bossEnemyDebris)
-            bossDebrisInstance = AudioController.Instance.PlayFinalBoss(FinalBossSFX.DebrisFalling);
+            bossDebrisInstance = AudioController.Instance.PlayFinalBoss(FinalBossSFX.DebrisFalling, transform);
     }
 
     private void FixedUpdate()
@@ -101,11 +101,11 @@ public class EnemyProjectileController : MonoBehaviour
 
                         ParticleSystem particle = Instantiate(impactParticlesPrefab, hit.point, rotation);
                         if (flyingEnemy)
-                            AudioController.Instance.PlayFlyingEnemy(FlyingEnemySFX.ProjectileImpact);
+                            AudioController.Instance.PlayFlyingEnemy(FlyingEnemySFX.ProjectileImpact, transform);
                         if (rangedEnemy)
-                            AudioController.Instance.PlayRangedEnemy(RangedEnemySFX.ProjectileImpact);
+                            AudioController.Instance.PlayRangedEnemy(RangedEnemySFX.ProjectileImpact, transform);
                         if (bossEnemyDebris || bossEnemyProjectile)
-                            AudioController.Instance.PlayFinalBoss(FinalBossSFX.DebrisImpact);
+                            AudioController.Instance.PlayFinalBoss(FinalBossSFX.DebrisImpact, transform);
 
                         if (scaleWithLocalScale)
                         {
@@ -120,11 +120,11 @@ public class EnemyProjectileController : MonoBehaviour
                 {
                     Instantiate(impactParticlesPrefab, transform.position, Quaternion.identity);
                     if (flyingEnemy)
-                        AudioController.Instance.PlayFlyingEnemy(FlyingEnemySFX.ProjectileImpact);
+                        AudioController.Instance.PlayFlyingEnemy(FlyingEnemySFX.ProjectileImpact, transform);
                     if (rangedEnemy)
-                        AudioController.Instance.PlayRangedEnemy(RangedEnemySFX.ProjectileImpact);
+                        AudioController.Instance.PlayRangedEnemy(RangedEnemySFX.ProjectileImpact, transform);
                     if (bossEnemyDebris || bossEnemyProjectile)
-                        AudioController.Instance.PlayFinalBoss(FinalBossSFX.DebrisImpact);
+                        AudioController.Instance.PlayFinalBoss(FinalBossSFX.DebrisImpact, transform);
                 }
             }
 

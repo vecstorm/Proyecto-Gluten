@@ -5,7 +5,7 @@
 			<value>FinalBossSFX</value>
 		</property>
 		<property name="outputFormat">
-			<value>1</value>
+			<value>2</value>
 		</property>
 		<relationship name="folder">
 			<destination>{5ec3e043-b02c-4287-b0df-83d477e427e5}</destination>
@@ -496,6 +496,7 @@
 	<object class="MixerBusEffectChain" id="{6fe1e5ff-ce13-4f95-853d-f01f59616159}">
 		<relationship name="effects">
 			<destination>{503c4765-d827-45a3-84dd-a216537d8a45}</destination>
+			<destination>{5777c5b1-f7e2-41bc-92c7-64a3593f9089}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{23be0816-f027-493e-a094-209b01f12c39}" />
@@ -859,5 +860,6 @@
 	</object>
 	<object class="MixerBusPanner" id="{007f1302-06ba-4ff3-b524-6c959d1e6b37}" />
 	<object class="MixerBusFader" id="{503c4765-d827-45a3-84dd-a216537d8a45}" />
+	<object class="SpatialiserEffect" id="{5777c5b1-f7e2-41bc-92c7-64a3593f9089}" />
 	<object class="MixerBusFader" id="{c6183eb4-44b1-471f-915e-7061361fd830}" />
 </objects>

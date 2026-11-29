@@ -94,7 +94,7 @@ public class PatrolEnemyAI : TroopAI
 
         localMovement = Vector3.zero;
 
-        AudioController.Instance.PlayPatrolEnemy(PatrolEnemySFX.Death);
+        AudioController.Instance.PlayPatrolEnemy(PatrolEnemySFX.Death, transform);
 
         isDead = true;
         state = ENEMY_STATE.DEAD;
@@ -164,7 +164,7 @@ public class PatrolEnemyAI : TroopAI
     // Como reacciona el enemigo al recibir daño
     private void DamageReaction()
     {
-        AudioController.Instance.PlayPatrolEnemy(PatrolEnemySFX.Hurt);
+        AudioController.Instance.PlayPatrolEnemy(PatrolEnemySFX.Hurt, transform);
         FlashColor();
     }
 
