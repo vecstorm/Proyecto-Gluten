@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -15,6 +16,8 @@ public class FinalBossEnemyAI : BossAI
     [SerializeField] private bool shootAfterIntro = false;
     [SerializeField] private bool punchAfterIntro = false;
 
+    [SerializeField] private SpriteRenderer spriteRenderer;
+
     [Header("Armour:")]
     [SerializeField] private int maxArmourHealth = 30;
     [SerializeField] private int currentArmourHealth;
@@ -27,7 +30,6 @@ public class FinalBossEnemyAI : BossAI
     [SerializeField] private GameObject chest;
     [SerializeField] private GameObject neck;
     [SerializeField] private GameObject head;
-    [SerializeField] private GameObject helmet;
 
     [Header("Movement:")]
     [SerializeField] private float movementSpeed = 7f;
@@ -109,6 +111,7 @@ public class FinalBossEnemyAI : BossAI
     private int consecutivePunches = 0;
 
     private bool lastProjectileShot = false;
+    private bool startedIntro = false;
 
     private float timer = 1f;
 
@@ -120,7 +123,17 @@ public class FinalBossEnemyAI : BossAI
     private FinalBossHand primaryBossHand;
     private FinalBossHand secondaryBossHand;
 
+    private FinalBossHand lastHandUsed;
+
     private List<GameObject> spawneables = new List<GameObject>();
+
+    public event Action IdleAnimation;
+    public event Action IntroAnimation;
+    public event Action OpenAnimation;
+    public event Action StunAnimation;
+    public event Action CloseAnimation;
+    public event Action HurtAnimation;
+    public event Action DeathAnimation;
 
     #region MAIN LOOP
 
@@ -141,6 +154,8 @@ public class FinalBossEnemyAI : BossAI
 
     private void OnDisable()
     {
+        ExitCombat();
+
         characterStats.OnDeath -= ToDead;
         characterStats.OnDamageTaken -= DamageReaction;
         characterStats.OnDamageBlocked -= DamageArmour;
@@ -158,6 +173,11 @@ public class FinalBossEnemyAI : BossAI
         leftArm.SetSafeTime(armSafeTime);
         rightArm.SetOwnerBoss(this);
         rightArm.SetSafeTime(armSafeTime);
+
+        material = spriteRenderer.material;
+
+        secondaryMaterials.Add(leftArm.GetComponent<SpriteRenderer>().material);
+        secondaryMaterials.Add(rightArm.GetComponent<SpriteRenderer>().material);
     }
 
     private void FixedUpdate()
@@ -212,10 +232,18 @@ public class FinalBossEnemyAI : BossAI
     // Comportamiento en estado INTRO
     private void OnIntro()
     {
+        if (!startedIntro)
+        {
+            startedIntro = true;
+
+            IntroAnimation?.Invoke();
+        }
+
         timer -= Time.fixedDeltaTime;
 
         if (timer <= 0)
         {
+            EnterCombat();
             if (slamAfterIntro)
             {
                 ToSlamming();
@@ -254,6 +282,7 @@ public class FinalBossEnemyAI : BossAI
             rightArm.SetColliderActive(true);
             leftArm.SetColliderActive(true);
             ToRaining();
+            CloseAnimation?.Invoke();
             damagedWhileStunned = false;
         }
     }
@@ -317,9 +346,9 @@ public class FinalBossEnemyAI : BossAI
 
     #region STATE TRANSITION
 
-    // ========================================================= FUNCIONES DE TRANSICIÓN DE ESTADO ========================================================= //
+    // ========================================================= FUNCIONES DE TRANSICIï¿½N DE ESTADO ========================================================= //
 
-    // Comportamiento de transición a STUNNED
+    // Comportamiento de transiciï¿½n a STUNNED
     private void ToStunned()
     {
         timesStunned++;
@@ -330,16 +359,28 @@ public class FinalBossEnemyAI : BossAI
 
         ResetArmsOffset();
 
+        AudioController.Instance.PlayFinalBoss(FinalBossSFX.Stun, transform);
+        AudioController.Instance.PlayFinalBoss(FinalBossSFX.ArmourBreak, transform);
+        lastHandUsed = null;
+
         rightArm.ResetHand();
         rightArm.SetColliderActive(false);
         leftArm.ResetHand();
         leftArm.SetColliderActive(false);
 
+        rightArm.InvokeAnimation("Retract");
+        rightArm.InvokeAnimation("Glove");
+
+        leftArm.InvokeAnimation("Retract");
+        leftArm.InvokeAnimation("Glove");
+
+        OpenAnimation?.Invoke();
+
         DisarmBoss(true);
         state = BOSS_STATE.STUNNED;
     }
 
-    // Comportamiento de transición a SLAMMING
+    // Comportamiento de transiciï¿½n a SLAMMING
     private void ToSlamming()
     {
         if (!alreadySlamming)
@@ -347,6 +388,8 @@ public class FinalBossEnemyAI : BossAI
             alreadySlamming = true;
 
             primaryBossHand = ClosestHandToTarget(targetTransform.position);
+            primaryBossHand.InvokeAnimation("Retract");
+            primaryBossHand.InvokeAnimation("Cutter");
 
             StartCoroutine(SlamProcess());
 
@@ -355,7 +398,7 @@ public class FinalBossEnemyAI : BossAI
         }
     }
 
-    // Comportamiento de transición a RAINING
+    // Comportamiento de transiciï¿½n a RAINING
     private void ToRaining()
     {
         if (!alreadyRaining)
@@ -369,7 +412,7 @@ public class FinalBossEnemyAI : BossAI
         }
     }
 
-    // Comportamiento de transición a SHOOTING
+    // Comportamiento de transiciï¿½n a SHOOTING
     private void ToShooting()
     {
         if (!alreadyShooting)
@@ -378,6 +421,8 @@ public class FinalBossEnemyAI : BossAI
 
             chosenCornerPosition = FarthestArenaCornerToTarget(targetTransform.position);
             secondaryBossHand = FarthestHandToTarget(targetTransform.position);
+            secondaryBossHand.InvokeAnimation("Retract");
+            secondaryBossHand.InvokeAnimation("Cannon");
 
             StartCoroutine(ShootingProcess());
 
@@ -386,7 +431,7 @@ public class FinalBossEnemyAI : BossAI
         }
     }
 
-    // Comportamiento de transición a PUNCHING
+    // Comportamiento de transiciï¿½n a PUNCHING
     private void ToPunching()
     {
         if (!alreadyPunching)
@@ -394,6 +439,20 @@ public class FinalBossEnemyAI : BossAI
             alreadyPunching = true;
 
             primaryBossHand = ClosestHandToTarget(targetTransform.position);
+            
+            if (primaryBossHand != lastHandUsed)
+            {
+                primaryBossHand.InvokeAnimation("Retract");
+                primaryBossHand.InvokeAnimation("Spoon");
+
+                if (lastHandUsed != null)
+                {
+                    lastHandUsed.InvokeAnimation("Retract");
+                    lastHandUsed.InvokeAnimation("Glove");
+                }
+
+                lastHandUsed = primaryBossHand;
+            }
 
             StartCoroutine(PunchingProcess());
 
@@ -406,14 +465,16 @@ public class FinalBossEnemyAI : BossAI
 
     #region STATE CONDITION
 
-    // ========================================================= FUNCIONES DE CONDICIÓN DE ESTADO ========================================================= //
+    // ========================================================= FUNCIONES DE CONDICIï¿½N DE ESTADO ========================================================= //
 
-    // Seqüencia de ataque slam del enemigo
+    // Seqï¿½encia de ataque slam del enemigo
     private IEnumerator SlamProcess()
     {
         isFollowing = true;
 
-        primaryBossHand.transform.Rotate(new Vector3(0, 0, 90));
+        AudioController.Instance.PlayFinalBoss(FinalBossSFX.MoveArm, transform);
+
+        primaryBossHand.transform.Rotate(new Vector3(primaryBossHand == leftArm ? 180 : 0, 0, 90));
         primaryBossHand.BeginSafeTime();
 
         yield return new WaitForSeconds(slamFollowDelay);
@@ -424,6 +485,8 @@ public class FinalBossEnemyAI : BossAI
 
         yield return new WaitForSeconds(slamDelay);
 
+        AudioController.Instance.PlayFinalBoss(FinalBossSFX.SlamSwing, transform);
+
         anticipation = 0;
 
         isFollowing = false;
@@ -431,6 +494,9 @@ public class FinalBossEnemyAI : BossAI
         primaryBossHand.MoveTillCollision(targetSlamDirection, slammingSpeed);
 
         yield return new WaitUntil(() => primaryBossHand.ArmCollided);
+
+        ParticleManager.SpawnParticlesOnSurface("BossSlamDust", primaryBossHand.transform.position, Vector3.down, groundLayer);
+        AudioController.Instance.PlayFinalBoss(FinalBossSFX.SlamImpact, transform);
 
         if (timesStunned >= knocksToAddDebris)
         {
@@ -440,25 +506,36 @@ public class FinalBossEnemyAI : BossAI
         yield return new WaitForSeconds(slamRecoveryDelay);
 
         primaryBossHand.ResetHand();
+        primaryBossHand.InvokeAnimation("Retract");
+        primaryBossHand.InvokeAnimation("Glove");
         alreadySlamming = false;
 
         ProbabilityToAct(100f, ToPunching);
     }
 
-    // Seqüencia de ataque raining del enemigo
+    // Seqï¿½encia de ataque raining del enemigo
     private IEnumerator RainingProcess()
     {
         movementEnabled = false;
+
+        AudioController.Instance.PlayFinalBoss(FinalBossSFX.MoveArm, transform);
+        rightArm.InvokeAnimation("Retract");
+        rightArm.InvokeAnimation("Glove");
+
+        leftArm.InvokeAnimation("Retract");
+        leftArm.InvokeAnimation("Glove");
 
         yield return new WaitUntil(() => BothArmsOnPosition());
 
         isFollowing = true;
         movementEnabled = true;
 
-        rightArm.transform.Rotate(new Vector3(0, 0, 200f));
-        leftArm.transform.Rotate(new Vector3(0, 0, -200f));
+        rightArm.transform.Rotate(new Vector3(0, -180, -200f));
+        leftArm.transform.Rotate(new Vector3(0, 180, 200f));
 
         yield return new WaitForSeconds(rainDelay);
+
+        AudioController.Instance.PlayFinalBoss(FinalBossSFX.CannonPrepare, transform);
 
         yield return new WaitForSeconds(rainWaitDelay);
 
@@ -476,15 +553,17 @@ public class FinalBossEnemyAI : BossAI
         ProbabilityToAct(60f, ToShooting, ToPunching);
     }
 
-    // Seqüencia de ataque shooting del enemigo
+    // Seqï¿½encia de ataque shooting del enemigo
     private IEnumerator ShootingProcess()
     {
+        AudioController.Instance.PlayFinalBoss(FinalBossSFX.MoveArm, transform);
+
         isFollowing = true;
 
         bool targetOnLeft = (targetTransform.position.x - chosenCornerPosition.x) < 0;
 
         secondaryBossHand.transform.Rotate(new Vector3(0, 0, targetOnLeft ? -90 : 90));
-        primaryBossHand.BeginSafeTime();
+        secondaryBossHand.BeginSafeTime();
 
         yield return new WaitForSeconds(shootingPreparationDelay);
 
@@ -496,6 +575,8 @@ public class FinalBossEnemyAI : BossAI
         lastProjectileShot = false;
 
         secondaryBossHand.ResetHand();
+        secondaryBossHand.InvokeAnimation("Retract");
+        secondaryBossHand.InvokeAnimation("Glove");
 
         alreadyShooting = false;
 
@@ -505,19 +586,23 @@ public class FinalBossEnemyAI : BossAI
     // Genera un numero de proyectiles que se mueven en una direccion especifica
     private IEnumerator ProjectileGeneration(Vector3 projectileDirection)
     {
-        int projectileQuantity = Random.Range(minShots, maxShots);
+        int projectileQuantity = UnityEngine.Random.Range(minShots, maxShots);
 
         for (int i = 0; i < projectileQuantity; i++)
         {
-            GameObject newProjectile = Instantiate(projectilePrefab, secondaryBossHand.transform.position, Quaternion.identity);
-            newProjectile.transform.localScale = new Vector3(2, 2, 2);
+            GameObject newProjectile = Instantiate(projectilePrefab, secondaryBossHand.ProjectileSpawn.position, Quaternion.identity);
+            newProjectile.transform.localScale = new Vector3(1, 1, 1);
             spawneables.Add(newProjectile);
+
+            ParticleManager.SpawnParticles("BossShootingImpact", secondaryBossHand.ProjectileSpawn.position, secondaryBossHand.transform.rotation);
+            AudioController.Instance.PlayFinalBoss(FinalBossSFX.CannonShoot, transform);
 
             EnemyProjectileController projectileController = newProjectile.GetComponent<EnemyProjectileController>();
             projectileController.SetLinearDirection(projectileSpeed, projectileDirection);
             projectileController.SetContactDamage(projectileDamage);
 
             yield return new WaitForSeconds(shotsDelay);
+            AudioController.Instance.PlayFinalBoss(FinalBossSFX.CannonLoad, transform);
 
             lastProjectileShot = i == projectileQuantity - 1;
         }
@@ -528,7 +613,7 @@ public class FinalBossEnemyAI : BossAI
     {
         List<float> usedPositions = new List<float>();
 
-        int debrisQuantity = Random.Range(minDebris, maxDebris);
+        int debrisQuantity = UnityEngine.Random.Range(minDebris, maxDebris);
 
         for (int i = 0; i < debrisQuantity; i++)
         {
@@ -540,7 +625,7 @@ public class FinalBossEnemyAI : BossAI
             {
                 placingAttempts++;
 
-                horizontalPosition = Random.Range(targetTransform.position.x - debrisHorizontalArea, targetTransform.position.x + debrisHorizontalArea);
+                horizontalPosition = UnityEngine.Random.Range(targetTransform.position.x - debrisHorizontalArea, targetTransform.position.x + debrisHorizontalArea);
 
                 validPosition = true;
 
@@ -563,6 +648,8 @@ public class FinalBossEnemyAI : BossAI
             GameObject newProjectile = Instantiate(fallingDebrisPrefab, new Vector3(horizontalPosition, transform.position.y + debrisVerticalPosition, 0), Quaternion.identity);
             spawneables.Add(newProjectile);
 
+            AudioController.Instance.PlayFinalBoss(FinalBossSFX.DebrisSpawn, transform);
+
             EnemyProjectileController projectileController = newProjectile.GetComponent<EnemyProjectileController>();
             projectileController.SetContactDamage(debrisDamage);
 
@@ -570,12 +657,13 @@ public class FinalBossEnemyAI : BossAI
         }
     }
 
-    // Seqüencia de ataque punching del enemigo
+    // Seqï¿½encia de ataque punching del enemigo
     private IEnumerator PunchingProcess()
     {
         isFollowing = true;
 
-        primaryBossHand.transform.Rotate(new Vector3(0, 0, 180));
+        AudioController.Instance.PlayFinalBoss(FinalBossSFX.MoveArm, transform);
+
         primaryBossHand.BeginSafeTime();
 
         yield return new WaitForSeconds(punchDelay);
@@ -598,11 +686,14 @@ public class FinalBossEnemyAI : BossAI
 
         yield return new WaitForSeconds(warningDelay);
 
-        primaryBossHand.transform.Rotate(new Vector3(0, 0, -180));
+        AudioController.Instance.PlayFinalBoss(FinalBossSFX.PunchSwing, transform);
 
         primaryBossHand.MoveTillCollision(targetSlamDirection, punchingSpeed);
 
         yield return new WaitUntil(() => primaryBossHand.ArmCollided);
+
+        ParticleManager.SpawnParticlesOnSurface("BossPunchDust", primaryBossHand.transform.position, Vector3.down, groundLayer, 8f);
+        AudioController.Instance.PlayFinalBoss(FinalBossSFX.PunchImpact, transform);
 
         if (hitbox != null)
         {
@@ -633,6 +724,8 @@ public class FinalBossEnemyAI : BossAI
         else
         {
             consecutivePunches = 0;
+
+            lastHandUsed = null;
 
             if (lastAttackState == BOSS_STATE.RAINING)
             {
@@ -690,7 +783,6 @@ public class FinalBossEnemyAI : BossAI
         characterStats.SetCanTakeDamage(value);
         head.SetActive(value);
         hookPoints.SetActive(value);
-        helmet.SetActive(!value);
     }
 
     // Movimiento del cuerpo principal del enemigo y el offset del seguimiento de los brazos
@@ -736,10 +828,15 @@ public class FinalBossEnemyAI : BossAI
         }
     }
 
-    // Logica de dañado y rotura de la armadura
+    // Logica de daï¿½ado y rotura de la armadura
     private void DamageArmour(CombatDamage damage)
     {
         currentArmourHealth -= (int)damage.Amount;
+
+        Vector3 damageDirection = ((Vector3)damage.HitPoint - targetTransform.position).normalized;
+
+        ParticleManager.SpawnParticles("ArmourImpact", damage.HitPoint, new Vector3(damageDirection.x, 0, 0));
+        AudioController.Instance.PlayFinalBoss(FinalBossSFX.ArmHurt, transform);
 
         if (currentArmourHealth <= 0)
         {
@@ -756,7 +853,7 @@ public class FinalBossEnemyAI : BossAI
             ToStunned();
         }
 
-        FlashColor(new Color(234 / 255f, 162 / 255f, 109 / 255f));
+        FlashColor(0.1f);
 
         Debug.Log("Boss blocked damage | Remaining armour: " + currentArmourHealth);
     }
@@ -807,10 +904,16 @@ public class FinalBossEnemyAI : BossAI
         CombatManager.MakeDamage(armTransform, collision, hitTargets, damage, characterStats.Team);
     }
 
-    // Reaccion del enemigo a la recepcion de daño
+    // Reaccion del enemigo a la recepcion de daï¿½o
     private void DamageReaction()
     {
         FlashColor();
+
+        Vector3 damageDirection = (head.transform.position - characterStats.LastDamagePosition).normalized;
+
+        ParticleManager.SpawnParticles("AttackImpact", head.transform.position, new Vector3(damageDirection.x, 0, 0));
+        AudioController.Instance.PlayFinalBoss(FinalBossSFX.HeadHurt, transform);
+        HurtAnimation?.Invoke();
 
         if (state == BOSS_STATE.STUNNED)
         {
@@ -828,6 +931,10 @@ public class FinalBossEnemyAI : BossAI
     // Inicia el proceso de muerte del enemigo
     private void ToDead()
     {
+        ExitCombat();
+
+        AudioController.Instance.PlayFinalBoss(FinalBossSFX.Death, transform);
+
         isDead = true;
         gameObject.SetActive(false);
         bossArea.DisableDoors();
@@ -862,6 +969,8 @@ public class FinalBossEnemyAI : BossAI
     // Logica de reseteo del enemigo
     public override void ResetEnemy()
     {
+        ExitCombat();
+
         if (isDead) return;
 
         Debug.Log("FINAL BOSS RESETED");
@@ -878,12 +987,21 @@ public class FinalBossEnemyAI : BossAI
         alreadyPunching = false;
         alreadyRaining = false;
         alreadyShooting = false;
+        startedIntro = false;
 
         StopAllCoroutines();
         DestroySpawneables();
 
         state = defaultState;
         targetTransform = null;
+
+        lastHandUsed = null;
+
+        rightArm.InvokeAnimation("Retract");
+        rightArm.InvokeAnimation("Glove");
+
+        leftArm.InvokeAnimation("Retract");
+        leftArm.InvokeAnimation("Glove");
 
         ResetColor();
         localMovement = Vector3.zero;

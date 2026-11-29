@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -28,6 +29,8 @@ public class PlayerCombat : MonoBehaviour
     /// Referencia al controlador del jugador, se utiliza para cambiar su estado cuando recibe daño.
     /// </summary>
     private PlayerController playerController;
+
+    public event Action OnRangedAttack;
 
     #endregion
 
@@ -219,7 +222,11 @@ public class PlayerCombat : MonoBehaviour
                 attackIndicatorInstance.transform.position = center;
 
                 if (!attackIndicatorInstance.activeSelf)
+                {
+                    ParticleManager.SpawnParticles("SlashTrail", transform, new Vector3(attackIndicatorInstance.transform.position.x + facingDirection, attackIndicatorInstance.transform.position.y, attackIndicatorInstance.transform.position.z), transform.right * facingDirection);
+                    ParticleManager.SpawnParticles("SlashEffect", attackIndicatorInstance.transform, -facingDirection);
                     attackIndicatorInstance.SetActive(true);
+                }
             }
 
             // Detecta todos los colliders que se encuentren dentro de la esfera
@@ -279,6 +286,8 @@ public class PlayerCombat : MonoBehaviour
         if (!CanAttack || characterStats == null || characterStats.CurrentHealth <= 0f)
             return false;
 
+        AudioController.Instance.PlayPlayerCombat(PlayerCombatSFX.MeleeAttack);
+
         // Activa el temporizador que controla la detección del ataque y la visualización de su gizmo
         basicAttackTimer = basicAttackDuration;
 
@@ -300,6 +309,8 @@ public class PlayerCombat : MonoBehaviour
         if (!CanRangedAttack || projectilePrefab == null || characterStats == null || characterStats.CurrentHealth <= 0f)
             return false;
 
+        AudioController.Instance.PlayPlayerCombat(PlayerCombatSFX.RangedAttack);
+
         // Utiliza el punto configurado o la posición del jugador como alternativa
         Vector3 spawnPosition = projectileSpawnPoint != null ? projectileSpawnPoint.position : transform.position;
 
@@ -309,8 +320,13 @@ public class PlayerCombat : MonoBehaviour
         // Lo inicializa con la dirección actual del jugador
         projectile.Initialize(transform, Vector2.right * facingDirection);
 
+        // Notificamos que se ha realizado el ataque a distancia
+        OnRangedAttack?.Invoke();
+
         // Inicia el cooldown independiente
         rangedAttackCooldownTimer = rangedAttackCooldown;
+
+        ParticleManager.SpawnParticles("MagicShot", transform.position, Quaternion.identity);
 
         return true;
     }
@@ -335,6 +351,8 @@ public class PlayerCombat : MonoBehaviour
 
         // Activa el temporizador de invulnerabilidad
         invulnerabilityTimer = invulnerabilityDuration;
+
+        ParticleManager.SpawnParticles("PlayerHurt", transform.position, Quaternion.identity);
     }
 
     #endregion

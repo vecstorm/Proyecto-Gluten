@@ -20,6 +20,7 @@ public class MenuManager : MonoBehaviour
 
     public void ChangeSceneToGame()
     {
+        AudioController.Instance.PlayUI(UISFX.Play);
         Time.timeScale = 1f;
         SceneManager.LoadScene("Tutorial1");
     }

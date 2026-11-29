@@ -75,8 +75,22 @@ public class ChangeSceneManager : MonoBehaviour
 
         exitsManager = FindFirstObjectByType<SceneExitsManager>();
 
-        player.transform.position =
-            exitsManager.GetSceneExitPosition(destinationExitId).position;
+        // Comprobar si existe un gestor de salidas
+        if (exitsManager != null)
+        {
+            Transform exitPosition = exitsManager.GetSceneExitPosition(destinationExitId);
+
+            if (exitPosition != null)
+            {
+                player.transform.position = exitPosition.position;
+            }
+            else
+            {
+                Debug.LogWarning("No se encuentra la salida con ID: " + destinationExitId);
+            }
+        }
+
+            
 
         // Fade Out: desaparece la imagen
         fadeImage.DOFade(0f, fadeTime * 2);

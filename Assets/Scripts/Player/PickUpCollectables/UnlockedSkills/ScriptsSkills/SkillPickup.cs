@@ -2,11 +2,9 @@ using UnityEngine;
 
 public class SkillPickup : MonoBehaviour
 {
-
-
     [SerializeField] private SkillData skillToUnlock;
 
-    private bool collected = false;
+    [SerializeField] private bool collected = false;
 
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -25,6 +23,7 @@ public class SkillPickup : MonoBehaviour
 
         if (manager.UnlockSkill(skillToUnlock))
         {
+            AudioController.Instance.PlayPlayerInteraction(PlayerInteractionSFX.UnlockAbility);
             collected = true;
             Debug.Log("Habilidad desbloqueada: " + skillToUnlock.skillName);
             DestroyPickeable();
@@ -35,6 +34,7 @@ public class SkillPickup : MonoBehaviour
     public void DestroyPickeable()
     {
         //Animaciones sonidos y particulas
+        ParticleManager.SpawnParticles("PickObject", transform.position, Quaternion.identity);
         Destroy(gameObject);
     }
 

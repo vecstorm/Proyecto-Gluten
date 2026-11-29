@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{033efbba-409f-4858-9b11-1dd153e7124f}">
+		<property name="name">
+			<value>Level2MusicState</value>
+		</property>
+		<relationship name="folder">
+			<destination>{32fc963c-e670-4a3e-b234-718467b5e0c3}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{7aa465f9-cda6-41b7-b161-5c1cfddf96e3}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{7aa465f9-cda6-41b7-b161-5c1cfddf96e3}">
+		<property name="parameterType">
+			<value>1</value>
+		</property>
+		<property name="maximum">
+			<value>3</value>
+		</property>
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>

@@ -11,6 +11,10 @@ public class MenuPauseManager : MonoBehaviour
 
     private bool isPaused = false;
 
+    [SerializeField] private GameObject imageToDisable;
+
+    [SerializeField] private GameObject optionsPanel;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -26,8 +30,13 @@ public class MenuPauseManager : MonoBehaviour
 
     private void Update()
     {
-        if (Keyboard.current != null &&
-            Keyboard.current.escapeKey.wasPressedThisFrame)
+        if (SceneManager.GetActiveScene().name == "SceneMenus")
+            return;
+
+        if (optionsPanel != null && optionsPanel.activeInHierarchy)
+            return;
+
+        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
         {
             if (isPaused)
                 ResumeGame();
@@ -40,6 +49,12 @@ public class MenuPauseManager : MonoBehaviour
     {
         if (pauseMenu == null) return;
 
+        imageToDisable = GameObject.FindGameObjectWithTag("ImageToDisable");
+
+        if(imageToDisable != null)
+        {
+            imageToDisable.SetActive(false); //Desabilitar la imagen para que el panel de opciones funcione. Sino el raycast lo tapaba
+        }
 
         pauseMenu.SetActive(true);
         Time.timeScale = 0f;
@@ -48,6 +63,12 @@ public class MenuPauseManager : MonoBehaviour
 
     public void ResumeGame()
     {
+
+        if (imageToDisable != null)
+        {
+            imageToDisable.SetActive(true);
+        }
+
         pauseMenu.SetActive(false);
         Time.timeScale = 1f;
         isPaused = false;

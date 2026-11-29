@@ -148,6 +148,7 @@ GameObject:
   - component: {fileID: 1114648870878861020}
   - component: {fileID: 8011469026793516996}
   - component: {fileID: 5808758343393658518}
+  - component: {fileID: 4443248277931854269}
   - component: {fileID: 8072478937875683673}
   m_Layer: 5
   m_Name: ReturnToMainMenuButton
@@ -214,6 +215,20 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &4443248277931854269
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4295108394347299401}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bc073f0346ce62409970f9138bd28a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHover
+  scaleMultiplier: 1.1
+  animationDuration: 0.2
 --- !u!114 &8072478937875683673
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -236,7 +251,7 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_HighlightedColor: {r: 0.85660374, g: 0.45739403, b: 0.49338844, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
@@ -520,6 +535,7 @@ GameObject:
   - component: {fileID: 2263692922188932940}
   - component: {fileID: 6438876095838818919}
   - component: {fileID: 43035950296808160}
+  - component: {fileID: 5523561628343147863}
   - component: {fileID: 2058159563988143}
   m_Layer: 5
   m_Name: OptionsButtonPauseMenu
@@ -586,6 +602,20 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &5523561628343147863
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5661452909289588586}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bc073f0346ce62409970f9138bd28a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHover
+  scaleMultiplier: 1.1
+  animationDuration: 0.2
 --- !u!114 &2058159563988143
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -608,7 +638,7 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_HighlightedColor: {r: 0.9547169, g: 0.6683018, b: 0.6683018, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
@@ -665,6 +695,7 @@ GameObject:
   - component: {fileID: 6471109607802138599}
   - component: {fileID: 2487337123677333687}
   - component: {fileID: 5433894466384763495}
+  - component: {fileID: 7911706267225834696}
   - component: {fileID: 2561552862349236823}
   m_Layer: 5
   m_Name: ResumeButton
@@ -731,6 +762,20 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &7911706267225834696
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6452256325035247881}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bc073f0346ce62409970f9138bd28a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHover
+  scaleMultiplier: 1.1
+  animationDuration: 0.2
 --- !u!114 &2561552862349236823
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -753,7 +798,7 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_HighlightedColor: {r: 0.7056604, g: 0.5040431, b: 0.21169804, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}

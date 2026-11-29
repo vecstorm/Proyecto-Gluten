@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -30,6 +31,13 @@ public abstract class EnemyAI : MonoBehaviour
     protected CharacterStats characterStats;
     protected readonly HashSet<IDamageable> hitTargets = new HashSet<IDamageable>();
 
+    public event Action EnemyDied;
+
+    protected Material material;
+
+    private bool isInCombat = false;
+    protected List<Material> secondaryMaterials = new List<Material>();
+
     protected virtual void InitializeBasicComponents()
     {
         EnemyManager.EnemiesOnMap.Add(this);
@@ -40,6 +48,28 @@ public abstract class EnemyAI : MonoBehaviour
         characterStats = GetComponent<CharacterStats>();
     }
 
+    protected void EnterCombat()
+    {
+        if (isInCombat || isDead)
+            return;
+
+        isInCombat = true;
+
+        if (CombatMusicController.Instance != null)
+            CombatMusicController.Instance.SetEnemyCombat(this, true);
+    }
+
+    protected void ExitCombat()
+    {
+        if (!isInCombat)
+            return;
+
+        isInCombat = false;
+
+        if (CombatMusicController.Instance != null)
+            CombatMusicController.Instance.SetEnemyCombat(this, false);
+    }
+
     protected virtual void Flip()
     { 
         invertedDirection = !invertedDirection;
@@ -47,53 +77,32 @@ public abstract class EnemyAI : MonoBehaviour
         transform.Rotate(0, 180, 0);
     }
 
-    protected void FlashColor()
+    protected void FlashColor(float whiteIntensity = 1f)
     {
-        StartCoroutine(FlashSequence());
+        StartCoroutine(FlashSequence(whiteIntensity));
     }
 
-    protected void FlashColor(Color flashColor)
-    {
-        StartCoroutine(FlashSequence(flashColor));
-    }
-
-    private IEnumerator FlashSequence()
+    private IEnumerator FlashSequence(float whiteIntensity)
     {
         colorFlashing = true;
 
-        SpriteRenderer[] renderers = GetComponentsInChildren<SpriteRenderer>();
-
-        foreach (SpriteRenderer renderer in renderers)
+        if (material != null)
         {
-            renderer.color = Color.white;
-        }
+            material.SetFloat("_WhiteAmount", whiteIntensity);
 
-        yield return new WaitForSeconds(flashTimer);
+            foreach (Material secondaryMaterial in secondaryMaterials)
+            {
+                secondaryMaterial.SetFloat("_WhiteAmount", whiteIntensity);
+            }
 
-        foreach (SpriteRenderer renderer in renderers)
-        {
-            renderer.color = rendererColor;
-        }
+            yield return new WaitForSeconds(flashTimer);
 
-        colorFlashing = false;
-    }
+            material.SetFloat("_WhiteAmount", 0);
 
-    private IEnumerator FlashSequence(Color flashColor)
-    {
-        colorFlashing = true;
-
-        SpriteRenderer[] renderers = GetComponentsInChildren<SpriteRenderer>();
-
-        foreach (SpriteRenderer renderer in renderers)
-        {
-            renderer.color = flashColor;
-        }
-
-        yield return new WaitForSeconds(flashTimer);
-
-        foreach (SpriteRenderer renderer in renderers)
-        {
-            renderer.color = rendererColor;
+            foreach (Material secondaryMaterial in secondaryMaterials)
+            {
+                secondaryMaterial.SetFloat("_WhiteAmount", 0);
+            }
         }
 
         colorFlashing = false;
@@ -107,6 +116,11 @@ public abstract class EnemyAI : MonoBehaviour
         {
             renderer.color = rendererColor;
         }
+    }
+
+    protected void ResetMaterialColor()
+    {
+        material.SetFloat("_WhiteAmount", 0);
     }
 
     protected void ChangeColor(Color newColor)
@@ -138,6 +152,11 @@ public abstract class EnemyAI : MonoBehaviour
     public void SetTargetTransform(Transform newTargetTransform)
     {
         targetTransform = newTargetTransform;
+    }
+
+    protected void InvokeEnemyDeath()
+    {
+        EnemyDied?.Invoke();
     }
 
     public abstract void ResetEnemy();

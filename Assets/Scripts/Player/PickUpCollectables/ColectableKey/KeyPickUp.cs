@@ -22,8 +22,11 @@ public class KeyPickUp : MonoBehaviour
 
         if (keyManager == null ) return;
 
+        AudioController.Instance.PlayPlayerInteraction(PlayerInteractionSFX.CollectKey);
+
         keyManager.SaveKey(key);
 
+        ParticleManager.SpawnParticles("PickObject", transform.position, Quaternion.identity);
         Destroy(gameObject);
     }
 }

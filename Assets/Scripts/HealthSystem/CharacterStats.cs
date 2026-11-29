@@ -133,7 +133,7 @@ public class CharacterStats : MonoBehaviour, IDamageable, IStunnable
     }
     private void Update()
     {
-        if (isPlayer)
+        if (isPlayer && currentHealth > 0f)
         {
             RegenerateStamina();
         }
@@ -346,6 +346,8 @@ public class CharacterStats : MonoBehaviour, IDamageable, IStunnable
 
         // Notifica que el parry se ha realizado correctamente
         OnParrySuccess?.Invoke();
+
+        AudioController.Instance.PlayPlayerCombat(PlayerCombatSFX.ParrySuccess);
 
         // Parry contra proyectiles:
         // intenta localizar un componente que implemente IReflectableProjectile
