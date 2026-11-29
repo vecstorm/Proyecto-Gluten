@@ -570,7 +570,7 @@ public class PlayerController : MonoBehaviour
                 if (playerHook.FireHook(direction))
                 {
                     // Actualizamos la orientaci�n seg�n la direcci�n real del gancho
-                    float hookDirectionX = playerHook.HookDirection.x;
+                    float hookDirectionX = playerHook.PendingHookDirection.x;
 
                     if (Mathf.Abs(hookDirectionX) > 0.01f)
                     {

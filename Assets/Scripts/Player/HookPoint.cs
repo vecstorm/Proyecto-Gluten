@@ -13,15 +13,6 @@ public class HookPoint : MonoBehaviour
 
     [Header("Visual")]
 
-    [Tooltip("Sprite que representa visualmente el punto de enganche")]
-    [SerializeField] private SpriteRenderer spriteRenderer;
-
-    [Tooltip("Color por defecto del punto de enganche")]
-    [SerializeField] private Color normalColor = Color.white;
-
-    [Tooltip("Color mostrado cuando el punto está dentro del rango de enganche")]
-    [SerializeField] private Color inRangeColor = Color.green;
-
     [SerializeField] ParticleSystem proximityParticles;
 
     #endregion
@@ -32,9 +23,6 @@ public class HookPoint : MonoBehaviour
 
     private void Awake()
     {
-        if (spriteRenderer == null)
-            spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-
         SetInRange(false);
     }
 
@@ -50,11 +38,6 @@ public class HookPoint : MonoBehaviour
     /// </param>
     public void SetInRange(bool inRange)
     {
-        if (spriteRenderer == null)
-            return;
-
-        spriteRenderer.color = inRange ? inRangeColor : normalColor;
-
         if (inRange)
         {
             proximityParticles.Play();

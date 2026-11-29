@@ -74,6 +74,9 @@ public class PlayerAnimationController : MonoBehaviour
     private static readonly int HookAttachHash =
         Animator.StringToHash("DoHookAttach");
 
+    private static readonly int HookRetractingHash =
+        Animator.StringToHash("IsHookRetracting");
+
     #endregion
 
     #region Unity Callbacks
@@ -154,23 +157,17 @@ public class PlayerAnimationController : MonoBehaviour
 
         switch (currentHookState)
         {
-            case HookState.Shooting:
+            case HookState.Preparing:
                 animator.SetTrigger(HookHash);
+                animator.SetBool("IsHookBusy", true);
                 break;
 
             case HookState.Pulling:
                 animator.SetTrigger(HookAttachHash);
                 break;
 
-            case HookState.Retracting:
-                animator.SetTrigger(HookEndHash);
-                break;
-
             case HookState.Ready:
-                // Si termina directamente desde Pulling,
-                // también reproducimos la animación de finalización.
-                if (previousHookState == HookState.Pulling)
-                    animator.SetTrigger(HookEndHash);
+                animator.SetBool("IsHookBusy", false);
                 break;
         }
 
