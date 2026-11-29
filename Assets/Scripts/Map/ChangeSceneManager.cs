@@ -71,7 +71,7 @@ public class ChangeSceneManager : MonoBehaviour
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        Debug.Log("Escena " + scene.name + " Cargada");
+        /*Debug.Log("Escena " + scene.name + " Cargada");
 
         exitsManager = FindFirstObjectByType<SceneExitsManager>();
 
@@ -79,7 +79,7 @@ public class ChangeSceneManager : MonoBehaviour
             exitsManager.GetSceneExitPosition(destinationExitId).position;
 
         // Fade Out: desaparece la imagen
-        fadeImage.DOFade(0f, fadeTime * 2);
+        fadeImage.DOFade(0f, fadeTime * 2);*/
     }
 
     public List<string> GetSceneNames()
