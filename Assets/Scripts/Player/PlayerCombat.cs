@@ -58,20 +58,7 @@ public class PlayerCombat : MonoBehaviour
     /// </summary>
     private float basicAttackTimer;
 
-    [Header("Basic Attack Visual")]
-
-    [Tooltip("Prefab que representa visualmente el área del ataque")]
-    [SerializeField] private GameObject attackIndicatorPrefab;
-
-    /// <summary>
-    /// Instancia de la representación visual del área del ataque.
-    /// </summary>
-    private GameObject attackIndicatorInstance;
-
-    /// <summary>
-    /// Referencia al renderer de la representación visual del área del ataque.
-    /// </summary>
-    private SpriteRenderer attackIndicatorRenderer;
+    private bool slashEffectsSpawned;
 
     [Header("Ranged Attack")]
 
@@ -164,23 +151,6 @@ public class PlayerCombat : MonoBehaviour
 
         if (attackOrigin == null)
             attackOrigin = transform;
-
-        if (attackIndicatorPrefab != null)
-        {
-            attackIndicatorInstance = Instantiate(attackIndicatorPrefab);
-            attackIndicatorRenderer = attackIndicatorInstance.GetComponent<SpriteRenderer>();
-
-            attackIndicatorInstance.SetActive(false);
-
-            if (attackIndicatorRenderer != null)
-            {
-                Vector2 spriteSize = attackIndicatorRenderer.sprite.bounds.size;
-
-                float diameter = basicAttackRadius * 2f;
-
-                attackIndicatorInstance.transform.localScale = new Vector3(diameter / spriteSize.x, diameter / spriteSize.y,1f);
-            }
-        }
     }
 
     private void OnEnable()
@@ -214,41 +184,63 @@ public class PlayerCombat : MonoBehaviour
         // Mientras el temporizador del ataque esté activo, continúa detectando los objetivos dentro del área de impacto
         if (basicAttackTimer > 0f)
         {
-            // Calcula el centro de la esfera desplazándola hacia delante
-            Vector2 center = (Vector2)attackOrigin.position + Vector2.right * facingDirection * basicAttackDistance;
+            Vector2 center = (Vector2)attackOrigin.position +
+                Vector2.right * facingDirection * basicAttackDistance;
 
-            if (attackIndicatorInstance != null)
+            // Generamos las partículas una sola vez por ataque
+            if (!slashEffectsSpawned)
             {
-                attackIndicatorInstance.transform.position = center;
+                Vector3 particlePosition = new Vector3(
+                    center.x,
+                    center.y,
+                    transform.position.z
+                );
 
-                if (!attackIndicatorInstance.activeSelf)
-                {
-                    ParticleManager.SpawnParticles("SlashTrail", transform, new Vector3(attackIndicatorInstance.transform.position.x + facingDirection, attackIndicatorInstance.transform.position.y, attackIndicatorInstance.transform.position.z), transform.right * facingDirection);
-                    ParticleManager.SpawnParticles("SlashEffect", attackIndicatorInstance.transform, -facingDirection);
-                    attackIndicatorInstance.SetActive(true);
-                }
+                ParticleManager.SpawnParticles(
+                    "SlashTrail",
+                    transform,
+                    particlePosition,
+                    transform.right * facingDirection
+                );
+
+                ParticleManager.SpawnParticles(
+                    "SlashEffect",
+                    transform,
+                    particlePosition,
+                    Vector3.right * -facingDirection
+                );
+
+                slashEffectsSpawned = true;
             }
 
-            // Detecta todos los colliders que se encuentren dentro de la esfera
-            Collider2D[] hits = Physics2D.OverlapCircleAll(center, basicAttackRadius, hittableLayers);
+            Collider2D[] hits = Physics2D.OverlapCircleAll(
+                center,
+                basicAttackRadius,
+                hittableLayers
+            );
 
-            // Construye la información del daño que recibirán los objetivos
-            CombatDamage damage = new CombatDamage(basicAttackDamage, CombatTeam.Player, transform, center, CombatAttackType.Melee, false);
+            CombatDamage damage = new CombatDamage(
+                basicAttackDamage,
+                CombatTeam.Player,
+                transform,
+                center,
+                CombatAttackType.Melee,
+                false
+            );
 
-            // Aplica el daño a los objetivos detectados
-            CombatManager.MakeDamage(transform, hits, hitTargets, damage, CombatTeam.Player);
+            CombatManager.MakeDamage(
+                transform,
+                hits,
+                hitTargets,
+                damage,
+                CombatTeam.Player
+            );
         }
 
+        // Reducimos el tiempo del ataque.
         if (basicAttackTimer > 0f)
         {
             basicAttackTimer -= Time.deltaTime;
-
-            if (basicAttackTimer <= 0f && attackIndicatorInstance != null)
-                attackIndicatorInstance.SetActive(false);
-        }
-        else if (attackIndicatorInstance != null && attackIndicatorInstance.activeSelf)
-        {
-            attackIndicatorInstance.SetActive(false);
         }
     }
 
@@ -296,6 +288,8 @@ public class PlayerCombat : MonoBehaviour
 
         // Limpia los objetivos registrados durante el ataque anterior
         hitTargets.Clear();
+
+        slashEffectsSpawned = false;
 
         return true;
     }
