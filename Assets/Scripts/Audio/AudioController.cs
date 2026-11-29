@@ -436,9 +436,15 @@ public class AudioController : MonoBehaviour
         PlayEvent(miniBossSFX, "MiniBossActions", (int)action);
     }
 
-    public void PlayFinalBoss(FinalBossSFX action)
+    public FMOD.Studio.EventInstance PlayFinalBoss(FinalBossSFX action)
     {
-        PlayEvent(finalBossSFX, "FinalBossActions", (int)action);
+        FMOD.Studio.EventInstance instance =
+            FMODUnity.RuntimeManager.CreateInstance(finalBossSFX);
+
+        instance.setParameterByName("FinalBossActions", (int)action);
+        instance.start();
+
+        return instance;
     }
 
     #endregion

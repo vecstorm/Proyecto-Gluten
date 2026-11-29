@@ -178,6 +178,16 @@ MonoBehaviour:
   usesGravity: 0
   followParticlesPrefab: {fileID: 1129326775856531308, guid: 09027e9ce30217840ba58ceb5a9562fc, type: 3}
   impactParticlesPrefab: {fileID: 6721436458339215072, guid: 0a455c0bacb9ca7468e370d2eecef8f5, type: 3}
+  onSurface: 0
+  rayDistance: 1
+  collisionLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  scaleWithLocalScale: 0
+  flyingEnemy: 0
+  rangedEnemy: 0
+  bossEnemyDebris: 0
+  bossEnemyProjectile: 1
 --- !u!114 &6466342410616007357
 MonoBehaviour:
   m_ObjectHideFlags: 0

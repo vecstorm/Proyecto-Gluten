@@ -28,9 +28,12 @@ public class EnemyProjectileController : MonoBehaviour
 
     [SerializeField] private bool flyingEnemy;
     [SerializeField] private bool rangedEnemy;
+    [SerializeField] private bool bossEnemyDebris;
+    [SerializeField] private bool bossEnemyProjectile;
 
     private FMOD.Studio.EventInstance flyingProjectileInstance;
     private FMOD.Studio.EventInstance rangedProjectileInstance;
+    private FMOD.Studio.EventInstance bossDebrisInstance;
 
     private void Awake()
     {
@@ -44,11 +47,15 @@ public class EnemyProjectileController : MonoBehaviour
             followParticles = Instantiate(followParticlesPrefab, transform);
             followParticles.transform.localScale = Vector3.one;
         }
-        if (flyingEnemy)
+
+        if (flyingEnemy || bossEnemyProjectile)
             flyingProjectileInstance = AudioController.Instance.PlayFlyingEnemy(FlyingEnemySFX.ProjectileMovement);
 
         if (rangedEnemy)
             rangedProjectileInstance = AudioController.Instance.PlayRangedEnemy(RangedEnemySFX.ProjectileMovement);
+
+        if (bossEnemyDebris)
+            bossDebrisInstance = AudioController.Instance.PlayFinalBoss(FinalBossSFX.DebrisFalling);
     }
 
     private void FixedUpdate()
@@ -77,6 +84,7 @@ public class EnemyProjectileController : MonoBehaviour
                 followParticles.Stop(true, ParticleSystemStopBehavior.StopEmitting);
                 AudioController.Instance.StopSFX(ref flyingProjectileInstance);
                 AudioController.Instance.StopSFX(ref rangedProjectileInstance);
+                AudioController.Instance.StopSFX(ref bossDebrisInstance);
             }
 
             if (impactParticlesPrefab != null)
@@ -96,6 +104,8 @@ public class EnemyProjectileController : MonoBehaviour
                             AudioController.Instance.PlayFlyingEnemy(FlyingEnemySFX.ProjectileImpact);
                         if (rangedEnemy)
                             AudioController.Instance.PlayRangedEnemy(RangedEnemySFX.ProjectileImpact);
+                        if (bossEnemyDebris || bossEnemyProjectile)
+                            AudioController.Instance.PlayFinalBoss(FinalBossSFX.DebrisImpact);
 
                         if (scaleWithLocalScale)
                         {
@@ -113,6 +123,8 @@ public class EnemyProjectileController : MonoBehaviour
                         AudioController.Instance.PlayFlyingEnemy(FlyingEnemySFX.ProjectileImpact);
                     if (rangedEnemy)
                         AudioController.Instance.PlayRangedEnemy(RangedEnemySFX.ProjectileImpact);
+                    if (bossEnemyDebris || bossEnemyProjectile)
+                        AudioController.Instance.PlayFinalBoss(FinalBossSFX.DebrisImpact);
                 }
             }
 
@@ -169,5 +181,6 @@ public class EnemyProjectileController : MonoBehaviour
     {
         AudioController.Instance.StopSFX(ref flyingProjectileInstance);
         AudioController.Instance.StopSFX(ref rangedProjectileInstance);
+        AudioController.Instance.StopSFX(ref bossDebrisInstance);
     }
 }
