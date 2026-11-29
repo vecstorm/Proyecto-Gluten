@@ -30,7 +30,6 @@ public class FinalBossEnemyAI : BossAI
     [SerializeField] private GameObject chest;
     [SerializeField] private GameObject neck;
     [SerializeField] private GameObject head;
-    [SerializeField] private GameObject helmet;
 
     [Header("Movement:")]
     [SerializeField] private float movementSpeed = 7f;
@@ -354,6 +353,8 @@ public class FinalBossEnemyAI : BossAI
 
         ResetArmsOffset();
 
+        lastHandUsed = null;
+
         // SONIDO ---------> Stun //
 
         rightArm.ResetHand();
@@ -585,7 +586,7 @@ public class FinalBossEnemyAI : BossAI
         for (int i = 0; i < projectileQuantity; i++)
         {
             GameObject newProjectile = Instantiate(projectilePrefab, secondaryBossHand.ProjectileSpawn.position, Quaternion.identity);
-            newProjectile.transform.localScale = new Vector3(2, 2, 2);
+            newProjectile.transform.localScale = new Vector3(1, 1, 1);
             spawneables.Add(newProjectile);
 
             ParticleManager.SpawnParticles("BossShootingImpact", secondaryBossHand.ProjectileSpawn.position, secondaryBossHand.transform.rotation);
@@ -718,6 +719,8 @@ public class FinalBossEnemyAI : BossAI
         {
             consecutivePunches = 0;
 
+            lastHandUsed = null;
+
             if (lastAttackState == BOSS_STATE.RAINING)
             {
                 ToShooting();
@@ -774,7 +777,6 @@ public class FinalBossEnemyAI : BossAI
         characterStats.SetCanTakeDamage(value);
         head.SetActive(value);
         hookPoints.SetActive(value);
-        helmet.SetActive(!value);
     }
 
     // Movimiento del cuerpo principal del enemigo y el offset del seguimiento de los brazos
@@ -984,6 +986,12 @@ public class FinalBossEnemyAI : BossAI
         targetTransform = null;
 
         lastHandUsed = null;
+
+        rightArm.InvokeAnimation("Retract");
+        rightArm.InvokeAnimation("Glove");
+
+        leftArm.InvokeAnimation("Retract");
+        leftArm.InvokeAnimation("Glove");
 
         ResetColor();
         localMovement = Vector3.zero;
