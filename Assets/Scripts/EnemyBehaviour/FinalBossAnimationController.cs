@@ -1,0 +1,110 @@
+using UnityEngine;
+
+public class FinalBossAnimationController : MonoBehaviour
+{
+    [SerializeField] private FinalBossEnemyAI bossAI;
+
+    [SerializeField] private string idleTriggerName = "Idle";
+    [SerializeField] private string introTriggerName = "Intro";
+    [SerializeField] private string openTriggerName = "Open";
+    [SerializeField] private string stunTriggerName = "Stun";
+    [SerializeField] private string closeTriggerName = "Close";
+    [SerializeField] private string hurtTriggerName = "Hurt";
+    [SerializeField] private string deathTriggerName = "Death";
+
+
+    private Animator animator;
+
+    private void Awake()
+    {
+        animator = GetComponent<Animator>();
+    }
+
+    private void OnEnable()
+    {
+        bossAI.IdleAnimation += IdleTrigger;
+        bossAI.IntroAnimation += IntroTrigger;
+        bossAI.OpenAnimation += OpenTrigger;
+        bossAI.StunAnimation += StunTrigger;
+        bossAI.CloseAnimation += CloseTrigger;
+        bossAI.HurtAnimation += HurtTrigger;
+        bossAI.DeathAnimation += DeathTrigger;
+    }
+
+    private void OnDisable()
+    {
+        bossAI.IdleAnimation -= IdleTrigger;
+        bossAI.IntroAnimation -= IntroTrigger;
+        bossAI.OpenAnimation -= OpenTrigger;
+        bossAI.StunAnimation -= StunTrigger;
+        bossAI.CloseAnimation -= CloseTrigger;
+        bossAI.HurtAnimation -= HurtTrigger;
+        bossAI.DeathAnimation -= DeathTrigger;
+    }
+
+    private void IdleTrigger()
+    {
+        ResetAllTriggers();
+        animator.SetTrigger(idleTriggerName);
+    }
+
+    private void IntroTrigger()
+    {
+        ResetAllTriggers();
+        animator.SetTrigger(introTriggerName);
+    }
+
+    private void OpenTrigger()
+    {
+        ResetAllTriggers();
+        animator.SetTrigger(openTriggerName);
+    }
+
+    private void StunTrigger()
+    {
+        ResetAllTriggers();
+        animator.SetTrigger(stunTriggerName);
+    }
+
+    private void CloseTrigger()
+    {
+        ResetAllTriggers();
+        animator.SetTrigger(closeTriggerName);
+    }
+
+    private void HurtTrigger()
+    {
+        ResetAllTriggers();
+        animator.SetTrigger(hurtTriggerName);
+    }
+
+    private void DeathTrigger()
+    {
+        ResetAllTriggers();
+        animator.SetTrigger(deathTriggerName);
+    }
+
+    private void ResetAllTriggers()
+    {
+        if (HasTrigger(idleTriggerName)) animator.ResetTrigger(idleTriggerName);
+        if (HasTrigger(introTriggerName)) animator.ResetTrigger(introTriggerName);
+        if (HasTrigger(openTriggerName)) animator.ResetTrigger(openTriggerName);
+        if (HasTrigger(stunTriggerName)) animator.ResetTrigger(stunTriggerName);
+        if (HasTrigger(closeTriggerName)) animator.ResetTrigger(closeTriggerName);
+        if (HasTrigger(hurtTriggerName)) animator.ResetTrigger(hurtTriggerName);
+        if (HasTrigger(deathTriggerName)) animator.ResetTrigger(deathTriggerName);
+    }
+
+    private bool HasTrigger(string triggerName)
+    {
+        foreach (AnimatorControllerParameter parameter in animator.parameters)
+        {
+            if (parameter.type == AnimatorControllerParameterType.Trigger && parameter.name == triggerName)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+}

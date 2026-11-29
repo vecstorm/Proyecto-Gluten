@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -14,6 +15,8 @@ public class FinalBossEnemyAI : BossAI
     [SerializeField] private bool rainAfterIntro = false;
     [SerializeField] private bool shootAfterIntro = false;
     [SerializeField] private bool punchAfterIntro = false;
+
+    [SerializeField] private SpriteRenderer spriteRenderer;
 
     [Header("Armour:")]
     [SerializeField] private int maxArmourHealth = 30;
@@ -109,6 +112,7 @@ public class FinalBossEnemyAI : BossAI
     private int consecutivePunches = 0;
 
     private bool lastProjectileShot = false;
+    private bool startedIntro = false;
 
     private float timer = 1f;
 
@@ -121,6 +125,14 @@ public class FinalBossEnemyAI : BossAI
     private FinalBossHand secondaryBossHand;
 
     private List<GameObject> spawneables = new List<GameObject>();
+
+    public event Action IdleAnimation;
+    public event Action IntroAnimation;
+    public event Action OpenAnimation;
+    public event Action StunAnimation;
+    public event Action CloseAnimation;
+    public event Action HurtAnimation;
+    public event Action DeathAnimation;
 
     #region MAIN LOOP
 
@@ -158,6 +170,8 @@ public class FinalBossEnemyAI : BossAI
         leftArm.SetSafeTime(armSafeTime);
         rightArm.SetOwnerBoss(this);
         rightArm.SetSafeTime(armSafeTime);
+
+        material = spriteRenderer.material;
     }
 
     private void FixedUpdate()
@@ -212,6 +226,13 @@ public class FinalBossEnemyAI : BossAI
     // Comportamiento en estado INTRO
     private void OnIntro()
     {
+        if (!startedIntro)
+        {
+            startedIntro = true;
+
+            IntroAnimation?.Invoke();
+        }
+
         timer -= Time.fixedDeltaTime;
 
         if (timer <= 0)
@@ -254,6 +275,7 @@ public class FinalBossEnemyAI : BossAI
             rightArm.SetColliderActive(true);
             leftArm.SetColliderActive(true);
             ToRaining();
+            CloseAnimation?.Invoke();
             damagedWhileStunned = false;
         }
     }
@@ -336,6 +358,8 @@ public class FinalBossEnemyAI : BossAI
         rightArm.SetColliderActive(false);
         leftArm.ResetHand();
         leftArm.SetColliderActive(false);
+
+        OpenAnimation?.Invoke();
 
         DisarmBoss(true);
         state = BOSS_STATE.STUNNED;
@@ -520,7 +544,7 @@ public class FinalBossEnemyAI : BossAI
     // Genera un numero de proyectiles que se mueven en una direccion especifica
     private IEnumerator ProjectileGeneration(Vector3 projectileDirection)
     {
-        int projectileQuantity = Random.Range(minShots, maxShots);
+        int projectileQuantity = UnityEngine.Random.Range(minShots, maxShots);
 
         for (int i = 0; i < projectileQuantity; i++)
         {
@@ -546,7 +570,7 @@ public class FinalBossEnemyAI : BossAI
     {
         List<float> usedPositions = new List<float>();
 
-        int debrisQuantity = Random.Range(minDebris, maxDebris);
+        int debrisQuantity = UnityEngine.Random.Range(minDebris, maxDebris);
 
         for (int i = 0; i < debrisQuantity; i++)
         {
@@ -558,7 +582,7 @@ public class FinalBossEnemyAI : BossAI
             {
                 placingAttempts++;
 
-                horizontalPosition = Random.Range(targetTransform.position.x - debrisHorizontalArea, targetTransform.position.x + debrisHorizontalArea);
+                horizontalPosition = UnityEngine.Random.Range(targetTransform.position.x - debrisHorizontalArea, targetTransform.position.x + debrisHorizontalArea);
 
                 validPosition = true;
 
@@ -788,7 +812,7 @@ public class FinalBossEnemyAI : BossAI
             ToStunned();
         }
 
-        FlashColor(new Color(234 / 255f, 162 / 255f, 109 / 255f));
+        FlashColor(0.1f);
 
         Debug.Log("Boss blocked damage | Remaining armour: " + currentArmourHealth);
     }
@@ -847,6 +871,7 @@ public class FinalBossEnemyAI : BossAI
         Vector3 damageDirection = (head.transform.position - characterStats.LastDamagePosition).normalized;
 
         ParticleManager.SpawnParticles("AttackImpact", head.transform.position, new Vector3(damageDirection.x, 0, 0));
+        HurtAnimation?.Invoke();
         // SONIDO ---------> Head Hurt //
 
         if (state == BOSS_STATE.STUNNED)
@@ -917,6 +942,7 @@ public class FinalBossEnemyAI : BossAI
         alreadyPunching = false;
         alreadyRaining = false;
         alreadyShooting = false;
+        startedIntro = false;
 
         StopAllCoroutines();
         DestroySpawneables();

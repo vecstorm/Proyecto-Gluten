@@ -53,48 +53,22 @@ public abstract class EnemyAI : MonoBehaviour
         transform.Rotate(0, 180, 0);
     }
 
-    protected void FlashColor()
+    protected void FlashColor(float whiteIntensity = 1f)
     {
-        StartCoroutine(FlashSequence());
+        StartCoroutine(FlashSequence(whiteIntensity));
     }
 
-    protected void FlashColor(Color flashColor)
-    {
-        StartCoroutine(FlashSequence(flashColor));
-    }
-
-    private IEnumerator FlashSequence()
+    private IEnumerator FlashSequence(float whiteIntensity)
     {
         colorFlashing = true;
 
         if (material != null)
         {
-            material.SetFloat("_WhiteAmount", 1);
+            material.SetFloat("_WhiteAmount", whiteIntensity);
 
             yield return new WaitForSeconds(flashTimer);
 
             material.SetFloat("_WhiteAmount", 0);
-        }
-
-        colorFlashing = false;
-    }
-
-    private IEnumerator FlashSequence(Color flashColor)
-    {
-        colorFlashing = true;
-
-        SpriteRenderer[] renderers = GetComponentsInChildren<SpriteRenderer>();
-
-        foreach (SpriteRenderer renderer in renderers)
-        {
-            renderer.color = flashColor;
-        }
-
-        yield return new WaitForSeconds(flashTimer);
-
-        foreach (SpriteRenderer renderer in renderers)
-        {
-            renderer.color = rendererColor;
         }
 
         colorFlashing = false;
