@@ -173,6 +173,9 @@ public class FinalBossEnemyAI : BossAI
         rightArm.SetSafeTime(armSafeTime);
 
         material = spriteRenderer.material;
+
+        secondaryMaterials.Add(leftArm.GetComponent<SpriteRenderer>().material);
+        secondaryMaterials.Add(rightArm.GetComponent<SpriteRenderer>().material);
     }
 
     private void FixedUpdate()

@@ -33,8 +33,9 @@ public abstract class EnemyAI : MonoBehaviour
 
     public event Action EnemyDied;
 
-    private SpriteRenderer spriteRenderer;
     protected Material material;
+
+    protected List<Material> secondaryMaterials = new List<Material>();
 
     protected virtual void InitializeBasicComponents()
     {
@@ -66,9 +67,19 @@ public abstract class EnemyAI : MonoBehaviour
         {
             material.SetFloat("_WhiteAmount", whiteIntensity);
 
+            foreach (Material secondaryMaterial in secondaryMaterials)
+            {
+                secondaryMaterial.SetFloat("_WhiteAmount", whiteIntensity);
+            }
+
             yield return new WaitForSeconds(flashTimer);
 
             material.SetFloat("_WhiteAmount", 0);
+
+            foreach (Material secondaryMaterial in secondaryMaterials)
+            {
+                secondaryMaterial.SetFloat("_WhiteAmount", 0);
+            }
         }
 
         colorFlashing = false;
