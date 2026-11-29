@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -25,6 +26,10 @@ public class EnemyProjectileController : MonoBehaviour
 
     private readonly HashSet<IDamageable> hitTargets = new HashSet<IDamageable>();
 
+    [SerializeField] private bool flyingEnemy;
+
+    private FMOD.Studio.EventInstance flyingProjectileInstance;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -37,6 +42,8 @@ public class EnemyProjectileController : MonoBehaviour
             followParticles = Instantiate(followParticlesPrefab, transform);
             followParticles.transform.localScale = Vector3.one;
         }
+        if (flyingEnemy)
+            flyingProjectileInstance = AudioController.Instance.PlayFlyingEnemy(FlyingEnemySFX.ProjectileMovement);
     }
 
     private void FixedUpdate()
@@ -63,6 +70,7 @@ public class EnemyProjectileController : MonoBehaviour
                 followParticles.transform.SetParent(null);
                 followParticles.transform.localScale = Vector3.one;
                 followParticles.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+                AudioController.Instance.StopSFX(ref flyingProjectileInstance);
             }
 
             if (impactParticlesPrefab != null)
@@ -78,6 +86,7 @@ public class EnemyProjectileController : MonoBehaviour
                         Quaternion rotation = Quaternion.FromToRotation(Vector3.up, hit.normal);
 
                         ParticleSystem particle = Instantiate(impactParticlesPrefab, hit.point, rotation);
+                        AudioController.Instance.PlayFlyingEnemy(FlyingEnemySFX.ProjectileImpact);
 
                         if (scaleWithLocalScale)
                         {
@@ -91,10 +100,12 @@ public class EnemyProjectileController : MonoBehaviour
                 else
                 {
                     Instantiate(impactParticlesPrefab, transform.position, Quaternion.identity);
+                    if (flyingEnemy)
+                        AudioController.Instance.PlayFlyingEnemy(FlyingEnemySFX.ProjectileImpact);
                 }
             }
 
-            Destroy(gameObject);        
+            Destroy(gameObject);
         }
     }
 
@@ -141,5 +152,10 @@ public class EnemyProjectileController : MonoBehaviour
         {
             return normal.y > 0 ? Vector3.up : Vector3.down;
         }
+    }
+
+    private void OnDestroy()
+    {
+        AudioController.Instance.StopSFX(ref flyingProjectileInstance);
     }
 }

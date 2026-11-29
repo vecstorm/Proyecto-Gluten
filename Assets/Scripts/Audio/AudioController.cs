@@ -405,9 +405,15 @@ public class AudioController : MonoBehaviour
         PlayEvent(meleeEnemySFX, "MeleeEnemyActions", (int)action);
     }
 
-    public void PlayFlyingEnemy(FlyingEnemySFX action)
+    public FMOD.Studio.EventInstance PlayFlyingEnemy(FlyingEnemySFX action)
     {
-        PlayEvent(flyingEnemySFX, "FlyingEnemyActions", (int)action);
+        FMOD.Studio.EventInstance instance =
+            FMODUnity.RuntimeManager.CreateInstance(flyingEnemySFX);
+
+        instance.setParameterByName("FlyingEnemyActions", (int)action);
+        instance.start();
+
+        return instance;
     }
 
     public void PlayRangedEnemy(RangedEnemySFX action)

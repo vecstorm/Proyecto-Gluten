@@ -72,6 +72,8 @@ public class FlyingEnemyAI : TroopAI
 
     private Collider2D hitbox;
 
+    private FMOD.Studio.EventInstance chargeInstance;
+
     #region MAIN LOOP
 
     private void Awake()
@@ -322,12 +324,15 @@ public class FlyingEnemyAI : TroopAI
 
         if (timer >= rammingDelay)
         {
-            AudioController.Instance.PlayFlyingEnemy(FlyingEnemySFX.Charge);
             rammingDirection = Vector3.Lerp(rammingDirection, targetDirection, rammignTurnSpeed * Time.fixedDeltaTime).normalized;
 
             localMovement = rammingDirection * rammingSpeed;
 
-            isRamming = true;
+            if (!isRamming)
+            {
+                isRamming = true;
+                chargeInstance = AudioController.Instance.PlayFlyingEnemy(FlyingEnemySFX.Charge);
+            }
         }
         else
         {
@@ -465,12 +470,14 @@ public class FlyingEnemyAI : TroopAI
 
         if (isRamming)
         {
+            AudioController.Instance.StopSFX(ref chargeInstance);
             AudioController.Instance.PlayFlyingEnemy(FlyingEnemySFX.Explode);
             ParticleManager.SpawnParticles("ExplosionEffect", transform.position, Quaternion.identity);
             gameObject.SetActive(false);
         }
         else
         {
+            AudioController.Instance.StopSFX(ref chargeInstance);
             localMovement = new Vector3(rb.linearVelocity.x, -1f);
             AudioController.Instance.PlayFlyingEnemy(FlyingEnemySFX.Death);
             ParticleManager.SpawnParticles("DeathImpact", transform.position, Quaternion.identity);
