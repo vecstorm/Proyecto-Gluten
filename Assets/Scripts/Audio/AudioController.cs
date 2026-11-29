@@ -155,13 +155,7 @@ public enum UISFX
 {
     ButtonHover,
     ButtonClick,
-    SliderMove,
-    TabChange,
-    MenuOpen,
-    MenuClose,
-    Back,
-    Confirm,
-    Cancel
+    Play
 }
 
 #endregion
