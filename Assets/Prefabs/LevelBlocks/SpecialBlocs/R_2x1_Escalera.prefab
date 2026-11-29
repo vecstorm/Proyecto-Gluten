@@ -10,9 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1382121195162461716}
   - component: {fileID: 2055783102580385675}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: R_2x1_Escalera
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -136,10 +136,14 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: d682ab3138869c84e99bcf1a51571f8d, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 279591eece452154a88037c36f89db00, type: 2}
+      objectReference: {fileID: 2100000, guid: 9b97ad9de68100c419f1d1895f1756ac, type: 2}
     - target: {fileID: 919132149155446097, guid: d682ab3138869c84e99bcf1a51571f8d, type: 3}
       propertyPath: m_Name
       value: escalera medida origen fixed
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d682ab3138869c84e99bcf1a51571f8d, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
