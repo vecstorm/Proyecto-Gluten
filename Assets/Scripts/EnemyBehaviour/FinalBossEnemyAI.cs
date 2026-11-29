@@ -124,6 +124,8 @@ public class FinalBossEnemyAI : BossAI
     private FinalBossHand primaryBossHand;
     private FinalBossHand secondaryBossHand;
 
+    private FinalBossHand lastHandUsed;
+
     private List<GameObject> spawneables = new List<GameObject>();
 
     public event Action IdleAnimation;
@@ -359,6 +361,12 @@ public class FinalBossEnemyAI : BossAI
         leftArm.ResetHand();
         leftArm.SetColliderActive(false);
 
+        rightArm.InvokeAnimation("Retract");
+        rightArm.InvokeAnimation("Glove");
+
+        leftArm.InvokeAnimation("Retract");
+        leftArm.InvokeAnimation("Glove");
+
         OpenAnimation?.Invoke();
 
         DisarmBoss(true);
@@ -373,6 +381,8 @@ public class FinalBossEnemyAI : BossAI
             alreadySlamming = true;
 
             primaryBossHand = ClosestHandToTarget(targetTransform.position);
+            primaryBossHand.InvokeAnimation("Retract");
+            primaryBossHand.InvokeAnimation("Cutter");
 
             StartCoroutine(SlamProcess());
 
@@ -404,6 +414,8 @@ public class FinalBossEnemyAI : BossAI
 
             chosenCornerPosition = FarthestArenaCornerToTarget(targetTransform.position);
             secondaryBossHand = FarthestHandToTarget(targetTransform.position);
+            secondaryBossHand.InvokeAnimation("Retract");
+            secondaryBossHand.InvokeAnimation("Cannon");
 
             StartCoroutine(ShootingProcess());
 
@@ -420,6 +432,20 @@ public class FinalBossEnemyAI : BossAI
             alreadyPunching = true;
 
             primaryBossHand = ClosestHandToTarget(targetTransform.position);
+            
+            if (primaryBossHand != lastHandUsed)
+            {
+                primaryBossHand.InvokeAnimation("Retract");
+                primaryBossHand.InvokeAnimation("Spoon");
+
+                if (lastHandUsed != null)
+                {
+                    lastHandUsed.InvokeAnimation("Retract");
+                    lastHandUsed.InvokeAnimation("Glove");
+                }
+
+                lastHandUsed = primaryBossHand;
+            }
 
             StartCoroutine(PunchingProcess());
 
@@ -441,7 +467,7 @@ public class FinalBossEnemyAI : BossAI
 
         // SONIDO ---------> Move Arm //
 
-        primaryBossHand.transform.Rotate(new Vector3(0, 0, 90));
+        primaryBossHand.transform.Rotate(new Vector3(primaryBossHand == leftArm ? 180 : 0, 0, 90));
         primaryBossHand.BeginSafeTime();
 
         yield return new WaitForSeconds(slamFollowDelay);
@@ -473,6 +499,8 @@ public class FinalBossEnemyAI : BossAI
         yield return new WaitForSeconds(slamRecoveryDelay);
 
         primaryBossHand.ResetHand();
+        primaryBossHand.InvokeAnimation("Retract");
+        primaryBossHand.InvokeAnimation("Glove");
         alreadySlamming = false;
 
         ProbabilityToAct(100f, ToPunching);
@@ -483,6 +511,12 @@ public class FinalBossEnemyAI : BossAI
     {
         movementEnabled = false;
 
+        rightArm.InvokeAnimation("Retract");
+        rightArm.InvokeAnimation("Glove");
+
+        leftArm.InvokeAnimation("Retract");
+        leftArm.InvokeAnimation("Glove");
+
         // SONIDO ---------> Move Arm //
 
         yield return new WaitUntil(() => BothArmsOnPosition());
@@ -490,8 +524,8 @@ public class FinalBossEnemyAI : BossAI
         isFollowing = true;
         movementEnabled = true;
 
-        rightArm.transform.Rotate(new Vector3(0, 0, 200f));
-        leftArm.transform.Rotate(new Vector3(0, 0, -200f));
+        rightArm.transform.Rotate(new Vector3(0, -180, -200f));
+        leftArm.transform.Rotate(new Vector3(0, 180, 200f));
 
         yield return new WaitForSeconds(rainDelay);
 
@@ -535,6 +569,8 @@ public class FinalBossEnemyAI : BossAI
         lastProjectileShot = false;
 
         secondaryBossHand.ResetHand();
+        secondaryBossHand.InvokeAnimation("Retract");
+        secondaryBossHand.InvokeAnimation("Glove");
 
         alreadyShooting = false;
 
@@ -621,7 +657,6 @@ public class FinalBossEnemyAI : BossAI
 
         // SONIDO ---------> Move Arm //
 
-        primaryBossHand.transform.Rotate(new Vector3(0, 0, 180));
         primaryBossHand.BeginSafeTime();
 
         yield return new WaitForSeconds(punchDelay);
@@ -645,8 +680,6 @@ public class FinalBossEnemyAI : BossAI
         yield return new WaitForSeconds(warningDelay);
 
         // SONIDO ---------> Punch Swing //
-
-        primaryBossHand.transform.Rotate(new Vector3(0, 0, -180));
 
         primaryBossHand.MoveTillCollision(targetSlamDirection, punchingSpeed);
 
@@ -949,6 +982,8 @@ public class FinalBossEnemyAI : BossAI
 
         state = defaultState;
         targetTransform = null;
+
+        lastHandUsed = null;
 
         ResetColor();
         localMovement = Vector3.zero;

@@ -12,7 +12,6 @@ public class FinalBossAnimationController : MonoBehaviour
     [SerializeField] private string hurtTriggerName = "Hurt";
     [SerializeField] private string deathTriggerName = "Death";
 
-
     private Animator animator;
 
     private void Awake()
