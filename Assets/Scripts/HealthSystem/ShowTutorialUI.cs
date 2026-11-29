@@ -8,6 +8,10 @@ public class ShowTutorialUI : MonoBehaviour
 
     public GameObject panelTutorial;
 
+    private InputActionMap playerActionMap;
+
+    [SerializeField] private InputActionAsset inputActionsAsset;
+
     [Header("Frases por acción (usa {0} para la tecla/botón)")]
     [TextArea]
     private string tutorialMovimiento = "Pulsa {0} para moverte";
@@ -30,8 +34,6 @@ public class ShowTutorialUI : MonoBehaviour
     [TextArea]
     private string tutorialPause = "Pulsa {0} para abrir el menu de pausa";
 
-    private GlutenActionControls glutenActionControls;
-
     public enum MyEnum
     {
         Jump,
@@ -46,34 +48,33 @@ public class ShowTutorialUI : MonoBehaviour
         Pause
     }
 
-    private const string jumpPath = "Player/Jump";
-    private const string movePath = "Player/Move";
-    private const string dashPath = "Player/Dash";
-    private const string hookPath = "Player/Hook";
-    private const string attackPath = "Player/Attack";
-    private const string parryPath = "Player/Parry";
-    private const string interactPath = "Player/Action";
-    private const string rangedPath = "Player/RangedAttack";
-    private const string mapPath = "Player/Map";
-    private const string pausePath = "Player/Pause";
-
+    private const string jumpAction = "Jump";
+    private const string moveAction = "Move";
+    private const string dashAction = "Dash";
+    private const string hookAction = "Hook";
+    private const string attackAction = "Attack";
+    private const string parryAction = "Parry";
+    private const string interactAction = "Action";
+    private const string rangedAction = "RangedAttack";
+    private const string mapAction = "Map";
+    private const string pauseAction = "Pause";
 
     public MyEnum accionSeleccionada;
 
-    private string GetActionPath(MyEnum action)
+    private string GetActionName(MyEnum action)
     {
         return action switch
         {
-            MyEnum.Jump => jumpPath,
-            MyEnum.Move => movePath,
-            MyEnum.Dash => dashPath,
-            MyEnum.Hook => hookPath,
-            MyEnum.Attack => attackPath,
-            MyEnum.Parry => parryPath,
-            MyEnum.Action => interactPath,
-            MyEnum.RangedAttack => rangedPath,
-            MyEnum.Map => mapPath,
-            MyEnum.Pause => pausePath,
+            MyEnum.Jump => jumpAction,
+            MyEnum.Move => moveAction,
+            MyEnum.Dash => dashAction,
+            MyEnum.Hook => hookAction,
+            MyEnum.Attack => attackAction,
+            MyEnum.Parry => parryAction,
+            MyEnum.Action => interactAction,
+            MyEnum.RangedAttack => rangedAction,
+            MyEnum.Map => mapAction,
+            MyEnum.Pause => pauseAction,
             _ => ""
         };
     }
@@ -98,31 +99,33 @@ public class ShowTutorialUI : MonoBehaviour
 
     void Awake()
     {
-        glutenActionControls = new GlutenActionControls();
-        if (panelTutorial != null)
+        if (inputActionsAsset == null)
         {
-            panelTutorial.SetActive(false);
+            Debug.LogError("PlayerInputs: No se ha asignado el Input Action Asset.", this);
+            return;
         }
-    }
 
-    void OnEnable()
-    {
-        glutenActionControls?.Enable();
-    }
-
-    void OnDisable()
-    {
-        glutenActionControls?.Disable();
+        playerActionMap = inputActionsAsset.FindActionMap("Player", true);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
         PlayerController player = collision.GetComponent<PlayerController>();
-        if (player == null || tutorialUI == null) return;
-        Debug.Log(accionSeleccionada);
-        var action = glutenActionControls.FindAction(GetActionPath(accionSeleccionada));
-        Debug.Log(action);
-        if (action == null) return;
+        if (player == null || tutorialUI == null || panelTutorial == null || inputActionsAsset == null) return;
+
+        if (playerActionMap == null)
+        {
+            playerActionMap = inputActionsAsset.FindActionMap("Player", true);
+        }
+
+        string actionName = GetActionName(accionSeleccionada);
+        var action = playerActionMap != null ? playerActionMap.FindAction(actionName) : null;
+
+        if (action == null)
+        {
+            Debug.LogWarning($"ShowTutorialUI: No se encontró la acción '{actionName}' en el mapa 'Player'.", this);
+            return;
+        }
 
         string grupoActual = ObtenerDispositivoActivo();
         string buttonText = action.GetBindingDisplayString(InputBinding.MaskByGroup(grupoActual));
@@ -134,7 +137,6 @@ public class ShowTutorialUI : MonoBehaviour
 
         tutorialUI.text = string.Format(GetSentenceTemplate(accionSeleccionada), buttonText);
         panelTutorial.SetActive(true);
-        Debug.Log(buttonText);
     }
 
     private string ObtenerDispositivoActivo()
@@ -147,7 +149,7 @@ public class ShowTutorialUI : MonoBehaviour
 
             if (tiempoMando > tiempoTeclado && tiempoMando > tiempoRaton)
             {
-                return "Gamepad"; // Pon aquí el nombre exacto de tu esquema de mando
+                return "Gamepad";
             }
         }
 
