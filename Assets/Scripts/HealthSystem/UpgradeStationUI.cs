@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class UpgradeStationUI : MonoBehaviour
 {
@@ -10,7 +11,53 @@ public class UpgradeStationUI : MonoBehaviour
     [SerializeField] private HealthUpgradeMenu healthUpgradeMenu;
     [SerializeField] private CharacterStats characterStats;
 
-    private void Start()
+    [SerializeField] private Button closeUpgradeButton;
+    [SerializeField] private Button closeHealButton;
+    [SerializeField] private Button openUpgradeButton;
+
+	private void Awake()
+	{
+		if (playerInputs == null)
+			playerInputs = FindFirstObjectByType<PlayerInputs>();
+
+		if (healthUpgradeMenu == null)
+			healthUpgradeMenu = FindFirstObjectByType<HealthUpgradeMenu>();
+
+		if (characterStats == null)
+			characterStats = FindFirstObjectByType<CharacterStats>();
+
+		GameObject canvasObject = GameObject.Find("MejoraCanvas");
+
+		if (canvasObject != null)
+		{
+			if (healUpgradePanel == null)
+				healUpgradePanel = canvasObject.transform.Find("HealPanel")?.gameObject;
+
+			if (upgradePanel == null)
+				upgradePanel = canvasObject.transform.Find("UpgradePanel")?.gameObject;
+
+            if (closeUpgradeButton == null)
+                closeUpgradeButton = canvasObject.transform.Find("UpgradePanel/CloseButton")?.GetComponent<Button>();
+
+            if (closeHealButton == null)
+                closeHealButton = canvasObject.transform.Find("HealPanel/CloseButton")?.GetComponent<Button>();
+
+            if (openUpgradeButton == null)
+                openUpgradeButton = canvasObject.transform.Find("HealPanel/UpgradeButton")?.GetComponent<Button>();
+
+            if (closeUpgradeButton != null)
+                closeUpgradeButton.onClick.AddListener(CloseUpgradePanel);
+
+            if (closeHealButton != null)
+                closeHealButton.onClick.AddListener(CloseHealPanel);
+            
+            if (openUpgradeButton != null)
+                openUpgradeButton.onClick.AddListener(OpenUpgradePanel);
+
+		}
+
+	}
+	private void Start()
     {
         SetPanel(false, healUpgradePanel);
         SetPanel(false, upgradePanel);

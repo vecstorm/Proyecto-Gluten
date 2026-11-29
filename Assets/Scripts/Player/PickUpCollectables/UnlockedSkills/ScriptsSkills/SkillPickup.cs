@@ -2,11 +2,9 @@ using UnityEngine;
 
 public class SkillPickup : MonoBehaviour
 {
-
-
     [SerializeField] private SkillData skillToUnlock;
 
-    private bool collected = false;
+    [SerializeField] private bool collected = false;
 
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -38,5 +36,24 @@ public class SkillPickup : MonoBehaviour
         //Animaciones sonidos y particulas
         ParticleManager.SpawnParticles("PickObject", transform.position, Quaternion.identity);
         Destroy(gameObject);
+    }
+
+    private void Start()
+    {
+        if (GameSave.data != null && GameSave.data.hasSave) { 
+            Debug.Log("SkillPickup Start: " + skillToUnlock.skillName);
+        Debug.Log("SkillPickup Start: " + skillToUnlock.skillId);
+        Debug.Log("SkillPickup Start: " + GameSave.data.unlockedSkillIds.Count);
+        Debug.Log("SkillPickup Start: " + string.Join(", ", GameSave.data.unlockedSkillIds));
+        if (skillToUnlock != null &&
+            !string.IsNullOrEmpty(skillToUnlock.skillId) &&
+            GameSave.data != null &&
+            GameSave.data.unlockedSkillIds != null &&
+            GameSave.data.unlockedSkillIds.Contains(skillToUnlock.skillId))
+        {
+            Debug.Log("Habilidad ya desbloqueada: " + skillToUnlock.skillName);
+            Destroy(gameObject);
+        }
+        }
     }
 }

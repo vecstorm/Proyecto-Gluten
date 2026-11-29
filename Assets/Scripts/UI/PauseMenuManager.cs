@@ -1,0 +1,87 @@
+
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+
+public class MenuPauseManager : MonoBehaviour
+{
+    public static MenuPauseManager Instance;
+
+    [SerializeField] private GameObject pauseMenu;
+
+    private bool isPaused = false;
+
+    [SerializeField] private GameObject imageToDisable;
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+
+        DontDestroyOnLoad(gameObject);
+    }
+
+    private void Update()
+    {
+        if (SceneManager.GetActiveScene().name == "SceneMenus")
+            return;
+
+        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            if (isPaused)
+                ResumeGame();
+            else
+                PauseGame();
+        }
+    }
+
+    public void PauseGame()
+    {
+        if (pauseMenu == null) return;
+
+        imageToDisable = GameObject.FindGameObjectWithTag("ImageToDisable");
+
+        if(imageToDisable != null)
+        {
+            imageToDisable.SetActive(false); //Desabilitar la imagen para que el panel de opciones funcione. Sino el raycast lo tapaba
+        }
+
+        pauseMenu.SetActive(true);
+        Time.timeScale = 0f;
+        isPaused = true;
+    }
+
+    public void ResumeGame()
+    {
+
+        if (imageToDisable != null)
+        {
+            imageToDisable.SetActive(true);
+        }
+
+        pauseMenu.SetActive(false);
+        Time.timeScale = 1f;
+        isPaused = false;
+    }
+
+    public void ReturnToGameMenu()
+    {
+        SceneManager.LoadScene("SceneMenus");
+    }
+
+    public void SetCanvasActive(GameObject canva)
+    {
+        canva.SetActive(true);
+    }
+
+    public void SetCanvasNotActive(GameObject canva)
+    {
+        canva.SetActive(false);
+    }
+
+}

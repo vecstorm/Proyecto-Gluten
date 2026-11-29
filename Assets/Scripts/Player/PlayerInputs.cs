@@ -63,6 +63,8 @@ public class PlayerInputs : MonoBehaviour
     /// </summary>
     private InputAction actionAction;
 
+    private InputAction mapAction;
+
     #endregion
 
     #region Input Values
@@ -122,6 +124,8 @@ public class PlayerInputs : MonoBehaviour
     /// </summary>
     private bool actionPressed;
 
+    private bool mapPressed;
+
     /// <summary>
     /// [Getter] Indica si se ha pulsado el salto durante este frame.
     /// </summary>
@@ -161,6 +165,8 @@ public class PlayerInputs : MonoBehaviour
     /// [Getter] Indica si se ha solicitado realizar una acción.
     /// </summary>
     public bool ActionPressed => actionPressed;
+
+    public bool MapPressed => mapPressed;
 
     #endregion
 
@@ -243,6 +249,7 @@ public class PlayerInputs : MonoBehaviour
         rangedAttackAction = playerActionMap.FindAction("RangedAttack", true);
         parryAction = playerActionMap.FindAction("Parry", true);
         actionAction = playerActionMap.FindAction("Action", true);
+        mapAction = playerActionMap.FindAction("Map", true);
     }
 
     private void OnEnable()
@@ -297,6 +304,9 @@ public class PlayerInputs : MonoBehaviour
 
         if (actionAction.WasPressedThisFrame())
             actionPressed = true;
+
+        if(mapAction.WasPressedThisFrame())
+            mapPressed = true;
     }
 
     #endregion
@@ -410,6 +420,11 @@ public class PlayerInputs : MonoBehaviour
     public void ConsumeActionPressed()
     {
         actionPressed = false;
+    }
+
+    public void ConsumeMapPressed()
+    {
+        mapPressed = false;
     }
 
     #endregion
