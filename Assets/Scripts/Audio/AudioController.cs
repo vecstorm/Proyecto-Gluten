@@ -172,8 +172,9 @@ public class AudioController : MonoBehaviour
     #region FMOD Events
 
     [Header("Music")]
-    [SerializeField] private FMODUnity.EventReference mainSong;
-    [SerializeField] private FMODUnity.EventReference creditsSong;
+    [SerializeField] private FMODUnity.EventReference level0Song;
+    [SerializeField] private FMODUnity.EventReference level1Song;
+    [SerializeField] private FMODUnity.EventReference level2Song;
 
     [Header("Player")]
     [SerializeField] private FMODUnity.EventReference playerMovementSFX;
@@ -198,10 +199,15 @@ public class AudioController : MonoBehaviour
 
     #region Music Instances
 
-    private FMOD.Studio.EventInstance mainSongInstance;
+    private FMOD.Studio.EventInstance level0Instance;
+    private FMOD.Studio.EventInstance level1Instance;
+    private FMOD.Studio.EventInstance level2Instance;
     private FMOD.Studio.EventInstance creditsSongInstance;
 
     #endregion
+
+    private int activeMusicLevel = 0;
+    private int currentMusicState = 0;
 
     #region Singleton
 
@@ -219,22 +225,14 @@ public class AudioController : MonoBehaviour
         CreateMusicInstances();
     }
 
-    private void OnEnable()
-    {
-        SceneManager.sceneLoaded += OnSceneLoaded;
-    }
-
-    private void OnDisable()
-    {
-        SceneManager.sceneLoaded -= OnSceneLoaded;
-    }
-
     private void OnDestroy()
     {
         if (Instance != this)
             return;
 
-        StopAndRelease(ref mainSongInstance);
+        StopAndRelease(ref level0Instance);
+        StopAndRelease(ref level1Instance);
+        StopAndRelease(ref level2Instance);
         StopAndRelease(ref creditsSongInstance);
 
         Instance = null;
@@ -244,40 +242,103 @@ public class AudioController : MonoBehaviour
 
     #region Music
 
-    private void CreateMusicInstances()
-    {
-        mainSongInstance = FMODUnity.RuntimeManager.CreateInstance(mainSong);
-        creditsSongInstance = FMODUnity.RuntimeManager.CreateInstance(creditsSong);
-    }
-
     private void Start()
     {
-        PlayMusicForScene(SceneManager.GetActiveScene().name);
+        PlayMusicLevel0();
     }
 
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    private void CreateMusicInstances()
     {
-        PlayMusicForScene(scene.name);
+        level0Instance = FMODUnity.RuntimeManager.CreateInstance(level0Song);
+        level1Instance = FMODUnity.RuntimeManager.CreateInstance(level1Song);
+        level2Instance = FMODUnity.RuntimeManager.CreateInstance(level2Song);
     }
 
-    private void PlayMusicForScene(string sceneName)
+    public void SetCurrentMusicState(int state)
+    {
+        currentMusicState = Mathf.Clamp(state, 0, 2);
+
+        switch (activeMusicLevel)
+        {
+            case 0:
+                SetLevel0MusicState(currentMusicState);
+                break;
+
+            case 1:
+                SetLevel1MusicState(currentMusicState);
+                break;
+
+            case 2:
+                SetLevel2MusicState(currentMusicState);
+                break;
+        }
+    }
+
+    public void PlayCurrentSong()
+    {
+        switch (activeMusicLevel)
+        {
+            case 0:
+                PlayMusicLevel0();
+                break;
+
+            case 1:
+                PlayMusicLevel1();
+                break;
+
+            case 2:
+                PlayMusicLevel2();
+                break;
+        }
+    }
+
+    public void PlayMusicLevel0()
     {
         StopMusicInstances();
 
-        if (sceneName == "MainMenuGame")
-        {
-            mainSongInstance.start();
-        }
-        else if (sceneName == "CreditsScene")
-        {
-            creditsSongInstance.start();
-        }
+        activeMusicLevel = 0;
+
+        level0Instance.setParameterByName(
+            "TutorialMusicState",
+            currentMusicState
+        );
+
+        level0Instance.start();
+    }
+
+    public void PlayMusicLevel1()
+    {
+        StopMusicInstances();
+
+        activeMusicLevel = 1;
+
+        level1Instance.setParameterByName(
+            "Level1MusicState",
+            currentMusicState
+        );
+
+        level1Instance.start();
+    }
+
+    public void PlayMusicLevel2()
+    {
+        StopMusicInstances();
+
+        activeMusicLevel = 2;
+
+        level2Instance.setParameterByName(
+            "Level2MusicState",
+            currentMusicState
+        );
+
+        level2Instance.start();
     }
 
     private void StopMusicInstances()
     {
-        StopInstance(mainSongInstance);
-        StopInstance(creditsSongInstance);
+        StopInstance(level0Instance);
+        StopInstance(level1Instance);
+        StopInstance(level2Instance);
     }
 
     /// <summary>
@@ -285,10 +346,65 @@ public class AudioController : MonoBehaviour
     /// </summary>
     public void PauseAndResumeMainSong()
     {
-        if (mainSongInstance.getPaused(out bool paused) == FMOD.RESULT.OK)
+        if (level0Instance.getPaused(out bool paused0) == FMOD.RESULT.OK)
         {
-            mainSongInstance.setPaused(!paused);
+            level0Instance.setPaused(!paused0);
         }
+
+        if (level1Instance.getPaused(out bool paused1) == FMOD.RESULT.OK)
+        {
+            level1Instance.setPaused(!paused1);
+        }
+
+        if (level2Instance.getPaused(out bool paused2) == FMOD.RESULT.OK)
+        {
+            level2Instance.setPaused(!paused2);
+        }
+    }
+
+    /// <summary>
+    /// Cambia la sección musical mediante el parámetro MusicState de FMOD.
+    /// 0 = Primera sección.
+    /// 1 = Segunda sección.
+    /// 2 = Tercera sección.
+    /// </summary>
+    public void SetLevel0MusicState(int state)
+    {
+        if (!level0Instance.isValid())
+        {
+            Debug.LogWarning("No existe una instancia válida de música.");
+            return;
+        }
+
+        state = Mathf.Clamp(state, 0, 2);
+
+        level0Instance.setParameterByName("TutorialMusicState", state);
+    }
+
+    public void SetLevel1MusicState(int state)
+    {
+        if (!level1Instance.isValid())
+        {
+            Debug.LogWarning("No existe una instancia válida de música.");
+            return;
+        }
+
+        state = Mathf.Clamp(state, 0, 2);
+
+        level1Instance.setParameterByName("Level1MusicState", state);
+    }
+
+    public void SetLevel2MusicState(int state)
+    {
+        if (!level2Instance.isValid())
+        {
+            Debug.LogWarning("No existe una instancia válida de música.");
+            return;
+        }
+
+        state = Mathf.Clamp(state, 0, 2);
+
+        level2Instance.setParameterByName("Level2MusicState", state);
     }
 
     #endregion

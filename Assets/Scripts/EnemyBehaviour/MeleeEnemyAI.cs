@@ -364,6 +364,8 @@ public class MeleeEnemyAI : TroopAI
     // Comportamiento de transición a IDLE
     private void ToIdle()
     {
+        ExitCombat();
+
         timer = Random.Range(minPatrolDelay, maxPatrolDelay);
         localMovement = Vector3.zero;
         detection.EnableVision();
@@ -376,6 +378,8 @@ public class MeleeEnemyAI : TroopAI
     // Comportamiento de transición a PATROL
     private void ToPatrol()
     {
+        ExitCombat();
+
         lastTargetPos = Vector3.zero;
         timer = Random.Range(minIdleDelay, maxIdleDelay);
         detection.EnableVision();
@@ -396,6 +400,8 @@ public class MeleeEnemyAI : TroopAI
     // Comportamiento de transición a CHASING
     private void ToChasing()
     {
+        EnterCombat();
+
         alreadyStopped = false;
 
         detection.DisableVision();
@@ -440,6 +446,8 @@ public class MeleeEnemyAI : TroopAI
     // Comportamiento de transición a DEAD
     protected void ToDead()
     {
+        ExitCombat();
+
         ParticleManager.SpawnParticles("DeathImpact", transform.position, Quaternion.identity);
 
         hitbox.enabled = false;
@@ -589,6 +597,8 @@ public class MeleeEnemyAI : TroopAI
     // Logica de reseteo del enemigo
     public override void ResetEnemy()
     {
+        ExitCombat();
+        
         if (!canRespawn) return;
 
         gameObject.SetActive(true);

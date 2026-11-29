@@ -33,6 +33,8 @@ public abstract class EnemyAI : MonoBehaviour
     private SpriteRenderer spriteRenderer;
     protected Material material;
 
+    private bool isInCombat = false;
+
     protected virtual void InitializeBasicComponents()
     {
         EnemyManager.EnemiesOnMap.Add(this);
@@ -41,6 +43,28 @@ public abstract class EnemyAI : MonoBehaviour
         invertedDirection = transform.rotation == Quaternion.Euler(0, 180, 0);
         rb = GetComponent<Rigidbody2D>();
         characterStats = GetComponent<CharacterStats>();
+    }
+
+    protected void EnterCombat()
+    {
+        if (isInCombat || isDead)
+            return;
+
+        isInCombat = true;
+
+        if (CombatMusicController.Instance != null)
+            CombatMusicController.Instance.SetEnemyCombat(this, true);
+    }
+
+    protected void ExitCombat()
+    {
+        if (!isInCombat)
+            return;
+
+        isInCombat = false;
+
+        if (CombatMusicController.Instance != null)
+            CombatMusicController.Instance.SetEnemyCombat(this, false);
     }
 
     protected virtual void Flip()

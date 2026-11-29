@@ -606,6 +606,7 @@ public class PlayerController : MonoBehaviour
 
             case PlayerState.Dead:
 
+                AudioController.Instance.PauseAndResumeMainSong();
                 playerMovement.RestoreGravity();
 
                 playerHook.CancelHook();
@@ -1046,6 +1047,8 @@ public class PlayerController : MonoBehaviour
         if (currentState != PlayerState.Dead)
             return;
 
+        AudioController.Instance.SetCurrentMusicState(1);
+        AudioController.Instance.PlayCurrentSong();
         AudioController.Instance.PlayPlayerStatus(PlayerStatusSFX.Respawn);
 
         // Determinamos la posici�n de reaparici�n
@@ -1087,6 +1090,9 @@ public class PlayerController : MonoBehaviour
 
         // Volvemos al estado inicial
         ChangeState(PlayerState.Idle);
+
+        AudioController.Instance.SetLevel0MusicState(1);
+        AudioController.Instance.PauseAndResumeMainSong();
     }
 
     #endregion

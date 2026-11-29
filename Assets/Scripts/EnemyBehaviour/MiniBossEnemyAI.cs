@@ -115,6 +115,8 @@ public class MiniBossEnemyAI : BossAI
 
     private void OnDisable()
     {
+        ExitCombat();
+
         characterStats.OnDeath -= ToDead;
         characterStats.OnDamageTaken -= CheckHealthLeft;
         characterStats.OnDamageTaken -= DamageReaction;
@@ -192,6 +194,7 @@ public class MiniBossEnemyAI : BossAI
 
         if (timer >= introTime)
         {
+            EnterCombat();
             ProbabilityToAct(baseAttackProbability, ToAttack, ToPreparingJump);
             timer = 0;
         }
@@ -645,6 +648,8 @@ public class MiniBossEnemyAI : BossAI
     // Inicia el proceso de muerte del enemigo
     private void ToDead()
     {
+        ExitCombat();
+
         isDead = true;
         gameObject.SetActive(false);
         bossArea.DisableDoors();
@@ -661,6 +666,8 @@ public class MiniBossEnemyAI : BossAI
     // Logica de reseteo del enemigo
     public override void ResetEnemy()
     {
+        ExitCombat();
+
         if (isDead) return;
 
         if (bossArea != null) 

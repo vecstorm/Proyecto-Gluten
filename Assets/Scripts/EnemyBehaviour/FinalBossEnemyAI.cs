@@ -141,6 +141,8 @@ public class FinalBossEnemyAI : BossAI
 
     private void OnDisable()
     {
+        ExitCombat();
+
         characterStats.OnDeath -= ToDead;
         characterStats.OnDamageTaken -= DamageReaction;
         characterStats.OnDamageBlocked -= DamageArmour;
@@ -216,6 +218,7 @@ public class FinalBossEnemyAI : BossAI
 
         if (timer <= 0)
         {
+            EnterCombat();
             if (slamAfterIntro)
             {
                 ToSlamming();
@@ -867,6 +870,8 @@ public class FinalBossEnemyAI : BossAI
     // Inicia el proceso de muerte del enemigo
     private void ToDead()
     {
+        ExitCombat();
+
         AudioController.Instance.PlayFinalBoss(FinalBossSFX.Death, transform);
 
         isDead = true;
@@ -903,6 +908,8 @@ public class FinalBossEnemyAI : BossAI
     // Logica de reseteo del enemigo
     public override void ResetEnemy()
     {
+        ExitCombat();
+
         if (isDead) return;
 
         Debug.Log("FINAL BOSS RESETED");

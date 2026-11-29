@@ -5231,6 +5231,7 @@ GameObject:
   m_Component:
   - component: {fileID: 788737522}
   - component: {fileID: 788737521}
+  - component: {fileID: 788737523}
   m_Layer: 0
   m_Name: AudioController
   m_TagString: Untagged
@@ -5250,20 +5251,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 69c18c605c7075b48a21c836f261cd6d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioController
-  mainSong:
+  level0Song:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
-  creditsSong:
+      Data1: -1435680688
+      Data2: 1240157821
+      Data3: 1446512257
+      Data4: 1455438548
+    Path: event:/TutorialMusic
+  level1Song:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 1251370492
+      Data2: 1290683926
+      Data3: -530398583
+      Data4: -1632204422
+    Path: event:/LevelMusic
+  level2Song:
+    Guid:
+      Data1: 1979499312
+      Data2: 1130758045
+      Data3: -1969430398
+      Data4: 7168838
+    Path: event:/FinalLevelMusic
   playerMovementSFX:
     Guid:
       Data1: -173611380
@@ -5356,6 +5364,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &788737523
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 788737520}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2b734f0ae0b05643ac7619f8468dfd7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CombatMusicController
+  combatExitDelay: 5
 --- !u!1001 &790776256
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10104,6 +10125,22 @@ PrefabInstance:
       propertyPath: skillManager
       value: 
       objectReference: {fileID: 603519867}
+    - target: {fileID: 6413751089638512161, guid: 7bee0321503cc9647a36e1374d1c6c42, type: 3}
+      propertyPath: damageFlashColor.a
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6413751089638512161, guid: 7bee0321503cc9647a36e1374d1c6c42, type: 3}
+      propertyPath: damageFlashColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6413751089638512161, guid: 7bee0321503cc9647a36e1374d1c6c42, type: 3}
+      propertyPath: damageFlashColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6413751089638512161, guid: 7bee0321503cc9647a36e1374d1c6c42, type: 3}
+      propertyPath: damageFlashColor.r
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -15262,7 +15299,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2653306737574805474, guid: 154c5d7881d42c84eb0394b48856f55a, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3900752349702380236, guid: 154c5d7881d42c84eb0394b48856f55a, type: 3}
       propertyPath: m_LocalPosition.x

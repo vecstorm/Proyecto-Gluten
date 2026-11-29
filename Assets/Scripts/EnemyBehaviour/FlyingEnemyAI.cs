@@ -420,6 +420,8 @@ public class FlyingEnemyAI : TroopAI
     // Comportamiento de transición a CHASING
     private void ToChasing()
     {
+        EnterCombat();
+
         ResetTimer();
         state = ENEMY_STATE.CHASING;
     }
@@ -427,6 +429,8 @@ public class FlyingEnemyAI : TroopAI
     // Comportamiento de transición a ATTACK
     private void ToAttack()
     {
+        EnterCombat();
+
         ResetTimer();
         state = ENEMY_STATE.ATTACK;
     }
@@ -434,6 +438,8 @@ public class FlyingEnemyAI : TroopAI
     // Comportamiento de transición a RAMMING
     private void ToRamming()
     {
+        EnterCombat();
+
         ResetTimer();
         state = ENEMY_STATE.RAMMING;
     }
@@ -448,6 +454,8 @@ public class FlyingEnemyAI : TroopAI
     // Comportamiento de transición a RETREAT
     private void ToRetreat()
     {
+        ExitCombat();
+
         ResetTimer();
         state = ENEMY_STATE.RETREAT;
     }
@@ -455,6 +463,8 @@ public class FlyingEnemyAI : TroopAI
     // Comportamiento de transición a DEAD
     private void ToDead()
     {
+        ExitCombat();
+
         if (!alreadyUnwrapped)
         {
             InvokeAnimationTrigger(ENEMY_STATE.DEAD);
@@ -771,6 +781,8 @@ public class FlyingEnemyAI : TroopAI
     // Logica de reseteo del enemigo
     public override void ResetEnemy()
     {
+        ExitCombat();
+        
         if (!canRespawn) return;
 
         rb.gravityScale = 0;

@@ -328,6 +328,8 @@ public class ProjectileEnemyAI : TroopAI
     // Comportamiento de transición a PATROL
     private void ToPatrol()
     {
+        ExitCombat();
+
         InvokeAnimationTrigger(ENEMY_STATE.IDLE);
 
         Debug.Log("Changed to PATROL");
@@ -344,6 +346,8 @@ public class ProjectileEnemyAI : TroopAI
     // Comportamiento de transición a CHASING
     private void ToChasing()
     {
+        EnterCombat();
+
         alreadyStopped = false;
 
         Debug.Log("Changed to CHASING");
@@ -362,6 +366,8 @@ public class ProjectileEnemyAI : TroopAI
     // Comportamiento de transición a ATTACK
     private void ToAttack()
     {
+        EnterCombat();
+
         alreadyStopped = false;
 
         Debug.Log("Changed to ATTACK");
@@ -394,7 +400,9 @@ public class ProjectileEnemyAI : TroopAI
     // Comportamiento de transición a DEAD
     protected void ToDead()
     {
-        // SONIDO ---------> Death //
+        ExitCombat();
+
+        AudioController.Instance.PlayRangedEnemy(RangedEnemySFX.Death, transform);
         ParticleManager.SpawnParticles("DeathImpact", transform.position, Quaternion.identity);
 
         isDead = true;
@@ -502,7 +510,7 @@ public class ProjectileEnemyAI : TroopAI
             projectileController.SetContactDamage(chargedProjectileDamage);
         }
 
-        // SONIDO ---------> Shoot //
+        AudioController.Instance.PlayRangedEnemy(RangedEnemySFX.Shoot, transform);
         ParticleManager.SpawnParticles("ProjectileEnemyShot", transform.position, transform.right);
     }
 
@@ -522,13 +530,15 @@ public class ProjectileEnemyAI : TroopAI
     // Como reacciona el enemigo al recibir daño
     private void DamageReaction()
     {
-        // SONIDO ---------> Hurt //
+        AudioController.Instance.PlayRangedEnemy(RangedEnemySFX.Hurt, transform);
         FlashColor();
     }
 
     // Logica de reseteo del enemigo
     public override void ResetEnemy()
     {
+        ExitCombat();
+
         if (!canRespawn) return;
 
         gameObject.SetActive(true);
