@@ -381,7 +381,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterStats
   team: 2
-  maxHealth: 30
+  maxHealth: 100
   currentHealth: 0
   healthUI: {fileID: 0}
   maxStamina: 100
@@ -391,7 +391,7 @@ MonoBehaviour:
   parryWindow: 0.15
   parryCooldown: 0.5
   currentXp: 0
-  knockbackForce: 3
+  knockbackForce: 0
   healthUpgradeCount: 0
   attackUpgradeCount: 0
   initialHealthUpgradeCost: 30
@@ -411,7 +411,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::XpDropEnemy
   xp: {fileID: 11400000, guid: 9176ec461dd75c942ba53da31aadde20, type: 2}
-  key: {fileID: 11400000, guid: ca70f711892bd98409a6e296246e8c7c, type: 2}
+  key: {fileID: 11400000, guid: 5d24b0409a64e1d40b95701b59fb5f8b, type: 2}
 --- !u!1 &4185391795003541766
 GameObject:
   m_ObjectHideFlags: 0
