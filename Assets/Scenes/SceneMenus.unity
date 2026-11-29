@@ -857,6 +857,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 162696782}
   m_CullTransparentMesh: 1
+--- !u!114 &163661080 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7239496118211601513, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
+  m_PrefabInstance: {fileID: 9087174437374719562}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!1001 &165689060
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2275,6 +2286,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 344651681}
   m_CullTransparentMesh: 1
+--- !u!114 &347993398 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3836186503067213006, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
+  m_PrefabInstance: {fileID: 9087174437374719562}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!1 &348078129 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6337539373290019327, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
@@ -7092,7 +7114,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8932658818319315536, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
   m_PrefabInstance: {fileID: 9087174437374719562}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1206583134}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 47e2e58590baca941ac68c72234242ed, type: 3}
@@ -10371,6 +10393,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1fa36afaefbf02046b859ebca223c5c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonsSound
+--- !u!1 &1206583134 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2788248517908220910, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
+  m_PrefabInstance: {fileID: 9087174437374719562}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1241970303 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7786316611091256550, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
@@ -11006,6 +11033,21 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 605439669215583179, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
   m_PrefabInstance: {fileID: 9087174437374719562}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1403547752
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1206583134}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 437382399cf8bf84489c4fabe313f7c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioUIController
+  generalSlider: {fileID: 1872713326}
+  musicSlider: {fileID: 347993398}
+  sfxSlider: {fileID: 163661080}
 --- !u!1 &1406569570
 GameObject:
   m_ObjectHideFlags: 0
@@ -14770,6 +14812,17 @@ MonoBehaviour:
   animationDuration: 0.2
   punchScale: 0.15
   punchDuration: 0.25
+--- !u!114 &1872713326 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8431568208365470361, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
+  m_PrefabInstance: {fileID: 9087174437374719562}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!1 &1878214229 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 723199622616807248, guid: f25dcd618d3acd64795bf8bb32edb6c9, type: 3}
@@ -15235,7 +15288,7 @@ GameObject:
   - component: {fileID: 1890283507}
   - component: {fileID: 1890283508}
   m_Layer: 5
-  m_Name: SliderVFXSound
+  m_Name: SliderMusicSound
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -17642,7 +17695,7 @@ GameObject:
   - component: {fileID: 1073546320929463601}
   - component: {fileID: 4302287671570575597}
   - component: {fileID: 3923190048110458129}
-  - component: {fileID: 5178307688946931672}
+  - component: {fileID: 8932658817639855558}
   - component: {fileID: 8932658817639855557}
   m_Layer: 5
   m_Name: CanvaMenuOptions
@@ -18650,7 +18703,6 @@ GameObject:
   m_Component:
   - component: {fileID: 8665334279755516514}
   - component: {fileID: 763535895260391964}
-  - component: {fileID: 8665334279755516516}
   - component: {fileID: 8665334279755516515}
   - component: {fileID: 4174540911411904061}
   m_Layer: 5
@@ -18684,20 +18736,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &5178307688946931672
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2788248518319148155}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 34cacdda27f32b745a8ef6947200eeba, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AudioSettingsManager
-  VolumeSFXSlider: {fileID: 7239496117800641532}
-  VolumeGeneralSlider: {fileID: 8431568207702656268}
 --- !u!223 &5212333050291006081
 Canvas:
   m_ObjectHideFlags: 0
@@ -20617,22 +20655,6 @@ MonoBehaviour:
   animationDuration: 0.2
   punchScale: 0.15
   punchDuration: 0.25
---- !u!114 &8665334279755516516
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5139802908610542765}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4bc073f0346ce62409970f9138bd28a6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ButtonHover
-  scaleMultiplier: 1.1
-  animationDuration: 0.2
-  punchScale: 0.15
-  punchDuration: 0.25
 --- !u!114 &8771864776700499904
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20739,6 +20761,21 @@ MonoBehaviour:
   CanvasRebinding: {fileID: 3659394061380517239}
   keyboardRebinding: {fileID: 541205643}
   controllerRebinding: {fileID: 1457512769}
+--- !u!114 &8932658817639855558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2788248518319148155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 437382399cf8bf84489c4fabe313f7c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioUIController
+  generalSlider: {fileID: 8431568207702656268}
+  musicSlider: {fileID: 1890283508}
+  sfxSlider: {fileID: 7239496117800641532}
 --- !u!1 &8985619126220256810
 GameObject:
   m_ObjectHideFlags: 0
@@ -21070,6 +21107,10 @@ PrefabInstance:
       propertyPath: m_RebindOverlay
       value: 
       objectReference: {fileID: 1941322802}
+    - target: {fileID: 1318509496125352766, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
+      propertyPath: m_Name
+      value: SliderMusicSound
+      objectReference: {fileID: 0}
     - target: {fileID: 1556762674348803967, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
       propertyPath: m_SizeDelta.x
       value: 270
@@ -22046,10 +22087,14 @@ PrefabInstance:
       propertyPath: m_RebindOverlay
       value: 
       objectReference: {fileID: 1941322802}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 5178307689894826061, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2788248517908220910, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
+      insertIndex: 5
+      addedObject: {fileID: 1403547752}
     - targetCorrespondingSourceObject: {fileID: 5139802907947957048, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
       insertIndex: 1
       addedObject: {fileID: 951730582}
