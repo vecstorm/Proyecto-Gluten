@@ -27,8 +27,10 @@ public class EnemyProjectileController : MonoBehaviour
     private readonly HashSet<IDamageable> hitTargets = new HashSet<IDamageable>();
 
     [SerializeField] private bool flyingEnemy;
+    [SerializeField] private bool rangedEnemy;
 
     private FMOD.Studio.EventInstance flyingProjectileInstance;
+    private FMOD.Studio.EventInstance rangedProjectileInstance;
 
     private void Awake()
     {
@@ -44,6 +46,9 @@ public class EnemyProjectileController : MonoBehaviour
         }
         if (flyingEnemy)
             flyingProjectileInstance = AudioController.Instance.PlayFlyingEnemy(FlyingEnemySFX.ProjectileMovement);
+
+        if (rangedEnemy)
+            rangedProjectileInstance = AudioController.Instance.PlayRangedEnemy(RangedEnemySFX.ProjectileMovement);
     }
 
     private void FixedUpdate()
@@ -71,6 +76,7 @@ public class EnemyProjectileController : MonoBehaviour
                 followParticles.transform.localScale = Vector3.one;
                 followParticles.Stop(true, ParticleSystemStopBehavior.StopEmitting);
                 AudioController.Instance.StopSFX(ref flyingProjectileInstance);
+                AudioController.Instance.StopSFX(ref rangedProjectileInstance);
             }
 
             if (impactParticlesPrefab != null)
@@ -86,7 +92,10 @@ public class EnemyProjectileController : MonoBehaviour
                         Quaternion rotation = Quaternion.FromToRotation(Vector3.up, hit.normal);
 
                         ParticleSystem particle = Instantiate(impactParticlesPrefab, hit.point, rotation);
-                        AudioController.Instance.PlayFlyingEnemy(FlyingEnemySFX.ProjectileImpact);
+                        if (flyingEnemy)
+                            AudioController.Instance.PlayFlyingEnemy(FlyingEnemySFX.ProjectileImpact);
+                        if (rangedEnemy)
+                            AudioController.Instance.PlayRangedEnemy(RangedEnemySFX.ProjectileImpact);
 
                         if (scaleWithLocalScale)
                         {
@@ -102,6 +111,8 @@ public class EnemyProjectileController : MonoBehaviour
                     Instantiate(impactParticlesPrefab, transform.position, Quaternion.identity);
                     if (flyingEnemy)
                         AudioController.Instance.PlayFlyingEnemy(FlyingEnemySFX.ProjectileImpact);
+                    if (rangedEnemy)
+                        AudioController.Instance.PlayRangedEnemy(RangedEnemySFX.ProjectileImpact);
                 }
             }
 
@@ -157,5 +168,6 @@ public class EnemyProjectileController : MonoBehaviour
     private void OnDestroy()
     {
         AudioController.Instance.StopSFX(ref flyingProjectileInstance);
+        AudioController.Instance.StopSFX(ref rangedProjectileInstance);
     }
 }

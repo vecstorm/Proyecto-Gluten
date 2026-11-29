@@ -131,4 +131,9 @@ public class EnemyAnimationController : MonoBehaviour
     {
         AudioController.Instance.PlayFlyingEnemy(FlyingEnemySFX.Flapping);
     }
+
+    public void OnRangedStep()
+    {
+        AudioController.Instance.PlayRangedEnemy(RangedEnemySFX.Footstep);
+    }
 }

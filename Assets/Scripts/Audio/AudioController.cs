@@ -416,9 +416,15 @@ public class AudioController : MonoBehaviour
         return instance;
     }
 
-    public void PlayRangedEnemy(RangedEnemySFX action)
+    public FMOD.Studio.EventInstance PlayRangedEnemy(RangedEnemySFX action)
     {
-        PlayEvent(rangedEnemySFX, "RangedEnemyActions", (int)action);
+        FMOD.Studio.EventInstance instance =
+            FMODUnity.RuntimeManager.CreateInstance(rangedEnemySFX);
+
+        instance.setParameterByName("RangedEnemyActions", (int)action);
+        instance.start();
+
+        return instance;
     }
 
     #endregion
