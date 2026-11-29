@@ -32,8 +32,87 @@ Transform:
   - {fileID: 6958980305450886132}
   - {fileID: 6143734041298441254}
   - {fileID: 6169791270111055488}
+  - {fileID: 4794003617078908035}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &3421634163014512806
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4461773454960056488}
+    m_Modifications:
+    - target: {fileID: 7399553189161172639, guid: 55f38381a00ae6a43a180b63bca8aabc, type: 3}
+      propertyPath: m_Name
+      value: Plataforma_Pituleta
+      objectReference: {fileID: 0}
+    - target: {fileID: 7925120140390114341, guid: 55f38381a00ae6a43a180b63bca8aabc, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.44
+      objectReference: {fileID: 0}
+    - target: {fileID: 7925120140390114341, guid: 55f38381a00ae6a43a180b63bca8aabc, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.44
+      objectReference: {fileID: 0}
+    - target: {fileID: 7925120140390114341, guid: 55f38381a00ae6a43a180b63bca8aabc, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.44
+      objectReference: {fileID: 0}
+    - target: {fileID: 7925120140390114341, guid: 55f38381a00ae6a43a180b63bca8aabc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.55
+      objectReference: {fileID: 0}
+    - target: {fileID: 7925120140390114341, guid: 55f38381a00ae6a43a180b63bca8aabc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.232
+      objectReference: {fileID: 0}
+    - target: {fileID: 7925120140390114341, guid: 55f38381a00ae6a43a180b63bca8aabc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7925120140390114341, guid: 55f38381a00ae6a43a180b63bca8aabc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7925120140390114341, guid: 55f38381a00ae6a43a180b63bca8aabc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7925120140390114341, guid: 55f38381a00ae6a43a180b63bca8aabc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7925120140390114341, guid: 55f38381a00ae6a43a180b63bca8aabc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7925120140390114341, guid: 55f38381a00ae6a43a180b63bca8aabc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7925120140390114341, guid: 55f38381a00ae6a43a180b63bca8aabc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7925120140390114341, guid: 55f38381a00ae6a43a180b63bca8aabc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7925120140390114341, guid: 55f38381a00ae6a43a180b63bca8aabc, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 55f38381a00ae6a43a180b63bca8aabc, type: 3}
+--- !u!4 &4794003617078908035 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7925120140390114341, guid: 55f38381a00ae6a43a180b63bca8aabc, type: 3}
+  m_PrefabInstance: {fileID: 3421634163014512806}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4906190676592274275
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -139,7 +218,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 1.496686, y: -0.51}
+  m_Offset: {x: 1.496686, y: -0.23912132}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -149,7 +228,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 3.0009289, y: 1}
+  m_Size: {x: 3.0009289, y: 0.45824265}
   m_EdgeRadius: 0
 --- !u!114 &2580986655601496172
 MonoBehaviour:
