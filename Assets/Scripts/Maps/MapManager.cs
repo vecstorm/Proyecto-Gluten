@@ -74,8 +74,13 @@ public class MapManager : MonoBehaviour
         }
     }
 
-    // Buscamos todas las imágenes de mapa en el Canvas
-    private void CollectImages()
+	private void Update()
+	{
+		
+	}
+
+	// Buscamos todas las imágenes de mapa en el Canvas
+	private void CollectImages()
     {
         if (MapCanva != null)
         {
