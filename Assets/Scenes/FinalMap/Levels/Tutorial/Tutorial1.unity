@@ -76926,6 +76926,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DontDestroyInChange
   uniqueID: 
+--- !u!114 &1607615951 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5285546512350607583, guid: 7bee0321503cc9647a36e1374d1c6c42, type: 3}
+  m_PrefabInstance: {fileID: 761891481}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 158816457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1941af1b8abaa8d4fa1205bd1bb3da2e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInputs
 --- !u!1001 &1608561717
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -84108,6 +84119,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -2474970511871199109, guid: 1603b07b59508ad459764d989d2cdfa4, type: 3}
+      propertyPath: playerInputs
+      value: 
+      objectReference: {fileID: 1607615951}
     - target: {fileID: 4819500406264159360, guid: 1603b07b59508ad459764d989d2cdfa4, type: 3}
       propertyPath: m_Name
       value: MapManager
@@ -99866,7 +99881,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8888146585155080352, guid: 21e3b904167c21f419a7ec894fc5059e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 14.875122
+      value: 14.883179
       objectReference: {fileID: 0}
     - target: {fileID: 8888146585155080352, guid: 21e3b904167c21f419a7ec894fc5059e, type: 3}
       propertyPath: m_LocalPosition.y
@@ -99892,7 +99907,5 @@ SceneRoots:
   - {fileID: 761891481}
   - {fileID: 496621752}
   - {fileID: 1824223926000215840}
-  - {fileID: 5149604474193018479}
-  - {fileID: 1054976611}
   - {fileID: 1782186413}
   - {fileID: 1899366714}
