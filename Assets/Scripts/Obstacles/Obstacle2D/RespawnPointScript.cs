@@ -11,6 +11,8 @@ public class RespawnPointScript : MonoBehaviour
     // Posicion donde reaparecera el jugador
     public Vector2 respawnPointPlayer;
 
+    //escena donde reaparecera el jugador
+    private string respawnScene;
     //private Vector2 lastSafePosition;
 
     private void Awake()
@@ -68,6 +70,8 @@ public class RespawnPointScript : MonoBehaviour
             rb.angularVelocity = 0f;
         }
 
+        ChangeSceneManager.Instance.ChangeSceneByName(respawnScene);
+
         // Movemos al jugador a la posición elegida, conservando su Z actual
         transform.position = new Vector3(respawnPointPlayer.x, respawnPointPlayer.y, transform.position.z);
 
@@ -122,4 +126,10 @@ public class RespawnPointScript : MonoBehaviour
         transform.position = new Vector3(respawnPointPlayer.x, respawnPointPlayer.y, transform.position.z);
         }
     }
+
+    public void SetRespawnScene(string sceneName)
+    {
+        respawnScene = sceneName;
+    }
+
 }

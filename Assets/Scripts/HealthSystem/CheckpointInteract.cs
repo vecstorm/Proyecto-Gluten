@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem; // <-- 1. Importante: Asegúrate de tener este using
 
 public class CheckpointInteract : MonoBehaviour
@@ -9,6 +10,8 @@ public class CheckpointInteract : MonoBehaviour
 
     private bool jugadorEnRango = false;
     private bool playerAlreadyInteracted = false;
+    [SerializeField] private string saveSceneName;
+
 
     private void Start()
     {
@@ -25,6 +28,7 @@ public class CheckpointInteract : MonoBehaviour
             CharacterStats stats = player.GetComponent<CharacterStats>();
             RespawnPointScript respawn = player.GetComponent<RespawnPointScript>();
             KeyDoorManager keyDoorManager = player.GetComponent<KeyDoorManager>();
+
             if (stats != null)
             {
                 // Asegúrate de tener este método en tu CharacterStats o ajusta la lógica aquí
@@ -58,11 +62,14 @@ public class CheckpointInteract : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        Debug.Log("a entrado");
         if (collision.CompareTag("Player"))
         {
             jugadorEnRango = true;
             if (indicadorUI != null)
                 indicadorUI.SetActive(true);
+            GameObject player = GameObject.FindWithTag("Player");
+            player.GetComponent<PlayerController>().SetRespawnScene(saveSceneName);
 
             if (!playerAlreadyInteracted)
             {

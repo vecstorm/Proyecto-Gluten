@@ -53,9 +53,15 @@ public class ChangeSceneManager : MonoBehaviour
     {
         this.destinationExitId = destinationExitId;
 
+        fadeImage.color = new Color(
+            fadeImage.color.r,
+            fadeImage.color.g,
+            fadeImage.color.b,
+            1f
+        );
+
         StartCoroutine(FadeCoroutine(sceneIndex));
     }
-
     private IEnumerator FadeCoroutine(int sceneIndex)
     {
         // Fade In: aparece la imagen
@@ -67,6 +73,33 @@ public class ChangeSceneManager : MonoBehaviour
 
         // Cambiar de escena
         SceneManager.LoadScene(sceneNames[sceneIndex]);
+    }
+
+
+    public void ChangeSceneByName(string SceneName)
+    {
+
+        fadeImage.color = new Color(
+            fadeImage.color.r,
+            fadeImage.color.g,
+            fadeImage.color.b,
+            1f
+        );
+
+        StartCoroutine(FadeCoroutineByName(SceneName));
+    }
+
+    private IEnumerator FadeCoroutineByName(string sceneName)
+    {
+        // Fade In: aparece la imagen
+        yield return fadeImage.DOFade(1f, fadeTime)
+            .SetEase(Ease.Linear)
+            .WaitForCompletion();
+
+        Debug.Log("Vamos a la escena " + sceneName);
+
+        // Cambiar de escena
+        SceneManager.LoadScene(sceneName);
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)

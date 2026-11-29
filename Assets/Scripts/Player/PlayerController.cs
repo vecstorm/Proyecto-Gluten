@@ -21,6 +21,8 @@ public class PlayerController : MonoBehaviour
 {
     #region Variables
 
+    //escena donde reaparecera el jugador
+    public string respawnScene;
     #region State Machine
 
     [Header("State")]
@@ -1074,6 +1076,9 @@ public class PlayerController : MonoBehaviour
         // Cancelamos cualquier actividad del gancho
         playerHook.CancelHook();
 
+        //cambio de escena
+        ChangeSceneManager.Instance.ChangeSceneByName(respawnScene);
+
         // Recolocamos al jugador
         transform.position = new Vector3(
             respawnPosition.x,
@@ -1098,6 +1103,11 @@ public class PlayerController : MonoBehaviour
 
         AudioController.Instance.SetLevel0MusicState(1);
         AudioController.Instance.PauseAndResumeMainSong();
+    }
+
+    public void SetRespawnScene(string sceneName)
+    {
+        respawnScene = sceneName;
     }
 
     #endregion
