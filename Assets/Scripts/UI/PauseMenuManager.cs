@@ -48,7 +48,7 @@ public class MenuPauseManager : MonoBehaviour
 
         if(imageToDisable != null)
         {
-            imageToDisable.SetActive(false);
+            imageToDisable.SetActive(false); //Desabilitar la imagen para que el panel de opciones funcione. Sino el raycast lo tapaba
         }
 
         pauseMenu.SetActive(true);
