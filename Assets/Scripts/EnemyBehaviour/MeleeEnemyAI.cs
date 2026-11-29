@@ -85,6 +85,12 @@ public class MeleeEnemyAI : TroopAI
 
     private void FixedUpdate()
     {
+        if (state == ENEMY_STATE.DEAD || !GroundBeneath())
+        {
+            rb.linearVelocityX = 0;
+            return;
+        }
+
         switch (state)
         {
             case ENEMY_STATE.IDLE:
@@ -127,6 +133,9 @@ public class MeleeEnemyAI : TroopAI
     private void OnDrawGizmos()
     {
         if (!showGizmos) return;
+
+        Gizmos.color = Color.purple;
+        Gizmos.DrawWireSphere(groundDetection.position, groundDetectionRadius);
 
         if (hitboxCreated)
         {
@@ -271,8 +280,10 @@ public class MeleeEnemyAI : TroopAI
         }
         
         Vector3 movementPosition = new Vector3(lastTargetPos.x, transform.position.y, transform.position.z);
-        
-        if (!DetectedEdge())
+
+        bool hasDetectedWall = DetectedWall();
+
+        if (!DetectedEdge() || hasDetectedWall)
         {
             if (!alreadyStopped)
             {
@@ -291,6 +302,11 @@ public class MeleeEnemyAI : TroopAI
 
             if (timer <= 0)
             {
+                if (hasDetectedWall)
+                {
+                    Flip();
+                }
+
                 ToPatrol();
             }
         }
@@ -455,6 +471,8 @@ public class MeleeEnemyAI : TroopAI
         state = ENEMY_STATE.DEAD;
         localMovement = Vector3.zero;
 
+        InvokeEnemyDeath();
+
         InvokeAnimationTrigger(ENEMY_STATE.DEAD);
         AudioController.Instance.PlayMeleeEnemy(MeleeEnemySFX.Death, transform);
     }
@@ -585,6 +603,11 @@ public class MeleeEnemyAI : TroopAI
                 Flip();
             }
         }
+    }
+
+    private bool DetectedWall()
+    {
+        return Physics2D.Raycast(groundDetection.position, Vector3.right, 1f, groundLayer);
     }
 
     private void DamageReaction()

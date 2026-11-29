@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 [RequireComponent (typeof(Rigidbody2D))]
@@ -8,7 +9,13 @@ public class FinalBossHand : MonoBehaviour
     [SerializeField] private float returningSpeed = 20f;
     [SerializeField] private float offsetSpeed = 3f;
     [SerializeField] private Collider2D hitbox;
-    
+
+    public event Action RetractAnimation;
+    public event Action GloveAnimation;
+    public event Action SpoonAnimation;
+    public event Action CannonAnimation;
+    public event Action CutterAnimation;
+
     private float movementOffset;
     private float incomingOffset;
 
@@ -176,6 +183,32 @@ public class FinalBossHand : MonoBehaviour
                 Debug.Log("Arm: " + gameObject.name + " has collided with: " + collision.gameObject.name);
                 armCollided = true;
             }
+        }
+    }
+
+    public void InvokeAnimation(string name)
+    {
+        switch (name)
+        {
+            case "Retract":
+                RetractAnimation?.Invoke();
+                break;
+
+            case "Glove":
+                GloveAnimation?.Invoke();
+                break;
+
+            case "Spoon":
+                SpoonAnimation?.Invoke();
+                break;
+
+            case "Cannon":
+                CannonAnimation?.Invoke();
+                break;
+
+            case "Cutter":
+                CutterAnimation?.Invoke();
+                break;
         }
     }
 }

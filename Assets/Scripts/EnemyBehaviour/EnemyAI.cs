@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -30,10 +31,12 @@ public abstract class EnemyAI : MonoBehaviour
     protected CharacterStats characterStats;
     protected readonly HashSet<IDamageable> hitTargets = new HashSet<IDamageable>();
 
-    private SpriteRenderer spriteRenderer;
+    public event Action EnemyDied;
+
     protected Material material;
 
     private bool isInCombat = false;
+    protected List<Material> secondaryMaterials = new List<Material>();
 
     protected virtual void InitializeBasicComponents()
     {
@@ -74,48 +77,32 @@ public abstract class EnemyAI : MonoBehaviour
         transform.Rotate(0, 180, 0);
     }
 
-    protected void FlashColor()
+    protected void FlashColor(float whiteIntensity = 1f)
     {
-        StartCoroutine(FlashSequence());
+        StartCoroutine(FlashSequence(whiteIntensity));
     }
 
-    protected void FlashColor(Color flashColor)
-    {
-        StartCoroutine(FlashSequence(flashColor));
-    }
-
-    private IEnumerator FlashSequence()
+    private IEnumerator FlashSequence(float whiteIntensity)
     {
         colorFlashing = true;
 
         if (material != null)
         {
-            material.SetFloat("_WhiteAmount", 1);
+            material.SetFloat("_WhiteAmount", whiteIntensity);
+
+            foreach (Material secondaryMaterial in secondaryMaterials)
+            {
+                secondaryMaterial.SetFloat("_WhiteAmount", whiteIntensity);
+            }
 
             yield return new WaitForSeconds(flashTimer);
 
             material.SetFloat("_WhiteAmount", 0);
-        }
 
-        colorFlashing = false;
-    }
-
-    private IEnumerator FlashSequence(Color flashColor)
-    {
-        colorFlashing = true;
-
-        SpriteRenderer[] renderers = GetComponentsInChildren<SpriteRenderer>();
-
-        foreach (SpriteRenderer renderer in renderers)
-        {
-            renderer.color = flashColor;
-        }
-
-        yield return new WaitForSeconds(flashTimer);
-
-        foreach (SpriteRenderer renderer in renderers)
-        {
-            renderer.color = rendererColor;
+            foreach (Material secondaryMaterial in secondaryMaterials)
+            {
+                secondaryMaterial.SetFloat("_WhiteAmount", 0);
+            }
         }
 
         colorFlashing = false;
@@ -165,6 +152,11 @@ public abstract class EnemyAI : MonoBehaviour
     public void SetTargetTransform(Transform newTargetTransform)
     {
         targetTransform = newTargetTransform;
+    }
+
+    protected void InvokeEnemyDeath()
+    {
+        EnemyDied?.Invoke();
     }
 
     public abstract void ResetEnemy();

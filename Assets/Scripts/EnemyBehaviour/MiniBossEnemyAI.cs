@@ -15,6 +15,7 @@ public class MiniBossEnemyAI : BossAI
     [SerializeField] private float introTime = 2f;
     [SerializeField] private float minIdleTime = 1f;
     [SerializeField] private float maxIdleTime = 1.7f;
+    [SerializeField] private Transform deathSmokeSpawn;
 
     [Header("Attack:")]
     [SerializeField] private int attackDamage = 10;
@@ -63,6 +64,20 @@ public class MiniBossEnemyAI : BossAI
     [SerializeField][Range(0f, 1f)] private float attackMovementDurationMultiplier = 0.2f;
     [SerializeField][Range(-1f, 0f)] private float jumpDurationMultiplier = -0.4f;
 
+    public event Action IdleAnimation;
+    public event Action IntroAnimation;
+    public event Action AttackPrepareAnimation;
+    public event Action AttackAnimation;
+    public event Action AttackRecoverAnimation;
+    public event Action HeavyAttackPrepareAnimation;
+    public event Action HeavyAttackAnimation;
+    public event Action HeavyAttackRecoverAnimation;
+    public event Action JumpPrepareAnimation;
+    public event Action JumpAnimation;
+    public event Action JumpLandingAnimation;
+    public event Action DeathPrepareAnimation;
+    public event Action DeathAnimation;
+
     private BOSS_STATE lastAttackState;
 
     private int multiAttackCount = 0;
@@ -80,6 +95,8 @@ public class MiniBossEnemyAI : BossAI
 
     private bool alreadyJumpAttacking = false;
     private bool alreadyMultiJumpAttacking = false;
+
+    private bool startedIntro = false;
 
     private bool waitingToAct = false;
 
@@ -104,6 +121,8 @@ public class MiniBossEnemyAI : BossAI
         originalScale = transform.localScale;
 
         healthModule = characterStats.MaxHealth / (float)healthToDivideDifficulty;
+
+        material = GetComponent<SpriteRenderer>().material;
     }
 
     private void OnEnable()
@@ -124,6 +143,8 @@ public class MiniBossEnemyAI : BossAI
 
     private void FixedUpdate()
     {
+        if (isDead) return;
+
         if (!bossActive)
         {
             state = defaultState;
@@ -190,6 +211,13 @@ public class MiniBossEnemyAI : BossAI
     // Comportamiento en estado INTRO
     private void OnIntro()
     {
+        if (!startedIntro)
+        {
+            startedIntro = true;
+
+            IntroAnimation?.Invoke();
+        }
+
         timer += Time.fixedDeltaTime;
 
         if (timer >= introTime)
@@ -285,6 +313,7 @@ public class MiniBossEnemyAI : BossAI
 
             ParticleManager.SpawnParticlesOnSurface("MiniBossJumpDust", transform.position, Vector3.down, groundLayer);
             AudioController.Instance.PlayMiniBoss(MiniBossSFX.JumpLand, transform);
+            JumpLandingAnimation?.Invoke();
 
             if (alreadyMultiJumpAttacking)
             {
@@ -303,16 +332,16 @@ public class MiniBossEnemyAI : BossAI
 
     #region STATE TRANSITION
 
-    // ========================================================= FUNCIONES DE TRANSICIÓN DE ESTADO ========================================================= //
+    // ========================================================= FUNCIONES DE TRANSICIï¿½N DE ESTADO ========================================================= //
 
-    // Comportamiento de transición a IDLE
+    // Comportamiento de transiciï¿½n a IDLE
     private void ToIdle()
     {
         ResetMultiActionCount();
         state = BOSS_STATE.IDLE;
     }
 
-    // Comportamiento de transición a ATTACK
+    // Comportamiento de transiciï¿½n a ATTACK
     private void ToAttack()
     {
         if (PlayerBehind() != invertedDirection) Flip();
@@ -320,19 +349,19 @@ public class MiniBossEnemyAI : BossAI
         lastAttackState = state;
     }
 
-    // Comportamiento de transición a PREPARING_JUMP
+    // Comportamiento de transiciï¿½n a PREPARING_JUMP
     private void ToPreparingJump()
     {
+        JumpPrepareAnimation?.Invoke();
         state = BOSS_STATE.PREPARING_JUMP;
     }
 
-    // Comportamiento de transición a JUMP_ATTACK
+    // Comportamiento de transiciï¿½n a JUMP_ATTACK
     private void ToJump()
     {
         ParticleManager.SpawnParticlesOnSurface("LandingSmoke", transform.position, Vector3.down, groundLayer, 5f);
         AudioController.Instance.PlayMiniBoss(MiniBossSFX.JumpTakeoff, transform);
-
-        transform.localScale = originalScale;
+        JumpAnimation?.Invoke();
 
         jumpStartPosition = transform.position;
         jumpLandingPosition = new Vector3(targetTransform.position.x, transform.position.y, transform.position.z);
@@ -341,7 +370,7 @@ public class MiniBossEnemyAI : BossAI
         lastAttackState = state;
     }
 
-    // Comportamiento de transición a ATTACK consecutivamente
+    // Comportamiento de transiciï¿½n a ATTACK consecutivamente
     private void ToConsecutiveAttack()
     {
         multiAttackCount++;
@@ -356,7 +385,7 @@ public class MiniBossEnemyAI : BossAI
         }
     }
 
-    // Comportamiento de transición a JUMP_ATTACK consecutivamente
+    // Comportamiento de transiciï¿½n a JUMP_ATTACK consecutivamente
     private void ToConsecutiveJump()
     {
         multiJumpCount++;
@@ -374,7 +403,7 @@ public class MiniBossEnemyAI : BossAI
         }
     }
 
-    // Comportamiento de transición a HEAVY_ATTACK
+    // Comportamiento de transiciï¿½n a HEAVY_ATTACK
     private void ToHeavyAttack()
     {
         if (PlayerBehind() != invertedDirection) Flip();
@@ -386,7 +415,7 @@ public class MiniBossEnemyAI : BossAI
 
     #region STATE CONDITION
 
-    // ========================================================= FUNCIONES DE CONDICIÓN DE ESTADO ========================================================= //
+    // ========================================================= FUNCIONES DE CONDICIï¿½N DE ESTADO ========================================================= //
 
     // Espera un tiempo definido para decidir que accion realizar
     private IEnumerator WaitToAct()
@@ -457,14 +486,17 @@ public class MiniBossEnemyAI : BossAI
         return Vector3.Distance(transform.position, targetTransform.position) > distance;
     }
 
-    // Seqüencia de ataque del enemigo
+    // Seqï¿½encia de ataque del enemigo
     private IEnumerator AttackProcess()
     {
         alreadyAttacking = true;
         rb.AddForce(-transform.right * attackAnticipationForce, ForceMode2D.Impulse);
         AudioController.Instance.PlayMiniBoss(MiniBossSFX.AttackPrepare, transform);
+        AttackPrepareAnimation?.Invoke();
 
         yield return new WaitForSeconds(StatWithMultiplier(attackDelay, delayMultiplier));
+
+        AttackAnimation?.Invoke();
 
         attackHitboxActive = true;
 
@@ -476,6 +508,8 @@ public class MiniBossEnemyAI : BossAI
         hitTargets.Clear();
 
         yield return new WaitForSeconds(StatWithMultiplier(attackMovementDuration, attackMovementDurationMultiplier));
+
+        AttackRecoverAnimation?.Invoke();
 
         rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, 0f);
 
@@ -489,21 +523,20 @@ public class MiniBossEnemyAI : BossAI
         ProbabilityToAct(multiAttackProbability, ToConsecutiveAttack, ToIdle);
     }
 
-    // Seqüencia de ataque pesado del enemigo
+    // Seqï¿½encia de ataque pesado del enemigo
     private IEnumerator HeavyAttackProcess()
     {
         alreadyHeavyAttacking = true;
-        transform.localScale = new Vector3(originalScale.x, originalScale.y + 0.2f, originalScale.z);
         AudioController.Instance.PlayMiniBoss(MiniBossSFX.HeavyAttackPrepare, transform);
+        HeavyAttackPrepareAnimation?.Invoke();
 
         yield return new WaitForSeconds(StatWithMultiplier(heavyAttackDelay, delayMultiplier));
 
+        HeavyAttackAnimation?.Invoke();
         heavyAttackHitboxActive = true;
 
         // Limpia los objetivos del ataque anterior
         hitTargets.Clear();
-
-        transform.localScale = originalScale;
 
         StartCoroutine(SpawnSpikes());
 
@@ -511,6 +544,8 @@ public class MiniBossEnemyAI : BossAI
         AudioController.Instance.PlayMiniBoss(MiniBossSFX.HeavyAttackImpact, transform);
 
         yield return new WaitForSeconds(StatWithMultiplier(heavyAttackRecoverDuration, recoverDurationMultiplier));
+
+        HeavyAttackRecoverAnimation?.Invoke();
 
         //Debug.Log("HEAVY ATTACK PROCESS ENDED");
 
@@ -524,8 +559,6 @@ public class MiniBossEnemyAI : BossAI
     private IEnumerator WaitToJump()
     {
         alreadyJumpAttacking = true;
-
-        transform.localScale = new Vector3(originalScale.x, originalScale.y - 0.2f, originalScale.z);
 
         AudioController.Instance.PlayMiniBoss(MiniBossSFX.JumpPrepare, transform);
 
@@ -588,7 +621,7 @@ public class MiniBossEnemyAI : BossAI
 
     // ========================================================= FUNCIONES DE UTILIDAD ========================================================= //
 
-    // Si colisiona con el player, le inflinge daño
+    // Si colisiona con el player, le inflinge daï¿½o
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Player"))
@@ -612,7 +645,7 @@ public class MiniBossEnemyAI : BossAI
         return baseStat + (difficultyLevel * statMultiplier);
     }
 
-    // Comprueba la vida que le queda al enemigo y, si llega a x cantidad, inicia el proceso de añadir dificultad
+    // Comprueba la vida que le queda al enemigo y, si llega a x cantidad, inicia el proceso de aï¿½adir dificultad
     private void CheckHealthLeft()
     {
         if (!HealthCheck()) return;
@@ -651,15 +684,52 @@ public class MiniBossEnemyAI : BossAI
         ExitCombat();
 
         isDead = true;
-        gameObject.SetActive(false);
+        StopAllCoroutines();
+        FlashColor();
+        StartCoroutine(DeathSequence());
+        GetComponent<Collider2D>().enabled = false;
         bossArea.DisableDoors();
         AudioController.Instance.PlayMiniBoss(MiniBossSFX.Death, transform);
+        DeathPrepareAnimation?.Invoke();
     }
 
-    // Como reacciona el enemigo al recibir daño
+    // Seqï¿½encia de muerte del mini boss
+    private IEnumerator DeathSequence()
+    {
+        if (!GroundBeneath())
+        {
+            yield return new WaitUntil(() => GroundBeneath());
+        }
+
+        yield return new WaitForSeconds(1f);
+
+        ParticleManager.SpawnParticles("MiniBossDeathPreparation", transform.position, Quaternion.identity);
+
+        yield return new WaitForSeconds(3f);
+
+        yield return new WaitForSeconds(1f);
+
+        InvokeEnemyDeath();
+
+        ParticleManager.SpawnParticles("MiniBossDeathExplosion", transform.position, Quaternion.identity);
+
+        DeathAnimation?.Invoke();
+    }
+
+    // Instancia las particulas de despues de la muerte del mini boss
+    private void SpawnDeathSmoke()
+    {
+        ParticleManager.SpawnParticles("MiniBossDeathSmoke", deathSmokeSpawn.position, Quaternion.identity);
+    }
+
+    // Como reacciona el enemigo al recibir daï¿½o
     private void DamageReaction()
     {
         AudioController.Instance.PlayMiniBoss(MiniBossSFX.Hurt, transform);
+
+        Vector3 damageDirection = (transform.position - characterStats.LastDamagePosition).normalized;
+        ParticleManager.SpawnParticles("AttackImpact", transform.position, new Vector3(damageDirection.x, 0, 0));
+
         FlashColor();
     }
 
@@ -692,6 +762,9 @@ public class MiniBossEnemyAI : BossAI
         alreadyJumpAttacking = false;
         alreadyMultiJumpAttacking = false;
         waitingToAct = false;
+        startedIntro = false;
+
+        IdleAnimation?.Invoke();
 
         ResetColor();
         localMovement = Vector3.zero;

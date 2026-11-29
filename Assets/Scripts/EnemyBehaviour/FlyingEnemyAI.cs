@@ -495,6 +495,7 @@ public class FlyingEnemyAI : TroopAI
             rb.gravityScale = 3f;
         }
 
+        InvokeEnemyDeath();
         isDead = true;
         state = ENEMY_STATE.DEAD;
         
