@@ -78,7 +78,7 @@ public class PlayerHook : MonoBehaviour
     /// <summary>
     /// Estado actual del gancho.
     /// </summary>
-    private HookState currentState = HookState.Ready;
+    [SerializeField] private HookState currentState = HookState.Ready;
 
     /// <summary>
     /// Dirección actual de desplazamiento del gancho.
