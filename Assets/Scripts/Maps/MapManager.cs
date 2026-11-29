@@ -13,6 +13,8 @@ public class MapManager : MonoBehaviour
     // Creamos una instancia para el MapManger nuestro
     public static MapManager Instance;
 
+    public PlayerInputs playerInputs;
+
     private void Awake()
     {
         // Si ya existe un MapManager antes entonces lo que hara es destruir el duplicado
@@ -76,7 +78,13 @@ public class MapManager : MonoBehaviour
 
 	private void Update()
 	{
-		
+        if (playerInputs.MapPressed)
+        {
+			playerInputs.ConsumeMapPressed();
+
+			HabilityMap();
+            
+        }
 	}
 
 	// Buscamos todas las imágenes de mapa en el Canvas
