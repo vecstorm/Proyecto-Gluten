@@ -600,6 +600,7 @@ public class PlayerController : MonoBehaviour
 
             case PlayerState.Hurt:
 
+                playerHook.CancelHook();
                 playerMovement.StopMovement();
                 hurtTimer = hurtTimerDuration;
                 StartDamageFlash();
