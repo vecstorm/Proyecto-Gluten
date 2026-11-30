@@ -182,7 +182,7 @@ public class FinalBossEnemyAI : BossAI
 
     private void FixedUpdate()
     {
-        if (!bossActive)
+        if (!bossActive || isDead)
         {
             return;
         }
@@ -936,8 +936,62 @@ public class FinalBossEnemyAI : BossAI
         AudioController.Instance.PlayFinalBoss(FinalBossSFX.Death, transform);
 
         isDead = true;
-        gameObject.SetActive(false);
+
+        StopAllCoroutines();
+        FlashColor();
+        StartCoroutine(DeathSequence());
+
+        DeathAnimation?.Invoke();
+
         bossArea.DisableDoors();
+        hookPoints.SetActive(false);
+        head.SetActive(false);
+    }
+
+    private IEnumerator DeathSequence()
+    {
+        DestroyWarnings();
+
+        ResetArmsOffset();
+
+        rightArm.ResetHand();
+        rightArm.SetColliderActive(false);
+        leftArm.ResetHand();
+        leftArm.SetColliderActive(false);
+
+        rightArm.InvokeAnimation("Retract");
+        rightArm.InvokeAnimation("Glove");
+
+        leftArm.InvokeAnimation("Retract");
+        leftArm.InvokeAnimation("Glove");
+
+        yield return new WaitForSeconds(1f);
+
+        ParticleManager.SpawnParticles("BossDeathPreparation", head.transform.position, Quaternion.identity);
+
+        yield return new WaitForSeconds(3f);
+
+        for (int i = 0; i < 2; i++)
+        {
+            Vector3 position = UnityEngine.Random.insideUnitCircle * 3;
+
+            ParticleManager.SpawnParticles("BossDeathExplosionEffect", leftArm.transform.position + new Vector3(position.x, position.y, 0), Quaternion.identity);
+
+            yield return new WaitForSeconds(0.3f);
+        }
+
+        for (int i = 0; i < 3; i++)
+        {
+            Vector3 position = UnityEngine.Random.insideUnitCircle * 3;
+
+            ParticleManager.SpawnParticles("BossDeathExplosionEffect", rightArm.transform.position + new Vector3(position.x, position.y, 0), Quaternion.identity);
+
+            yield return new WaitForSeconds(0.3f);
+        }
+
+        yield return new WaitForSeconds(1.5f);
+
+        ParticleManager.SpawnParticles("BossDeathFinalExplosionEffect", head.transform.position, Quaternion.identity);
     }
 
     // Destruye todos los objetos activos que ha spawneado el enemigo

@@ -269,7 +269,7 @@ public class MiniBossEnemyAI : BossAI
             StartCoroutine(HeavyAttackProcess());
         }
 
-        if (heavyAttackHitboxActive)
+        /*if (heavyAttackHitboxActive)
         {
             Vector3 colliderPosition = transform.position;
 
@@ -278,7 +278,7 @@ public class MiniBossEnemyAI : BossAI
             CombatDamage damage = new CombatDamage(heavyAttackDamage, characterStats, colliderPosition, false);
 
             CombatManager.MakeDamage(transform, hits, hitTargets, damage);
-        }
+        }*/
     }
 
     // Comportamiento en estado PREPARING_JUMP

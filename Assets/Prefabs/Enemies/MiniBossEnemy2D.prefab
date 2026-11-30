@@ -385,7 +385,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterStats
   team: 2
-  maxHealth: 100
+  maxHealth: 50
   currentHealth: 0
   healthUI: {fileID: 0}
   maxStamina: 100
@@ -455,7 +455,9 @@ MonoBehaviour:
   attackPrepareTriggerName: Prepare Attack
   attackTriggerName: Attack
   attackRecoverTriggerName: Recover Attack
+  heavyAttackPrepareTriggerName: Heavy Attack Prepare
   heavyAttackTriggerName: Heavy Attack
+  heavyAttackRecoverTriggerName: Heavy Attack Recover
   jumpPrepareTriggerName: Jump Prepare
   jumpTriggerName: Jump
   jumpLandingTriggerName: Jump Landing
