@@ -6,6 +6,7 @@ public class FinalBossAnimationController : MonoBehaviour
 
     [SerializeField] private string idleTriggerName = "Idle";
     [SerializeField] private string introTriggerName = "Intro";
+    [SerializeField] private string introIdleTriggerName = "Intro Idle";
     [SerializeField] private string openTriggerName = "Open";
     [SerializeField] private string stunTriggerName = "Stun";
     [SerializeField] private string closeTriggerName = "Close";
@@ -23,6 +24,7 @@ public class FinalBossAnimationController : MonoBehaviour
     {
         bossAI.IdleAnimation += IdleTrigger;
         bossAI.IntroAnimation += IntroTrigger;
+        bossAI.IntroIdleAnimation += IntroIdleTrigger;
         bossAI.OpenAnimation += OpenTrigger;
         bossAI.StunAnimation += StunTrigger;
         bossAI.CloseAnimation += CloseTrigger;
@@ -34,6 +36,7 @@ public class FinalBossAnimationController : MonoBehaviour
     {
         bossAI.IdleAnimation -= IdleTrigger;
         bossAI.IntroAnimation -= IntroTrigger;
+        bossAI.IntroIdleAnimation -= IntroIdleTrigger;
         bossAI.OpenAnimation -= OpenTrigger;
         bossAI.StunAnimation -= StunTrigger;
         bossAI.CloseAnimation -= CloseTrigger;
@@ -45,6 +48,12 @@ public class FinalBossAnimationController : MonoBehaviour
     {
         ResetAllTriggers();
         animator.SetTrigger(idleTriggerName);
+    }
+
+    private void IntroIdleTrigger()
+    {
+        ResetAllTriggers();
+        animator.SetTrigger(introIdleTriggerName);
     }
 
     private void IntroTrigger()
@@ -87,6 +96,7 @@ public class FinalBossAnimationController : MonoBehaviour
     {
         if (HasTrigger(idleTriggerName)) animator.ResetTrigger(idleTriggerName);
         if (HasTrigger(introTriggerName)) animator.ResetTrigger(introTriggerName);
+        if (HasTrigger(introIdleTriggerName)) animator.ResetTrigger(introIdleTriggerName);
         if (HasTrigger(openTriggerName)) animator.ResetTrigger(openTriggerName);
         if (HasTrigger(stunTriggerName)) animator.ResetTrigger(stunTriggerName);
         if (HasTrigger(closeTriggerName)) animator.ResetTrigger(closeTriggerName);

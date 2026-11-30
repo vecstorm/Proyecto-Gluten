@@ -39,7 +39,8 @@ public class FinalBossEnemyAI : BossAI
 
     [Header("Intro / Idle:")]
     [SerializeField] private int contactDamage = 10;
-    [SerializeField] private float introTime = 1f;
+    [SerializeField] private float introTime = 3f;
+    [SerializeField] private float introAnimationTime = 1f;
 
     [Header("Stunned:")]
     [SerializeField] private int timesStunned = 0;
@@ -129,6 +130,7 @@ public class FinalBossEnemyAI : BossAI
 
     public event Action IdleAnimation;
     public event Action IntroAnimation;
+    public event Action IntroIdleAnimation;
     public event Action OpenAnimation;
     public event Action StunAnimation;
     public event Action CloseAnimation;
@@ -178,6 +180,8 @@ public class FinalBossEnemyAI : BossAI
 
         secondaryMaterials.Add(leftArm.GetComponent<SpriteRenderer>().material);
         secondaryMaterials.Add(rightArm.GetComponent<SpriteRenderer>().material);
+
+        timer = introTime;
     }
 
     private void FixedUpdate()
@@ -232,14 +236,17 @@ public class FinalBossEnemyAI : BossAI
     // Comportamiento en estado INTRO
     private void OnIntro()
     {
-        if (!startedIntro)
-        {
-            startedIntro = true;
-
-            IntroAnimation?.Invoke();
-        }
-
         timer -= Time.fixedDeltaTime;
+
+        if (timer <= introAnimationTime)
+        {
+            if (!startedIntro)
+            {
+                startedIntro = true;
+
+                IntroAnimation?.Invoke();
+            }
+        }
 
         if (timer <= 0)
         {
@@ -1033,7 +1040,7 @@ public class FinalBossEnemyAI : BossAI
 
         gameObject.SetActive(true);
 
-        timer = 1f;
+        timer = introTime;
         consecutivePunches = 0;
 
         isFollowing = false;
@@ -1050,6 +1057,8 @@ public class FinalBossEnemyAI : BossAI
         targetTransform = null;
 
         lastHandUsed = null;
+
+        IntroIdleAnimation?.Invoke();
 
         rightArm.InvokeAnimation("Retract");
         rightArm.InvokeAnimation("Glove");

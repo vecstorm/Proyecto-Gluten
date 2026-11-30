@@ -454,6 +454,7 @@ MonoBehaviour:
   bossAI: {fileID: 1679222458944668521}
   idleTriggerName: Idle
   introTriggerName: Intro
+  introIdleTriggerName: Intro Idle
   openTriggerName: Open
   stunTriggerName: Stun
   closeTriggerName: Close
@@ -709,14 +710,14 @@ MonoBehaviour:
   rainAfterIntro: 0
   shootAfterIntro: 0
   punchAfterIntro: 0
-  spriteRenderer: {fileID: 0}
+  spriteRenderer: {fileID: 7597697444389051080}
   maxArmourHealth: 15
   currentArmourHealth: 0
   leftArm: {fileID: 3592348993365430875}
   rightArm: {fileID: 4252602445565447852}
   armSafeTime: 0.3
   hookPoints: {fileID: 4739460743048480254}
-  chest: {fileID: 0}
+  chest: {fileID: 2804848732247463739}
   neck: {fileID: 6274195536169190015}
   head: {fileID: 4767935140243559126}
   movementSpeed: 3
@@ -724,7 +725,8 @@ MonoBehaviour:
   backHandOffset: 1.5
   frontHandOffset: 0.5
   contactDamage: 1
-  introTime: 2
+  introTime: 3
+  introAnimationTime: 1
   timesStunned: 0
   stunnedTime: 6
   stunnedUnharmedTime: 15
