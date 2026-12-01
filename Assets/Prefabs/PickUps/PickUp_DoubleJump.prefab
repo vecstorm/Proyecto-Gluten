@@ -29,7 +29,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -2.36, y: 1.26, z: 0}
-  m_LocalScale: {x: 4.77, y: 4.77, z: 4.77}
+  m_LocalScale: {x: 0.16646527, y: 0.16646527, z: 0.16646527}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1857251812340339845}
@@ -48,6 +48,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SkillPickup
   skillToUnlock: {fileID: 11400000, guid: 2a60b87d642485d4e9fb8bd85e83928b, type: 2}
+  collected: 0
 --- !u!58 &1600594498946699535
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -133,8 +134,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
-  m_Color: {r: 1, g: 0, b: 0, a: 1}
+  m_Sprite: {fileID: -8364536062224192908, guid: 625293ad3669e334db973af893ddb6a7, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
