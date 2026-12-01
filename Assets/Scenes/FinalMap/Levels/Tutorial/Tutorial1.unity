@@ -85758,6 +85758,7 @@ GameObject:
   - component: {fileID: 1822922307}
   - component: {fileID: 1822922306}
   - component: {fileID: 1822922305}
+  - component: {fileID: 1822922309}
   m_Layer: 5
   m_Name: CanvasShowUITutorial
   m_TagString: Untagged
@@ -85850,6 +85851,22 @@ RectTransform:
   m_AnchoredPosition: {x: 462.2, y: 663}
   m_SizeDelta: {x: 924.4, y: 348.2}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1822922309
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1822922304}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf6857ab45e87cb4283f83d2811f7456, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShowTutorialUI
+  tutorialUI: {fileID: 0}
+  panelTutorial: {fileID: 0}
+  inputActionsAsset: {fileID: 0}
+  accionSeleccionada: 0
 --- !u!1001 &1823101840
 PrefabInstance:
   m_ObjectHideFlags: 0
