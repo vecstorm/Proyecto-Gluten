@@ -122,7 +122,7 @@ public class PlayerProjectile : MonoBehaviour
             if (hit.collider == null)
                 continue;
 
-            CombatDamage projectileDamage = new CombatDamage( damage, CombatTeam.Player, owner, hit.point, CombatAttackType.Projectile, false);
+            CombatDamage projectileDamage = new CombatDamage(damage * DeveloperController.DamageMultiplier, CombatTeam.Player, owner, hit.point, CombatAttackType.Projectile, false);
 
             CombatManager.MakeDamage(owner, hit.collider, hitTargets, projectileDamage, CombatTeam.Player);
         }

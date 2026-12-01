@@ -215,6 +215,9 @@ public class CharacterStats : MonoBehaviour, IDamageable, IStunnable
 	/// <returns>Devuelve false si el impacto no se ha aplicado.</returns>
 	public bool ReceiveDamage(CombatDamage damage)
     {
+        if (isPlayer && DeveloperController.GodMode)
+            return false;
+
         if (currentHealth <= 0f || damage.Amount <= 0f)
             return false;
 
@@ -252,6 +255,9 @@ public class CharacterStats : MonoBehaviour, IDamageable, IStunnable
 
     public void TakeDamage(float amount)
     {
+        if (isPlayer && DeveloperController.GodMode)
+            return;
+
         if (currentHealth <= 0f) return;
 
         currentHealth = Mathf.Max(0f, currentHealth - amount);
@@ -426,6 +432,10 @@ public class CharacterStats : MonoBehaviour, IDamageable, IStunnable
     }
 
     public void Death() {
+
+        if (isPlayer && DeveloperController.GodMode)
+            return;
+
         currentHealth = 0f;
         currentStamina = 0f;
         OnDeath?.Invoke();

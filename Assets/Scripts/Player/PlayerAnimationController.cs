@@ -142,7 +142,7 @@ public class PlayerAnimationController : MonoBehaviour
 
         animator.SetFloat(SpeedHash, Mathf.Abs(velocity.x));
         animator.SetFloat(VerticalSpeedHash, velocity.y);
-        animator.SetBool(GroundedHash, playerMovement.IsGrounded);
+        animator.SetBool(GroundedHash, !playerController.IsFlying && playerMovement.IsGrounded);
     }
 
     /// <summary>

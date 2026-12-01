@@ -18,4 +18,18 @@ public class SceneExitsManager : MonoBehaviour
         }
         return null;
     }
+
+    /// <summary>
+    /// Devuelve la posición de la primera salida disponible.
+    /// </summary>
+    public Transform GetFirstSceneExitPosition()
+    {
+        foreach (GameObject sceneExit in sceneExits)
+        {
+            if (sceneExit != null)
+                return sceneExit.transform;
+        }
+
+        return null;
+    }
 }
