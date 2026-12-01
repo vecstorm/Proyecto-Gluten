@@ -220,7 +220,7 @@ public class PlayerCombat : MonoBehaviour
             );
 
             CombatDamage damage = new CombatDamage(
-                basicAttackDamage,
+                basicAttackDamage * DeveloperController.DamageMultiplier,
                 CombatTeam.Player,
                 transform,
                 center,

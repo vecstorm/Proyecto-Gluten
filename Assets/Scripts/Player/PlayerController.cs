@@ -1,6 +1,7 @@
 using System;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 /// <summary>
 /// Define todos los estados en los que puede encontrarse el jugador.
@@ -16,7 +17,6 @@ public enum PlayerState { Idle, Walk, Run, Jump, Airborne, DoubleJump, Dash, Wal
 [RequireComponent(typeof(PlayerCombat))]
 [RequireComponent(typeof(PlayerHook))]
 [RequireComponent(typeof(CharacterStats))]
-[RequireComponent(typeof(RespawnPointScript))]
 public class PlayerController : MonoBehaviour
 {
     #region Variables
@@ -53,6 +53,8 @@ public class PlayerController : MonoBehaviour
 
     [Tooltip("Gestor encargado de comprobar qu� habilidades tiene desbloqueadas el jugador")]
     [SerializeField] private SkillUnlockManager skillManager;
+
+    public SkillUnlockManager SkillManager => skillManager;
 
     /// <summary>
     /// Referencia al sistema de inputs del jugador.
@@ -188,6 +190,31 @@ public class PlayerController : MonoBehaviour
 
     #endregion
 
+    #region Developer Mode
+
+    [Header("Developer Mode")]
+
+    [Tooltip("Velocidad base del jugador durante el modo Fly")]
+    [SerializeField, Min(0f)] private float flySpeed = 15f;
+
+    /// <summary>
+    /// Indica si el jugador está actualmente en modo Fly.
+    /// </summary>
+    private bool isFlying;
+
+    private RigidbodyType2D previousBodyType;
+
+    private Collider2D[] flyColliders;
+    private bool[] originalTriggerStates;
+
+    public bool IsFlying => isFlying;
+
+    private bool isNoClipping;
+
+    public bool IsNoClipping => isNoClipping;
+
+    #endregion
+
     #endregion
 
     #region Unity Callbacks
@@ -242,6 +269,16 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
+        UpdateDeveloperNoClip();
+        UpdateDeveloperFly();
+
+        if (isFlying)
+        {
+            UpdateParryHit();
+            UpdateDamageFlash();
+            return;
+        }
+
         playerInputs.ReadInputs();
 
         UpdateFacingDirection();
@@ -252,6 +289,9 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (isFlying)
+            return;
+
         if (hurtTimer > 0f)
             hurtTimer -= Time.fixedDeltaTime;
 
@@ -264,7 +304,14 @@ public class PlayerController : MonoBehaviour
         
         // Procesamos el gancho solo si el jugador lo tiene desbloqueado
         if (CanUseSkill("GANCHO"))
+        {
             playerHook.TickFixed();
+        }
+        else if (playerHook.IsBusy)
+        {
+            playerHook.CancelHook();
+            hookMomentumTimer = 0f;
+        }
 
         if (playerHook.WasPullingThisStep && !playerHook.IsPulling)
         {
@@ -399,6 +446,11 @@ public class PlayerController : MonoBehaviour
     /// </returns> 
     public bool IsTransitionAllowed(PlayerState from, PlayerState to)
     {
+        if (DeveloperController.FlyMode && from != PlayerState.Dead && to == PlayerState.Airborne)
+        {
+            return true;
+        }
+
         // No permitimos cambios entre el mismo estado
         if (from == to) 
             return false;
@@ -1299,6 +1351,12 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private void WallGrab()
     {
+        if (!CanUseSkill("WALL_SKILL"))
+        {
+            ChangeState(PlayerState.Airborne);
+            return;
+        }
+
         playerMovement.RefreshAirAbilities();
         playerMovement.ApplyWallGrab();
 
@@ -1344,6 +1402,12 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private void WallSlide()
     {
+        if (!CanUseSkill("WALL_SKILL"))
+        {
+            ChangeState(PlayerState.Airborne);
+            return;
+        }
+
         playerMovement.ApplyWallSlide();
 
         if (playerInputs.JumpPressed && ChangeState(PlayerState.WallJump))
@@ -1480,6 +1544,155 @@ public class PlayerController : MonoBehaviour
     }
 
     #endregion
+
+    #endregion
+
+    #region Developer Mode
+
+    /// <summary>
+    /// Gestiona la activación, desactivación y movimiento del Fly.
+    /// </summary>
+    private void UpdateDeveloperFly()
+    {
+        bool shouldFly = DeveloperController.FlyMode &&
+                         currentState != PlayerState.Dead;
+
+        if (shouldFly && !isFlying)
+            EnterFlyMode();
+
+        else if (!shouldFly && isFlying)
+            ExitFlyMode();
+
+        if (isFlying)
+            ApplyFlyMovement();
+    }
+
+    /// <summary>
+    /// Desactiva la física y las mecánicas normales del jugador.
+    /// </summary>
+    private void EnterFlyMode()
+    {
+        playerHook.CancelHook();
+        hookMomentumTimer = 0f;
+
+        characterStats.EndParry();
+
+        ChangeState(PlayerState.Airborne);
+
+        rb.linearVelocity = Vector2.zero;
+        rb.angularVelocity = 0f;
+
+        rb.gravityScale = 0f;
+
+        isFlying = true;
+    }
+
+    /// <summary>
+    /// Restaura la simulación física del jugador.
+    /// </summary>
+    private void ExitFlyMode()
+    {
+        isFlying = false;
+
+        rb.linearVelocity = Vector2.zero;
+        rb.angularVelocity = 0f;
+
+        playerMovement.RestoreGravity();
+        playerMovement.ConsumeCoyoteTime();
+    }
+
+    /// <summary>
+    /// Gestiona la activación y desactivación del NoClip.
+    /// </summary>
+    private void UpdateDeveloperNoClip()
+    {
+        bool shouldNoClip = DeveloperController.NoClipMode &&
+                            currentState != PlayerState.Dead;
+
+        if (shouldNoClip && !isNoClipping)
+            EnterNoClipMode();
+
+        else if (!shouldNoClip && isNoClipping)
+            ExitNoClipMode();
+    }
+
+    /// <summary>
+    /// Desactiva las colisiones sólidas manteniendo los triggers.
+    /// </summary>
+    private void EnterNoClipMode()
+    {
+        flyColliders = GetComponentsInChildren<Collider2D>(true);
+        originalTriggerStates = new bool[flyColliders.Length];
+
+        for (int i = 0; i < flyColliders.Length; i++)
+        {
+            originalTriggerStates[i] = flyColliders[i].isTrigger;
+            flyColliders[i].isTrigger = true;
+        }
+
+        isNoClipping = true;
+    }
+
+    /// <summary>
+    /// Recupera la configuración original de los colliders.
+    /// </summary>
+    private void ExitNoClipMode()
+    {
+        for (int i = 0; i < flyColliders.Length; i++)
+        {
+            if (flyColliders[i] != null)
+            {
+                flyColliders[i].isTrigger =
+                    originalTriggerStates[i];
+            }
+        }
+
+        isNoClipping = false;
+    }
+
+    /// <summary>
+    /// Aplica movimiento libre mediante WASD.
+    /// </summary>
+    private void ApplyFlyMovement()
+    {
+        if (Keyboard.current == null)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
+        Vector2 direction = Vector2.zero;
+
+        if (Keyboard.current.wKey.isPressed)
+            direction.y += 1f;
+
+        if (Keyboard.current.sKey.isPressed)
+            direction.y -= 1f;
+
+        if (Keyboard.current.dKey.isPressed)
+            direction.x += 1f;
+
+        if (Keyboard.current.aKey.isPressed)
+            direction.x -= 1f;
+
+        direction = direction.normalized;
+
+        float speed = flySpeed *
+                      DeveloperController.FlySpeedMultiplier;
+
+        rb.linearVelocity = direction * speed;
+
+        if (direction.x != 0f)
+        {
+            facingDirection = direction.x > 0f ? 1 : -1;
+
+            UpdateSpriteDirection();
+
+            playerCombat.SetFacingDirection(facingDirection);
+            playerMovement.SetFacingDirection(facingDirection);
+            characterStats.SetFacingDirection(facingDirection);
+        }
+    }
 
     #endregion
 }

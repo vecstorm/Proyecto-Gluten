@@ -98,4 +98,22 @@ public class SkillUnlockManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Bloquea una habilidad mediante su identificador.
+    /// </summary>
+    public bool LockSkillById(string skillID)
+    {
+        return unlockSkills.Remove(skillID);
+    }
+
+    /// <summary>
+    /// Establece si una habilidad está bloqueada o desbloqueada.
+    /// </summary>
+    public void SetSkillUnlocked(string skillID, bool unlocked)
+    {
+        if (unlocked)
+            UnlockSkillById(skillID);
+        else
+            LockSkillById(skillID);
+    }
 }
