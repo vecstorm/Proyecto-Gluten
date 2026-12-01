@@ -9,6 +9,9 @@ public class FinalBossHand : MonoBehaviour
     [SerializeField] private float returningSpeed = 20f;
     [SerializeField] private float offsetSpeed = 3f;
     [SerializeField] private Collider2D hitbox;
+    [SerializeField] private float minImpulseForce = 3f;
+    [SerializeField] private float maxImpulseForce = 5f;
+    [SerializeField] private float rotationForce = 7f;
 
     public event Action RetractAnimation;
     public event Action GloveAnimation;
@@ -28,6 +31,7 @@ public class FinalBossHand : MonoBehaviour
     private bool armCollided = false;
     private bool onOrigin = false;
     private bool colorFlashing = false;
+    private bool disabled = false;
 
     private CapsuleCollider2D damageCollider;
 
@@ -53,6 +57,8 @@ public class FinalBossHand : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (disabled) return;
+
         if (!isBusy)
         {
             movementOffset = Mathf.Lerp(movementOffset, incomingOffset, offsetSpeed * Time.fixedDeltaTime);
@@ -184,6 +190,22 @@ public class FinalBossHand : MonoBehaviour
                 armCollided = true;
             }
         }
+    }
+
+    public void DisableHand(Vector3 bodyPosition, float angle)
+    {
+        disabled = true;
+
+        rb.gravityScale = 4f;
+        rb.freezeRotation = false;
+        hitbox.enabled = true;
+
+        Vector3 direction = (Vector3.up + (Vector3.right * angle));
+
+        float impulseForce = UnityEngine.Random.Range(minImpulseForce, maxImpulseForce);
+
+        rb.AddForce(direction * impulseForce, ForceMode2D.Impulse);
+        rb.AddTorque(angle * rotationForce, ForceMode2D.Impulse);
     }
 
     public void InvokeAnimation(string name)

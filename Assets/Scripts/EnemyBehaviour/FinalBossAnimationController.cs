@@ -11,6 +11,7 @@ public class FinalBossAnimationController : MonoBehaviour
     [SerializeField] private string stunTriggerName = "Stun";
     [SerializeField] private string closeTriggerName = "Close";
     [SerializeField] private string hurtTriggerName = "Hurt";
+    [SerializeField] private string deathPrepareTriggerName = "Death Prepare";
     [SerializeField] private string deathTriggerName = "Death";
 
     private Animator animator;
@@ -29,6 +30,7 @@ public class FinalBossAnimationController : MonoBehaviour
         bossAI.StunAnimation += StunTrigger;
         bossAI.CloseAnimation += CloseTrigger;
         bossAI.HurtAnimation += HurtTrigger;
+        bossAI.DeathPrepareAnimation += DeathPrepareTrigger;
         bossAI.DeathAnimation += DeathTrigger;
     }
 
@@ -41,7 +43,8 @@ public class FinalBossAnimationController : MonoBehaviour
         bossAI.StunAnimation -= StunTrigger;
         bossAI.CloseAnimation -= CloseTrigger;
         bossAI.HurtAnimation -= HurtTrigger;
-        bossAI.DeathAnimation -= DeathTrigger;
+        bossAI.DeathPrepareAnimation -= DeathPrepareTrigger;
+        bossAI.DeathAnimation += DeathTrigger;
     }
 
     private void IdleTrigger()
@@ -86,6 +89,12 @@ public class FinalBossAnimationController : MonoBehaviour
         animator.SetTrigger(hurtTriggerName);
     }
 
+    private void DeathPrepareTrigger()
+    {
+        ResetAllTriggers();
+        animator.SetTrigger(deathPrepareTriggerName);
+    }
+
     private void DeathTrigger()
     {
         ResetAllTriggers();
@@ -101,6 +110,7 @@ public class FinalBossAnimationController : MonoBehaviour
         if (HasTrigger(stunTriggerName)) animator.ResetTrigger(stunTriggerName);
         if (HasTrigger(closeTriggerName)) animator.ResetTrigger(closeTriggerName);
         if (HasTrigger(hurtTriggerName)) animator.ResetTrigger(hurtTriggerName);
+        if (HasTrigger(deathPrepareTriggerName)) animator.ResetTrigger(deathPrepareTriggerName);
         if (HasTrigger(deathTriggerName)) animator.ResetTrigger(deathTriggerName);
     }
 
