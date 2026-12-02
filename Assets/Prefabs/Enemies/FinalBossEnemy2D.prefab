@@ -407,7 +407,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -6668545381119151630, guid: dce3185ae97380c418e52e4b7e3706b1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1092,6 +1092,7 @@ MonoBehaviour:
   spoonTriggerName: Spoon
   cutterTriggerName: Cutter
   cannonTriggerName: Cannon
+  deathTriggerName: Death
 --- !u!1 &4739460743048480254
 GameObject:
   m_ObjectHideFlags: 0
@@ -1417,6 +1418,7 @@ MonoBehaviour:
   spoonTriggerName: Spoon
   cutterTriggerName: Cutter
   cannonTriggerName: Cannon
+  deathTriggerName: Death
 --- !u!1 &5337575269208772075
 GameObject:
   m_ObjectHideFlags: 0
