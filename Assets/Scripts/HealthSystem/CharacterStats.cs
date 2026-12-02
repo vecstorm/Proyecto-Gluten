@@ -178,8 +178,10 @@ public class CharacterStats : MonoBehaviour, IDamageable, IStunnable
 
 	public void IncreaseMaxHealth(float amount)
 	{
-		maxHealth += amount;
-	}
+        maxHealth += amount;
+
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
+    }
 
     public int GetHealthUpgradeCost(int initialCost, int costIncrease)
     {
@@ -438,6 +440,10 @@ public class CharacterStats : MonoBehaviour, IDamageable, IStunnable
 
         currentHealth = 0f;
         currentStamina = 0f;
+
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
+        OnStaminaChanged?.Invoke(currentStamina, maxStamina);
+
         OnDeath?.Invoke();
     }
 
