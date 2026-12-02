@@ -1013,7 +1013,9 @@ MonoBehaviour:
   returningSpeed: 20
   offsetSpeed: 3
   hitbox: {fileID: 3086678447228106135}
-  impulseForce: 7
+  minImpulseForce: 3
+  maxImpulseForce: 5
+  rotationForce: 7
 --- !u!70 &389605795144714910
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -1336,7 +1338,9 @@ MonoBehaviour:
   returningSpeed: 20
   offsetSpeed: 3
   hitbox: {fileID: 1772621718381393498}
-  impulseForce: 7
+  minImpulseForce: 3
+  maxImpulseForce: 5
+  rotationForce: 7
 --- !u!70 &3069411904712472253
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

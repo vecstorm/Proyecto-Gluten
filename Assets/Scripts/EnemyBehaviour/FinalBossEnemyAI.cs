@@ -994,6 +994,7 @@ public class FinalBossEnemyAI : BossAI
             yield return new WaitForSeconds(0.3f);
         }
 
+        leftArm.InvokeAnimation("Death");
         leftArm.DisableHand(chest.transform.position, -1f);
 
         for (int i = 0; i < 3; i++)
@@ -1005,6 +1006,7 @@ public class FinalBossEnemyAI : BossAI
             yield return new WaitForSeconds(0.3f);
         }
 
+        rightArm.InvokeAnimation("Death");
         rightArm.DisableHand(chest.transform.position, 1f);
 
         yield return new WaitForSeconds(1.5f);

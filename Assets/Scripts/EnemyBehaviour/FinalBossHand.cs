@@ -18,6 +18,7 @@ public class FinalBossHand : MonoBehaviour
     public event Action SpoonAnimation;
     public event Action CannonAnimation;
     public event Action CutterAnimation;
+    public event Action DeathAnimation;
 
     private float movementOffset;
     private float incomingOffset;
@@ -230,6 +231,10 @@ public class FinalBossHand : MonoBehaviour
 
             case "Cutter":
                 CutterAnimation?.Invoke();
+                break;
+
+            case "Death":
+                DeathAnimation?.Invoke();
                 break;
         }
     }
