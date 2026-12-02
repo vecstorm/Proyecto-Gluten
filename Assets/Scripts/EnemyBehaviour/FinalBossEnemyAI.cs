@@ -1011,12 +1011,12 @@ public class FinalBossEnemyAI : BossAI
 
         yield return new WaitForSeconds(1.5f);
 
-        //ParticleManager.SpawnParticles("BossDeathFinalExplosionEffect", head.transform.position, Quaternion.identity);
+        ParticleManager.SpawnParticles("BossDeathFinalExplosionEffect", head.transform.position, Quaternion.identity);
 
         chestRigidBody.bodyType = RigidbodyType2D.Dynamic;
         chestCollider.enabled = true;
 
-        Instantiate(pilotPrefab, chest.transform.position, Quaternion.identity);
+        Instantiate(pilotPrefab, head.transform.position, Quaternion.identity);
 
         DeathAnimation?.Invoke();
     }
