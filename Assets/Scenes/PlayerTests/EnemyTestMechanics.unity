@@ -15514,11 +15514,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0efd3bb31016e6f4d9697e2ad8048dc8, type: 3}
---- !u!198 &3687690805914231305 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 1670165275128167116, guid: 154c5d7881d42c84eb0394b48856f55a, type: 3}
-  m_PrefabInstance: {fileID: 5314050369187704462}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4930646706368857065
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15588,17 +15583,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1820939476918791824, guid: 154c5d7881d42c84eb0394b48856f55a, type: 3}
-      propertyPath: particles
-      value: 
-      objectReference: {fileID: 3687690805914231305}
     - target: {fileID: 2653306737574805474, guid: 154c5d7881d42c84eb0394b48856f55a, type: 3}
       propertyPath: m_Name
       value: HookPoint
-      objectReference: {fileID: 0}
-    - target: {fileID: 2653306737574805474, guid: 154c5d7881d42c84eb0394b48856f55a, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3900752349702380236, guid: 154c5d7881d42c84eb0394b48856f55a, type: 3}
       propertyPath: m_LocalPosition.x
