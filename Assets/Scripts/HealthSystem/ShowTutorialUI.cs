@@ -6,6 +6,8 @@ public class ShowTutorialUI : MonoBehaviour
 {
     public TextMeshProUGUI tutorialUI;
 
+    public TextMeshProUGUI textoTecla;
+
     public GameObject panelTutorial;
 
     [SerializeField] private float tiempoAparecer = 0.25f;
@@ -167,6 +169,10 @@ public class ShowTutorialUI : MonoBehaviour
         }
 
         tutorialUI.text = string.Format(GetSentenceTemplate(accionSeleccionada), buttonText);
+
+        if (textoTecla != null)
+            textoTecla.text = buttonText;
+
         panelTutorial.SetActive(true);
         alphaObjetivo = 1f;
     }
