@@ -8,31 +8,35 @@ public class ShowTutorialUI : MonoBehaviour
 
     public GameObject panelTutorial;
 
+    [SerializeField] private float tiempoAparecer = 0.25f;
+    [SerializeField] private float tiempoDesaparecer = 0.25f;
+    private float alphaObjetivo = 0f;
+
     private InputActionMap playerActionMap;
 
     [SerializeField] private InputActionAsset inputActionsAsset;
 
     [Header("Frases por acción (usa {0} para la tecla/botón)")]
     [TextArea]
-    private string tutorialMovimiento = "Pulsa {0} para moverte";
+    private string tutorialMovimiento = "Pulsa [{0}] para moverte";
     [TextArea]
-    private string tutorialSalto = "Pulsa {0} para saltar";
+    private string tutorialSalto = "Pulsa [{0}] para saltar";
     [TextArea]
-    private string tutorialDash = "Pulsa {0} para hacer dash";
+    private string tutorialDash = "Pulsa [{0}] para hacer dash";
     [TextArea]
-    private string tutorialHook = "Pulsa {0} para usar el gancho";
+    private string tutorialHook = "Pulsa [{0}] para usar el gancho";
     [TextArea]
-    private string tutorialAttack = "Pulsa {0} para atacar";
+    private string tutorialAttack = "Pulsa [{0}] para atacar";
     [TextArea]
-    private string tutorialParry = "Pulsa {0} para usar el parry y stunear enemigos";
+    private string tutorialParry = "Pulsa [{0}] para usar el parry y stunear enemigos";
     [TextArea]
-    private string tutorialSavePoint = "Pulsa {0} para acceder al punto de guardado. Ahi podras curarte y mejorar";
+    private string tutorialSavePoint = "Pulsa [{0}] para acceder al punto de guardado. Ahí podrás curarte y mejorar";
     [TextArea]
-    private string tutorialRangedAttack = "Pulsa {0} para atacar a distancia";
+    private string tutorialRangedAttack = "Pulsa [{0}] para atacar a distancia";
     [TextArea]
-    private string tutorialMap = "Pulsa {0} para mostrar el mapa";
+    private string tutorialMap = "Pulsa [{0}] para mostrar el mapa";
     [TextArea]
-    private string tutorialPause = "Pulsa {0} para abrir el menu de pausa";
+    private string tutorialPause = "Pulsa [{0}] para abrir el menú de pausa";
 
     public enum MyEnum
     {
@@ -106,6 +110,33 @@ public class ShowTutorialUI : MonoBehaviour
         }
 
         playerActionMap = inputActionsAsset.FindActionMap("Player", true);
+
+        if (panelTutorial != null) panelTutorial.SetActive(false);
+        if (tutorialUI != null)
+        {
+            Color c = tutorialUI.color;
+            c.a = 0f;
+            tutorialUI.color = c;
+        }
+    }
+
+    void Update()
+    {
+        if (tutorialUI == null || panelTutorial == null) return;
+
+        Color c = tutorialUI.color;
+        if (!Mathf.Approximately(c.a, alphaObjetivo))
+        {
+            float duracion = alphaObjetivo > c.a ? tiempoAparecer : tiempoDesaparecer;
+            float velocidad = duracion > 0f ? 1f / duracion : 999f;
+            c.a = Mathf.MoveTowards(c.a, alphaObjetivo, velocidad * Time.deltaTime);
+            tutorialUI.color = c;
+
+            if (alphaObjetivo == 0f && c.a <= 0f)
+            {
+                panelTutorial.SetActive(false);
+            }
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -137,6 +168,7 @@ public class ShowTutorialUI : MonoBehaviour
 
         tutorialUI.text = string.Format(GetSentenceTemplate(accionSeleccionada), buttonText);
         panelTutorial.SetActive(true);
+        alphaObjetivo = 1f;
     }
 
     private string ObtenerDispositivoActivo()
@@ -161,7 +193,7 @@ public class ShowTutorialUI : MonoBehaviour
         PlayerController player = collision.GetComponent<PlayerController>();
         if (player != null && panelTutorial != null)
         {
-            panelTutorial.SetActive(false);
+            alphaObjetivo = 0f;
         }
     }
 }
