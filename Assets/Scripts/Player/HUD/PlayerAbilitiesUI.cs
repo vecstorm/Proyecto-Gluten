@@ -14,9 +14,11 @@ public class PlayerAbilitiesUI : MonoBehaviour
     [SerializeField] private PlayerMovement playerMovement;
     [SerializeField] private PlayerHook playerHook;
     [SerializeField] private SkillUnlockManager skillManager;
+    [SerializeField] private PlayerCombat playerCombat;
 
     [Header("Ability Images")]
 
+    [SerializeField] private Image rangedAttackFill;
     [SerializeField] private Image dashFill;
     [SerializeField] private Image doubleJumpFill;
     [SerializeField] private Image hookFill;
@@ -75,6 +77,9 @@ public class PlayerAbilitiesUI : MonoBehaviour
             return;
         }
 
+        if (playerCombat != null && rangedAttackFill != null)
+            UpdateRangedAttack();
+
         UpdateDash();
         UpdateDoubleJump();
         UpdateHook();
@@ -84,6 +89,17 @@ public class PlayerAbilitiesUI : MonoBehaviour
     #endregion
 
     #region Abilities
+
+    /// <summary>
+    /// Actualiza el relleno radial del ataque a distancia
+    /// según el progreso de su cooldown.
+    /// </summary>
+    private void UpdateRangedAttack()
+    {
+        rangedAttackFill.fillAmount = playerCombat.CanRangedAttack
+            ? 1f
+            : playerCombat.RangedAttackCooldownProgress;
+    }
 
     /// <summary>
     /// Actualiza el relleno radial del Dash.
