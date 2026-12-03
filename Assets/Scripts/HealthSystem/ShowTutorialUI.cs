@@ -6,18 +6,12 @@ public class ShowTutorialUI : MonoBehaviour
 {
     public TextMeshProUGUI tutorialUI;
 
-    public TextMeshProUGUI textoTecla;
-
     public GameObject panelTutorial;
 
     [Header("Tiempos de los textos")]
     [SerializeField] private float tiempoAparecerTexto = 0.25f;
     [SerializeField] private float tiempoDesaparecerTexto = 0.25f;
 
-    [Header("Tiempos de la tecla")]
-    [SerializeField] private float tiempoAparecerTecla = 0.25f;
-    [SerializeField] private float tiempoDesaparecerTecla = 0.25f;
-    [SerializeField] private UnityEngine.UI.Image imagenTecla;
     private float alphaObjetivo = 0f;
 
     private InputActionMap playerActionMap;
@@ -46,11 +40,8 @@ public class ShowTutorialUI : MonoBehaviour
     [TextArea]
     private string tutorialPause = "Pulsa [{0}] para abrir el menú de pausa";
 
-    // Valores para el tiempo
     private float alphaTextoObjetivo = 0f;
-    private float alphaTeclaObjetivo = 0f;
     private float alphaTexto = 0f;
-    private float alphaTecla = 0f;
 
     public enum MyEnum
     {
@@ -133,9 +124,7 @@ public class ShowTutorialUI : MonoBehaviour
             tutorialUI.color = c;
         }
         alphaTexto = 0f;
-        alphaTecla = 0f;
         alphaTextoObjetivo = 0f;
-        alphaTeclaObjetivo = 0f;
         AplicarAlpha();
     }
 
@@ -144,26 +133,19 @@ public class ShowTutorialUI : MonoBehaviour
         if (tutorialUI == null || panelTutorial == null) return;
 
         float durT = (alphaTextoObjetivo > alphaTexto) ? tiempoAparecerTexto : tiempoDesaparecerTexto;
-        float durK = (alphaTeclaObjetivo > alphaTecla) ? tiempoAparecerTecla : tiempoDesaparecerTecla;
 
         alphaTexto = Mathf.MoveTowards(alphaTexto, alphaTextoObjetivo,
             (durT > 0 ? 1f / durT : 999f) * Time.deltaTime);
 
-        alphaTecla = Mathf.MoveTowards(alphaTecla, alphaTeclaObjetivo,
-            (durK > 0 ? 1f / durK : 999f) * Time.deltaTime);
-
         AplicarAlpha();
 
-        if (alphaTextoObjetivo == 0f && alphaTeclaObjetivo == 0f
-            && alphaTexto <= 0f && alphaTecla <= 0f)
+        if (alphaTextoObjetivo == 0f && alphaTexto <= 0f)
             panelTutorial.SetActive(false);
     }
 
     void AplicarAlpha()
     {
         var c1 = tutorialUI.color; c1.a = alphaTexto; tutorialUI.color = c1;
-        var c2 = textoTecla.color; c2.a = alphaTexto; textoTecla.color = c2;
-        var c3 = imagenTecla.color; c3.a = alphaTecla; imagenTecla.color = c3;
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -195,14 +177,9 @@ public class ShowTutorialUI : MonoBehaviour
 
         tutorialUI.text = string.Format(GetSentenceTemplate(accionSeleccionada), buttonText);
 
-        // Añadido para la tecla
-        if (textoTecla != null)
-            textoTecla.text = buttonText;
-
         panelTutorial.SetActive(true);
         alphaObjetivo = 1f;
         alphaTextoObjetivo = 1f;
-        alphaTeclaObjetivo = 1f;
     }
 
     private string ObtenerDispositivoActivo()
@@ -229,7 +206,6 @@ public class ShowTutorialUI : MonoBehaviour
         {
             alphaObjetivo = 0f;
             alphaTextoObjetivo = 0f;
-            alphaTeclaObjetivo = 0f;
         }
     }
 }

@@ -5786,6 +5786,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: ShowUITutorial
       objectReference: {fileID: 0}
+    - target: {fileID: 4614621340015797531, guid: 6c49bb2d3fc39fc4a910b9990e445356, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4614621340015797531, guid: 6c49bb2d3fc39fc4a910b9990e445356, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4891445490823685749, guid: 6c49bb2d3fc39fc4a910b9990e445356, type: 3}
       propertyPath: accionSeleccionada
       value: 6
@@ -5818,8 +5826,17 @@ PrefabInstance:
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7520466592357452299, guid: 6c49bb2d3fc39fc4a910b9990e445356, type: 3}
+      propertyPath: m_margin.x
+      value: 69.21008
+      objectReference: {fileID: 0}
+    - target: {fileID: 7520466592357452299, guid: 6c49bb2d3fc39fc4a910b9990e445356, type: 3}
+      propertyPath: m_margin.z
+      value: 50.383728
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 1230842497791098331, guid: 6c49bb2d3fc39fc4a910b9990e445356, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6c49bb2d3fc39fc4a910b9990e445356, type: 3}
