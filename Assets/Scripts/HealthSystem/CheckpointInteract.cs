@@ -7,6 +7,7 @@ public class CheckpointInteract : MonoBehaviour
 
     [Header("Efectos Visuales / Opcionales")]
     [SerializeField] private GameObject indicadorUI;
+    [SerializeField] private Transform particleSpawn;
 
     private bool jugadorEnRango = false;
     private bool playerAlreadyInteracted = false;
@@ -74,7 +75,7 @@ public class CheckpointInteract : MonoBehaviour
             if (!playerAlreadyInteracted)
             {
                 playerAlreadyInteracted = true;
-                ParticleManager.SpawnParticles("CheckPointEffect", transform);
+                ParticleManager.SpawnParticles("CheckPointEffect", particleSpawn.position, Quaternion.identity);
             }
         }
     }
