@@ -108,6 +108,19 @@ public class CharacterStats : MonoBehaviour, IDamageable, IStunnable
 
     public Vector3 LastDamagePosition => lastDamagePosition;
 
+    /// <summary>
+    /// Número de mejoras de vida pendientes de comprar.
+    /// </summary>
+    [SerializeField] private int pendingHealthUpgrades;
+
+    /// <summary>
+    /// Número de mejoras de ataque pendientes de comprar.
+    /// </summary>
+    [SerializeField] private int pendingAttackUpgrades;
+
+    public int PendingHealthUpgrades => pendingHealthUpgrades;
+    public int PendingAttackUpgrades => pendingAttackUpgrades;
+
     private void Awake()
     {
         ownerCollider = GetComponent<Collider2D>();
@@ -128,7 +141,7 @@ public class CharacterStats : MonoBehaviour, IDamageable, IStunnable
     private void Start()
     {
         if (!isPlayer) return;
-        healthUI.Initialize(maxHealth);
+        //healthUI.Initialize(maxHealth);
         //healthUI.UpdateHealth(currentHealth);
     }
     private void Update()
@@ -201,7 +214,48 @@ public class CharacterStats : MonoBehaviour, IDamageable, IStunnable
 		return true;
 	}
 
-	public void RegisterHealthUpgrade()
+    /// <summary>
+    /// Reserva una mejora de vida consumiendo un token.
+    /// </summary>
+    public bool ReserveHealthUpgrade()
+    {
+        if (!UseHealthUpgradeToken())
+            return false;
+
+        pendingHealthUpgrades++;
+        return true;
+    }
+
+    /// <summary>
+    /// Reserva una mejora de ataque consumiendo un token.
+    /// </summary>
+    public bool ReserveAttackUpgrade()
+    {
+        if (!UseHealthUpgradeToken())
+            return false;
+
+        pendingAttackUpgrades++;
+        return true;
+    }
+
+    /// <summary>
+    /// Elimina una mejora de vida pendiente.
+    /// </summary>
+    public void CompleteHealthUpgrade()
+    {
+        if (pendingHealthUpgrades > 0)
+            pendingHealthUpgrades--;
+    }
+
+    /// <summary>
+    /// Elimina una mejora de ataque pendiente.
+    /// </summary>
+    public void CompleteAttackUpgrade()
+    {
+        if (pendingAttackUpgrades > 0)
+            pendingAttackUpgrades--;
+    }
+    public void RegisterHealthUpgrade()
     {
 		healthUpgradeCount++;
     }
