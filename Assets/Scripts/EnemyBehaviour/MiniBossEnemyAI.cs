@@ -16,6 +16,7 @@ public class MiniBossEnemyAI : BossAI
     [SerializeField] private float minIdleTime = 1f;
     [SerializeField] private float maxIdleTime = 1.7f;
     [SerializeField] private Transform deathSmokeSpawn;
+    [SerializeField] private float introAnimationTime = 1f;
 
     [Header("Attack:")]
     [SerializeField] private int attackDamage = 10;
@@ -211,14 +212,17 @@ public class MiniBossEnemyAI : BossAI
     // Comportamiento en estado INTRO
     private void OnIntro()
     {
-        if (!startedIntro)
-        {
-            startedIntro = true;
-
-            IntroAnimation?.Invoke();
-        }
-
         timer += Time.fixedDeltaTime;
+
+        if (timer >= introAnimationTime)
+        {
+            if (!startedIntro)
+            {
+                startedIntro = true;
+
+                IntroAnimation?.Invoke();
+            }
+        }
 
         if (timer >= introTime)
         {
