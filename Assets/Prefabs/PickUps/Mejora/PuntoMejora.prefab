@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7925185302721060215}
   - component: {fileID: 2542858497437932823}
   - component: {fileID: 1799511790910054465}
+  - component: {fileID: 2240046711651553405}
   m_Layer: 0
   m_Name: PuntoMejora
   m_TagString: Untagged
@@ -175,6 +176,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CheckpointInteract
   indicadorUI: {fileID: 8707523683469166149}
+--- !u!114 &2240046711651553405
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 701059652606716398}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d0fce7a09f5ba04d95061723a95438a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaveSceneName
 --- !u!1 &4679953633045572943
 GameObject:
   m_ObjectHideFlags: 0

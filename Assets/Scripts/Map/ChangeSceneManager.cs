@@ -17,6 +17,8 @@ public class ChangeSceneManager : MonoBehaviour
     private SceneExitsManager exitsManager;
     private int destinationExitId;
 
+    private bool developerSceneChange;
+
     public static ChangeSceneManager Instance;
 
     private void Awake()
@@ -53,9 +55,15 @@ public class ChangeSceneManager : MonoBehaviour
     {
         this.destinationExitId = destinationExitId;
 
+        fadeImage.color = new Color(
+            fadeImage.color.r,
+            fadeImage.color.g,
+            fadeImage.color.b,
+            1f
+        );
+
         StartCoroutine(FadeCoroutine(sceneIndex));
     }
-
     private IEnumerator FadeCoroutine(int sceneIndex)
     {
         // Fade In: aparece la imagen
@@ -69,6 +77,33 @@ public class ChangeSceneManager : MonoBehaviour
         SceneManager.LoadScene(sceneNames[sceneIndex]);
     }
 
+
+    public void ChangeSceneByName(string SceneName)
+    {
+
+        fadeImage.color = new Color(
+            fadeImage.color.r,
+            fadeImage.color.g,
+            fadeImage.color.b,
+            1f
+        );
+
+        StartCoroutine(FadeCoroutineByName(SceneName));
+    }
+
+    private IEnumerator FadeCoroutineByName(string sceneName)
+    {
+        // Fade In: aparece la imagen
+        yield return fadeImage.DOFade(1f, fadeTime)
+            .SetEase(Ease.Linear)
+            .WaitForCompletion();
+
+        Debug.Log("Vamos a la escena " + sceneName);
+
+        // Cambiar de escena
+        SceneManager.LoadScene(sceneName);
+    }
+
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         Debug.Log("Escena " + scene.name + " Cargada");
@@ -78,9 +113,19 @@ public class ChangeSceneManager : MonoBehaviour
         // Comprobar si existe un gestor de salidas
         if (exitsManager != null)
         {
-            Transform exitPosition = exitsManager.GetSceneExitPosition(destinationExitId);
+            Transform exitPosition;
 
-            if (exitPosition != null)
+            if (developerSceneChange)
+            {
+                exitPosition = exitsManager.GetFirstSceneExitPosition();
+            }
+            else
+            {
+                exitPosition = exitsManager.GetSceneExitPosition(destinationExitId);
+            }
+
+
+            if (exitPosition != null && player != null)
             {
                 player.transform.position = exitPosition.position;
             }
@@ -90,7 +135,7 @@ public class ChangeSceneManager : MonoBehaviour
             }
         }
 
-            
+        developerSceneChange = false;
 
         // Fade Out: desaparece la imagen
         fadeImage.DOFade(0f, fadeTime * 2);
@@ -99,5 +144,21 @@ public class ChangeSceneManager : MonoBehaviour
     public List<string> GetSceneNames()
     {
         return sceneNames;
+    }
+
+    /// <summary>
+    /// Carga una escena desde el menú de desarrollador.
+    /// </summary>
+    public void ChangeSceneFromDeveloper(string sceneName)
+    {
+        if (!Application.CanStreamedLevelBeLoaded(sceneName))
+        {
+            Debug.LogWarning("No se puede cargar la escena: " + sceneName);
+            return;
+        }
+
+        developerSceneChange = true;
+
+        ChangeSceneByName(sceneName);
     }
 }
