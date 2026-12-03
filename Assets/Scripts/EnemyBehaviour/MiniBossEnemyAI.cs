@@ -698,7 +698,11 @@ public class MiniBossEnemyAI : BossAI
     {
         if (!GroundBeneath())
         {
+            Debug.Log("MINI BOSS: Esperando contacto con el suelo...");
+
             yield return new WaitUntil(() => GroundBeneath());
+
+            Debug.Log("MINI BOSS: Contacto con el suelo detectado!");
         }
 
         yield return new WaitForSeconds(1f);
