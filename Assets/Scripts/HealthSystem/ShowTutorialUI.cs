@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class ShowTutorialUI : MonoBehaviour
 {
@@ -12,13 +13,17 @@ public class ShowTutorialUI : MonoBehaviour
     [SerializeField] private float tiempoAparecerTexto = 0.25f;
     [SerializeField] private float tiempoDesaparecerTexto = 0.25f;
 
+    [Header("Padding horizontal entre texto y panel")]
+    [SerializeField] private int paddingLeft = 30;
+    [SerializeField] private int paddingRight = 30;
+
     private float alphaObjetivo = 0f;
 
     private InputActionMap playerActionMap;
 
     [SerializeField] private InputActionAsset inputActionsAsset;
 
-    [Header("Frases por acción (usa {0} para la tecla/botón)")]
+    [Header("Frases por acciÃ³n (usa {0} para la tecla/botÃ³n)")]
     [TextArea]
     private string tutorialMovimiento = "Pulsa [{0}] para moverte";
     [TextArea]
@@ -32,13 +37,13 @@ public class ShowTutorialUI : MonoBehaviour
     [TextArea]
     private string tutorialParry = "Pulsa [{0}] para usar el parry y stunear enemigos";
     [TextArea]
-    private string tutorialSavePoint = "Pulsa [{0}] para acceder al punto de guardado. Ahí podrás curarte y mejorar";
+    private string tutorialSavePoint = "Pulsa [{0}] para acceder al punto de guardado. AhÃ­ podrÃ¡s curarte y mejorar";
     [TextArea]
     private string tutorialRangedAttack = "Pulsa [{0}] para atacar a distancia";
     [TextArea]
     private string tutorialMap = "Pulsa [{0}] para mostrar el mapa";
     [TextArea]
-    private string tutorialPause = "Pulsa [{0}] para abrir el menú de pausa";
+    private string tutorialPause = "Pulsa [{0}] para abrir el menÃº de pausa";
 
     private float alphaTextoObjetivo = 0f;
     private float alphaTexto = 0f;
@@ -148,6 +153,19 @@ public class ShowTutorialUI : MonoBehaviour
         var c1 = tutorialUI.color; c1.a = alphaTexto; tutorialUI.color = c1;
     }
 
+    private void AjustarHorizontal()
+    {
+        var layout = panelTutorial.GetComponent<HorizontalLayoutGroup>();
+        if (layout != null)
+        {
+            layout.padding.left = paddingLeft;
+            layout.padding.right = paddingRight;
+        }
+
+        Canvas.ForceUpdateCanvases();
+        LayoutRebuilder.ForceRebuildLayoutImmediate(panelTutorial.GetComponent<RectTransform>());
+    }
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         PlayerController player = collision.GetComponent<PlayerController>();
@@ -163,7 +181,7 @@ public class ShowTutorialUI : MonoBehaviour
 
         if (action == null)
         {
-            Debug.LogWarning($"ShowTutorialUI: No se encontró la acción '{actionName}' en el mapa 'Player'.", this);
+            Debug.LogWarning($"ShowTutorialUI: No se encontrÃ³ la acciÃ³n '{actionName}' en el mapa 'Player'.", this);
             return;
         }
 
@@ -172,12 +190,13 @@ public class ShowTutorialUI : MonoBehaviour
 
         if (string.IsNullOrEmpty(buttonText))
         {
-            buttonText = "No botón asignado";
+            buttonText = "No botÃ³n asignado";
         }
 
         tutorialUI.text = string.Format(GetSentenceTemplate(accionSeleccionada), buttonText);
 
         panelTutorial.SetActive(true);
+        AjustarHorizontal();
         alphaObjetivo = 1f;
         alphaTextoObjetivo = 1f;
     }
