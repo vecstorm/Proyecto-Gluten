@@ -210,14 +210,13 @@ public class PlayerCombat : MonoBehaviour
                     "SlashTrail",
                     transform,
                     particlePosition,
-                    transform.right * facingDirection
+                    Vector3.right * facingDirection
                 );
 
                 ParticleManager.SpawnParticles(
                     "SlashEffect",
-                    transform,
                     particlePosition,
-                    Vector3.right * -facingDirection
+                    -facingDirection
                 );
 
                 slashEffectsSpawned = true;
