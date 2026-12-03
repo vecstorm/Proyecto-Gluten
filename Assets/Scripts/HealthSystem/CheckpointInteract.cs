@@ -34,6 +34,9 @@ public class CheckpointInteract : MonoBehaviour
             {
                 // Asegúrate de tener este método en tu CharacterStats o ajusta la lógica aquí
                 stats.FullHeal();
+
+                ParticleManager.SpawnParticles("HealingEffect", player.transform.position, Quaternion.identity);
+
                 stats.SaveStats(); // Guarda el estado del jugador
                 
                 if (respawn != null)

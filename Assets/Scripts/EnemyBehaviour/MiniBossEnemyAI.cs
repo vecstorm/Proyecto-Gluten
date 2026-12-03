@@ -500,6 +500,8 @@ public class MiniBossEnemyAI : BossAI
 
         attackHitboxActive = true;
 
+        ParticleManager.SpawnParticles("MiniBossSlashEffect", transform, invertedDirection ? 1 : -1);
+
         rb.linearVelocity = transform.right * attackMovementSpeed;
 
         AudioController.Instance.PlayMiniBoss(MiniBossSFX.AttackSwing, transform);
