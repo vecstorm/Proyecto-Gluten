@@ -65,6 +65,8 @@ public class PlayerInputs : MonoBehaviour
 
     private InputAction mapAction;
 
+    private InputAction pauseAction;
+
     #endregion
 
     #region Input Values
@@ -126,6 +128,8 @@ public class PlayerInputs : MonoBehaviour
 
     private bool mapPressed;
 
+    private bool pausePressed;
+
     /// <summary>
     /// [Getter] Indica si se ha pulsado el salto durante este frame.
     /// </summary>
@@ -167,6 +171,8 @@ public class PlayerInputs : MonoBehaviour
     public bool ActionPressed => actionPressed;
 
     public bool MapPressed => mapPressed;
+
+    public bool PausePressed => pausePressed;
 
     #endregion
 
@@ -250,6 +256,7 @@ public class PlayerInputs : MonoBehaviour
         parryAction = playerActionMap.FindAction("Parry", true);
         actionAction = playerActionMap.FindAction("Action", true);
         mapAction = playerActionMap.FindAction("Map", true);
+        pauseAction = playerActionMap.FindAction("Pause", true);
     }
 
     private void OnEnable()
@@ -307,6 +314,9 @@ public class PlayerInputs : MonoBehaviour
 
         if(mapAction.WasPressedThisFrame())
             mapPressed = true;
+
+        if (pauseAction.WasPressedThisFrame())
+            pausePressed = true;
     }
 
     #endregion
@@ -425,6 +435,11 @@ public class PlayerInputs : MonoBehaviour
     public void ConsumeMapPressed()
     {
         mapPressed = false;
+    }
+
+    public void ConsumePausePressed()
+    {
+        pausePressed = false;
     }
 
     #endregion

@@ -128,7 +128,7 @@ public class CharacterStats : MonoBehaviour, IDamageable, IStunnable
     private void Start()
     {
         if (!isPlayer) return;
-        healthUI.Initialize(maxHealth);
+        //healthUI.Initialize(maxHealth);
         //healthUI.UpdateHealth(currentHealth);
     }
     private void Update()

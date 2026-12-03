@@ -15,6 +15,8 @@ public class MenuPauseManager : MonoBehaviour
 
     [SerializeField] private GameObject optionsPanel;
 
+    PlayerInputs playerInputs;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -36,8 +38,12 @@ public class MenuPauseManager : MonoBehaviour
         if (optionsPanel != null && optionsPanel.activeInHierarchy)
             return;
 
-        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+        if (playerInputs == null)
+            playerInputs = FindAnyObjectByType<PlayerInputs>();
+
+        if (playerInputs.PausePressed)
         {
+            playerInputs.ConsumePausePressed();
             if (isPaused)
                 ResumeGame();
             else
