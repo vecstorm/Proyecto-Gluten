@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -13,11 +14,15 @@ public class ShowTutorialUI : MonoBehaviour
     [SerializeField] private float tiempoAparecerTexto = 0.25f;
     [SerializeField] private float tiempoDesaparecerTexto = 0.25f;
 
-    [Header("Padding horizontal entre texto y panel")]
-    [SerializeField] private int paddingLeft = 30;
-    [SerializeField] private int paddingRight = 30;
+    [Header("Padding horizontal del panel")]
+    [SerializeField] private int paddingHorizontal = 30;
 
-    private float alphaObjetivo = 0f;
+    [Header("Icono del botón (solo ratón)")]
+    [SerializeField] private Image iconoTecla;
+    [SerializeField] private Sprite iconoClickIzquierdo;
+    [SerializeField] private Sprite iconoClickDerecho;
+    [SerializeField] private Sprite iconoMouseTodo;
+    [SerializeField] private float tamanoIcono = 0f;
 
     private InputActionMap playerActionMap;
 
@@ -113,6 +118,18 @@ public class ShowTutorialUI : MonoBehaviour
 
     void Awake()
     {
+        if (tutorialUI != null)
+            tutorialUI.margin = Vector4.zero;
+
+        PrepararIcono();
+        AplicarPaddingHorizontal();
+
+        if (panelTutorial != null) panelTutorial.SetActive(false);
+
+        alphaTexto = 0f;
+        alphaTextoObjetivo = 0f;
+        AplicarAlpha();
+
         if (inputActionsAsset == null)
         {
             Debug.LogError("PlayerInputs: No se ha asignado el Input Action Asset.", this);
@@ -120,17 +137,18 @@ public class ShowTutorialUI : MonoBehaviour
         }
 
         playerActionMap = inputActionsAsset.FindActionMap("Player", true);
+    }
 
-        if (panelTutorial != null) panelTutorial.SetActive(false);
-        if (tutorialUI != null)
+    private void AplicarPaddingHorizontal()
+    {
+        if (panelTutorial == null) return;
+
+        if (panelTutorial.TryGetComponent(out HorizontalLayoutGroup layout))
         {
-            Color c = tutorialUI.color;
-            c.a = 0f;
-            tutorialUI.color = c;
+            layout.padding.left = paddingHorizontal;
+            layout.padding.right = paddingHorizontal;
+            LayoutRebuilder.ForceRebuildLayoutImmediate(panelTutorial.GetComponent<RectTransform>());
         }
-        alphaTexto = 0f;
-        alphaTextoObjetivo = 0f;
-        AplicarAlpha();
     }
 
     void Update()
@@ -140,7 +158,7 @@ public class ShowTutorialUI : MonoBehaviour
         float durT = (alphaTextoObjetivo > alphaTexto) ? tiempoAparecerTexto : tiempoDesaparecerTexto;
 
         alphaTexto = Mathf.MoveTowards(alphaTexto, alphaTextoObjetivo,
-            (durT > 0 ? 1f / durT : 999f) * Time.deltaTime);
+            (durT > 0 ? 1f / durT : 999f) * Time.unscaledDeltaTime);
 
         AplicarAlpha();
 
@@ -148,23 +166,72 @@ public class ShowTutorialUI : MonoBehaviour
             panelTutorial.SetActive(false);
     }
 
+    void SetAlpha(Graphic g, float a)
+    {
+        if (g == null) return;
+        Color c = g.color;
+        c.a = a;
+        g.color = c;
+    }
+
     void AplicarAlpha()
     {
-        var c1 = tutorialUI.color; c1.a = alphaTexto; tutorialUI.color = c1;
+        SetAlpha(tutorialUI, alphaTexto);
+        SetAlpha(iconoTecla, alphaTexto);
     }
 
-    private void AjustarHorizontal()
+    private void PrepararIcono()
     {
-        var layout = panelTutorial.GetComponent<HorizontalLayoutGroup>();
-        if (layout != null)
+        if (iconoTecla == null) return;
+
+        AplicarTamanoIcono();
+        iconoTecla.gameObject.SetActive(false);
+    }
+
+    private void AplicarTamanoIcono()
+    {
+        if (iconoTecla == null || !iconoTecla.TryGetComponent(out LayoutElement le)) return;
+
+        float alto = tamanoIcono > 0f ? tamanoIcono : Mathf.Max(16f, (tutorialUI != null ? tutorialUI.fontSize : 28f) * 1.5f);
+        float aspecto = (iconoTecla.sprite != null && iconoTecla.sprite.rect.height > 0f) ? iconoTecla.sprite.rect.width / iconoTecla.sprite.rect.height : 1f;
+
+        le.preferredHeight = alto;
+        le.preferredWidth = alto * aspecto;
+        le.flexibleWidth = le.flexibleHeight = 0f;
+    }
+
+    private void MostrarIcono(Sprite sprite)
+    {
+        if (iconoTecla == null) return;
+        iconoTecla.sprite = sprite;
+        iconoTecla.gameObject.SetActive(sprite != null);
+        if (sprite != null) AplicarTamanoIcono();
+    }
+
+    private Sprite ElegirIconoRaton(InputAction action, string grupo)
+    {
+        if (action == null || string.IsNullOrEmpty(grupo) || grupo == "Gamepad") return null;
+
+        bool izquierdo = false, derecho = false;
+        foreach (var binding in action.bindings)
         {
-            layout.padding.left = paddingLeft;
-            layout.padding.right = paddingRight;
+            if (binding.isComposite || !PerteneceAlGrupo(binding, grupo)) continue;
+            string path = string.IsNullOrEmpty(binding.effectivePath) ? binding.path : binding.effectivePath;
+            if (string.IsNullOrEmpty(path)) continue;
+
+            if (path.EndsWith("/leftButton", StringComparison.OrdinalIgnoreCase)) izquierdo = true;
+            else if (path.EndsWith("/rightButton", StringComparison.OrdinalIgnoreCase)) derecho = true;
         }
 
-        Canvas.ForceUpdateCanvases();
-        LayoutRebuilder.ForceRebuildLayoutImmediate(panelTutorial.GetComponent<RectTransform>());
+        if (izquierdo && derecho) return iconoMouseTodo;
+        if (izquierdo) return iconoClickIzquierdo;
+        if (derecho) return iconoClickDerecho;
+        return null;
     }
+
+    private static bool PerteneceAlGrupo(InputBinding binding, string grupo) =>
+        !string.IsNullOrEmpty(binding.groups) &&
+        Array.Exists(binding.groups.Split(';'), g => g.Trim() == grupo);
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -193,11 +260,14 @@ public class ShowTutorialUI : MonoBehaviour
             buttonText = "No botón asignado";
         }
 
+        Sprite icono = ElegirIconoRaton(action, grupoActual);
+
         tutorialUI.text = string.Format(GetSentenceTemplate(accionSeleccionada), buttonText);
 
+        MostrarIcono(icono);
+
         panelTutorial.SetActive(true);
-        AjustarHorizontal();
-        alphaObjetivo = 1f;
+        AplicarPaddingHorizontal();
         alphaTextoObjetivo = 1f;
     }
 
@@ -223,7 +293,6 @@ public class ShowTutorialUI : MonoBehaviour
         PlayerController player = collision.GetComponent<PlayerController>();
         if (player != null && panelTutorial != null)
         {
-            alphaObjetivo = 0f;
             alphaTextoObjetivo = 0f;
         }
     }
