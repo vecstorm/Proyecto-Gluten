@@ -99,6 +99,9 @@ public class ChangeSceneManager : MonoBehaviour
             .WaitForCompletion();
 
         Debug.Log("Vamos a la escena " + sceneName);
+        if (sceneName.Equals("")) {
+            sceneName = "Tutorial2";
+        }
 
         // Cambiar de escena
         SceneManager.LoadScene(sceneName);
@@ -128,6 +131,7 @@ public class ChangeSceneManager : MonoBehaviour
             if (exitPosition != null && player != null)
             {
                 player.transform.position = exitPosition.position;
+
             }
             else
             {
