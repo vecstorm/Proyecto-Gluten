@@ -30,25 +30,25 @@ public class ShowTutorialUI : MonoBehaviour
 
     [Header("Frases por acción (usa {0} para la tecla/botón)")]
     [TextArea]
-    private string tutorialMovimiento = "Pulsa {0} para moverte";
+    private string tutorialMovimiento = "Pulsa [{0}] para moverte";
     [TextArea]
-    private string tutorialSalto = "Pulsa {0} para saltar";
+    private string tutorialSalto = "Pulsa [{0}] para saltar";
     [TextArea]
-    private string tutorialDash = "Pulsa {0} para hacer dash";
+    private string tutorialDash = "Pulsa [{0}] para hacer dash";
     [TextArea]
-    private string tutorialHook = "Pulsa {0} para usar el gancho";
+    private string tutorialHook = "Pulsa [{0}] para usar el gancho";
     [TextArea]
-    private string tutorialAttack = "Pulsa {0} para atacar";
+    private string tutorialAttack = "Pulsa [{0}] para atacar";
     [TextArea]
-    private string tutorialParry = "Pulsa {0} para usar el parry y stunear enemigos";
+    private string tutorialParry = "Pulsa [{0}] para usar el parry y stunear enemigos";
     [TextArea]
-    private string tutorialSavePoint = "Pulsa {0} para acceder al punto de guardado. Ahí podrás curarte y mejorar";
+    private string tutorialSavePoint = "Pulsa [{0}] para acceder al punto de guardado. Ahí podrás curarte y mejorar";
     [TextArea]
-    private string tutorialRangedAttack = "Pulsa {0} para atacar a distancia";
+    private string tutorialRangedAttack = "Pulsa [{0}] para atacar a distancia";
     [TextArea]
-    private string tutorialMap = "Pulsa {0} para mostrar el mapa";
+    private string tutorialMap = "Pulsa [{0}] para mostrar el mapa";
     [TextArea]
-    private string tutorialPause = "Pulsa {0} para abrir el menú de pausa";
+    private string tutorialPause = "Pulsa [{0}] para abrir el menú de pausa";
 
     private float alphaTextoObjetivo = 0f;
     private float alphaTexto = 0f;
@@ -168,7 +168,6 @@ public class ShowTutorialUI : MonoBehaviour
         {
             layout.padding.left = paddingHorizontal;
             layout.padding.right = paddingHorizontal;
-            LayoutRebuilder.ForceRebuildLayoutImmediate(panelTutorial.GetComponent<RectTransform>());
         }
     }
 
@@ -291,7 +290,6 @@ public class ShowTutorialUI : MonoBehaviour
             tutorialUI.text = nuevoTexto;
 
         MostrarIcono(ElegirIconoRaton(action, grupoActual));
-        AplicarPaddingHorizontal();
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
