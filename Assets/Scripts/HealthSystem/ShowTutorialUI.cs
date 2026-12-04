@@ -30,28 +30,30 @@ public class ShowTutorialUI : MonoBehaviour
 
     [Header("Frases por acción (usa {0} para la tecla/botón)")]
     [TextArea]
-    private string tutorialMovimiento = "Pulsa [{0}] para moverte";
+    private string tutorialMovimiento = "Pulsa {0} para moverte";
     [TextArea]
-    private string tutorialSalto = "Pulsa [{0}] para saltar";
+    private string tutorialSalto = "Pulsa {0} para saltar";
     [TextArea]
-    private string tutorialDash = "Pulsa [{0}] para hacer dash";
+    private string tutorialDash = "Pulsa {0} para hacer dash";
     [TextArea]
-    private string tutorialHook = "Pulsa [{0}] para usar el gancho";
+    private string tutorialHook = "Pulsa {0} para usar el gancho";
     [TextArea]
-    private string tutorialAttack = "Pulsa [{0}] para atacar";
+    private string tutorialAttack = "Pulsa {0} para atacar";
     [TextArea]
-    private string tutorialParry = "Pulsa [{0}] para usar el parry y stunear enemigos";
+    private string tutorialParry = "Pulsa {0} para usar el parry y stunear enemigos";
     [TextArea]
-    private string tutorialSavePoint = "Pulsa [{0}] para acceder al punto de guardado. Ahí podrás curarte y mejorar";
+    private string tutorialSavePoint = "Pulsa {0} para acceder al punto de guardado. Ahí podrás curarte y mejorar";
     [TextArea]
-    private string tutorialRangedAttack = "Pulsa [{0}] para atacar a distancia";
+    private string tutorialRangedAttack = "Pulsa {0} para atacar a distancia";
     [TextArea]
-    private string tutorialMap = "Pulsa [{0}] para mostrar el mapa";
+    private string tutorialMap = "Pulsa {0} para mostrar el mapa";
     [TextArea]
-    private string tutorialPause = "Pulsa [{0}] para abrir el menú de pausa";
+    private string tutorialPause = "Pulsa {0} para abrir el menú de pausa";
 
     private float alphaTextoObjetivo = 0f;
     private float alphaTexto = 0f;
+
+    private CanvasGroup panelCanvasGroup;
 
     public enum MyEnum
     {
@@ -121,14 +123,12 @@ public class ShowTutorialUI : MonoBehaviour
         if (tutorialUI != null)
             tutorialUI.margin = Vector4.zero;
 
+        PrepararPanel();
         PrepararIcono();
         AplicarPaddingHorizontal();
 
-        if (panelTutorial != null) panelTutorial.SetActive(false);
-
         alphaTexto = 0f;
         alphaTextoObjetivo = 0f;
-        AplicarAlpha();
 
         if (inputActionsAsset == null)
         {
@@ -137,6 +137,27 @@ public class ShowTutorialUI : MonoBehaviour
         }
 
         playerActionMap = inputActionsAsset.FindActionMap("Player", true);
+
+        ActualizarContenido();
+
+        AplicarAlpha();
+    }
+
+    private void PrepararPanel()
+    {
+        if (panelTutorial == null) return;
+
+        if (!panelTutorial.activeSelf)
+            panelTutorial.SetActive(true);
+
+        panelCanvasGroup = panelTutorial.GetComponent<CanvasGroup>();
+
+        if (panelCanvasGroup == null)
+            panelCanvasGroup = panelTutorial.AddComponent<CanvasGroup>();
+
+        panelCanvasGroup.alpha = 0f;
+        panelCanvasGroup.interactable = false;
+        panelCanvasGroup.blocksRaycasts = false;
     }
 
     private void AplicarPaddingHorizontal()
@@ -161,9 +182,6 @@ public class ShowTutorialUI : MonoBehaviour
             (durT > 0 ? 1f / durT : 999f) * Time.unscaledDeltaTime);
 
         AplicarAlpha();
-
-        if (alphaTextoObjetivo == 0f && alphaTexto <= 0f)
-            panelTutorial.SetActive(false);
     }
 
     void SetAlpha(Graphic g, float a)
@@ -176,6 +194,12 @@ public class ShowTutorialUI : MonoBehaviour
 
     void AplicarAlpha()
     {
+        if (panelCanvasGroup != null)
+        {
+            panelCanvasGroup.alpha = alphaTexto;
+            return;
+        }
+
         SetAlpha(tutorialUI, alphaTexto);
         SetAlpha(iconoTecla, alphaTexto);
     }
@@ -203,9 +227,16 @@ public class ShowTutorialUI : MonoBehaviour
     private void MostrarIcono(Sprite sprite)
     {
         if (iconoTecla == null) return;
+
+        bool debeEstarActivo = sprite != null;
+
+        if (iconoTecla.sprite == sprite && iconoTecla.gameObject.activeSelf == debeEstarActivo)
+            return;
+
         iconoTecla.sprite = sprite;
-        iconoTecla.gameObject.SetActive(sprite != null);
-        if (sprite != null) AplicarTamanoIcono();
+        iconoTecla.gameObject.SetActive(debeEstarActivo);
+
+        if (debeEstarActivo) AplicarTamanoIcono();
     }
 
     private Sprite ElegirIconoRaton(InputAction action, string grupo)
@@ -233,15 +264,9 @@ public class ShowTutorialUI : MonoBehaviour
         !string.IsNullOrEmpty(binding.groups) &&
         Array.Exists(binding.groups.Split(';'), g => g.Trim() == grupo);
 
-    private void OnTriggerEnter2D(Collider2D collision)
+    private void ActualizarContenido()
     {
-        PlayerController player = collision.GetComponent<PlayerController>();
-        if (player == null || tutorialUI == null || panelTutorial == null || inputActionsAsset == null) return;
-
-        if (playerActionMap == null)
-        {
-            playerActionMap = inputActionsAsset.FindActionMap("Player", true);
-        }
+        if (tutorialUI == null || playerActionMap == null) return;
 
         string actionName = GetActionName(accionSeleccionada);
         var action = playerActionMap != null ? playerActionMap.FindAction(actionName) : null;
@@ -260,14 +285,27 @@ public class ShowTutorialUI : MonoBehaviour
             buttonText = "No botón asignado";
         }
 
-        Sprite icono = ElegirIconoRaton(action, grupoActual);
+        string nuevoTexto = string.Format(GetSentenceTemplate(accionSeleccionada), buttonText);
 
-        tutorialUI.text = string.Format(GetSentenceTemplate(accionSeleccionada), buttonText);
+        if (tutorialUI.text != nuevoTexto)
+            tutorialUI.text = nuevoTexto;
 
-        MostrarIcono(icono);
-
-        panelTutorial.SetActive(true);
+        MostrarIcono(ElegirIconoRaton(action, grupoActual));
         AplicarPaddingHorizontal();
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        PlayerController player = collision.GetComponent<PlayerController>();
+        if (player == null || tutorialUI == null || panelTutorial == null || inputActionsAsset == null) return;
+
+        if (playerActionMap == null)
+        {
+            playerActionMap = inputActionsAsset.FindActionMap("Player", true);
+        }
+
+        ActualizarContenido();
+
         alphaTextoObjetivo = 1f;
     }
 
