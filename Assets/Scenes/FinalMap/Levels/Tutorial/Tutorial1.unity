@@ -60893,6 +60893,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: MANAGERS
       objectReference: {fileID: 0}
+    - target: {fileID: 4152988899422021156, guid: 3c4ae757c471637499ff08e1c537d6b6, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7993384836589504775, guid: 3c4ae757c471637499ff08e1c537d6b6, type: 3}
       propertyPath: player
       value: 
@@ -82320,7 +82324,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5284879378559292357, guid: 7522621923bf21c44892c2a092e48d16, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -103361,18 +103365,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1996457403281644098, guid: 21e3b904167c21f419a7ec894fc5059e, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -18.839844
-      objectReference: {fileID: 0}
-    - target: {fileID: 1996457403281644098, guid: 21e3b904167c21f419a7ec894fc5059e, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -17.868958
-      objectReference: {fileID: 0}
-    - target: {fileID: 1996457403281644098, guid: 21e3b904167c21f419a7ec894fc5059e, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -10.09
-      objectReference: {fileID: 0}
     - target: {fileID: 6506946916301959244, guid: 21e3b904167c21f419a7ec894fc5059e, type: 3}
       propertyPath: Target.TrackingTarget
       value: 
@@ -103417,29 +103409,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8156706875108173040, guid: 21e3b904167c21f419a7ec894fc5059e, type: 3}
-      propertyPath: m_ColliderPaths.Array.size
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 8369856950031342764, guid: 21e3b904167c21f419a7ec894fc5059e, type: 3}
       propertyPath: m_Name
       value: '[Camera]Tutorial1'
-      objectReference: {fileID: 0}
-    - target: {fileID: 8369856950031342764, guid: 21e3b904167c21f419a7ec894fc5059e, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8888146585155080352, guid: 21e3b904167c21f419a7ec894fc5059e, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -11.355347
-      objectReference: {fileID: 0}
-    - target: {fileID: 8888146585155080352, guid: 21e3b904167c21f419a7ec894fc5059e, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -14.763489
-      objectReference: {fileID: 0}
-    - target: {fileID: 8888146585155080352, guid: 21e3b904167c21f419a7ec894fc5059e, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -10.09
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

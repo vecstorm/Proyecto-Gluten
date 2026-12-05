@@ -157,7 +157,7 @@ Transform:
   m_GameObject: {fileID: 1706577621107890355}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 0.0000087072885, w: 1}
-  m_LocalPosition: {x: -0.000061035156, y: 2.6313324, z: -10.09}
+  m_LocalPosition: {x: -0.013061523, y: 2.3316956, z: -10.09}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -221,22 +221,22 @@ MonoBehaviour:
   CameraDistance: 10.09
   DeadZoneDepth: 0.24
   Composition:
-    ScreenPosition: {x: 0, y: 0.15}
+    ScreenPosition: {x: 0.0004166812, y: 0.04}
     DeadZone:
-      Enabled: 0
-      Size: {x: 0.16, y: 0.03}
+      Enabled: 1
+      Size: {x: 0.1, y: 0.17}
     HardLimits:
-      Enabled: 0
-      Size: {x: 0.8, y: 0.8}
-      Offset: {x: 0, y: 0}
+      Enabled: 1
+      Size: {x: 0.6, y: 0.51}
+      Offset: {x: 0.09, y: 1}
   CenterOnActivate: 1
-  TargetOffset: {x: 0, y: 0, z: 0}
-  Damping: {x: 1, y: 1, z: 1}
+  TargetOffset: {x: 0, y: 1.63, z: 0}
+  Damping: {x: 0.5, y: 1.5, z: 1}
   Lookahead:
-    Enabled: 0
-    Time: 0.5
-    Smoothing: 3.29
-    IgnoreY: 0
+    Enabled: 1
+    Time: 0.319
+    Smoothing: 6.7
+    IgnoreY: 1
 --- !u!114 &3619635650778277626
 MonoBehaviour:
   m_ObjectHideFlags: 0

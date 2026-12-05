@@ -96,22 +96,22 @@ MonoBehaviour:
   CameraDistance: 10.09
   DeadZoneDepth: 0.24
   Composition:
-    ScreenPosition: {x: 0.0004166812, y: 0.147037}
+    ScreenPosition: {x: 0.0004166812, y: 0.04}
     DeadZone:
       Enabled: 1
-      Size: {x: 0.16, y: 0.03}
+      Size: {x: 0.1, y: 0.17}
     HardLimits:
-      Enabled: 0
-      Size: {x: 0.8, y: 0.8}
-      Offset: {x: 0, y: 0}
+      Enabled: 1
+      Size: {x: 0.6, y: 0.51}
+      Offset: {x: 0.09, y: 1}
   CenterOnActivate: 1
-  TargetOffset: {x: 0, y: 0, z: 0}
-  Damping: {x: 1, y: 1, z: 1}
+  TargetOffset: {x: 0, y: 1.63, z: 0}
+  Damping: {x: 0.5, y: 1.5, z: 1}
   Lookahead:
     Enabled: 1
-    Time: 0.5
-    Smoothing: 3.29
-    IgnoreY: 0
+    Time: 0.319
+    Smoothing: 6.7
+    IgnoreY: 1
 --- !u!114 &6957693551164632870
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -302,8 +302,8 @@ CompositeCollider2D:
   m_ColliderPaths:
   - m_Collider: {fileID: 3102887060938915922}
     m_ColliderPaths:
-    - - X: 272729024
-        Y: -239390032
+    - - X: 274292768
+        Y: -250335472
       - X: 272434080
         Y: 17930908
       - X: 208345952
@@ -322,12 +322,12 @@ CompositeCollider2D:
         Y: 297404256
       - X: -280841664
         Y: 300867264
-      - X: -276976864
-        Y: -240160448
+      - X: -280885536
+        Y: -257360160
   m_CompositePaths:
     m_Paths:
-    - - {x: -27.697687, y: -24.016016}
-      - {x: 27.272903, y: -23.938974}
+    - - {x: -28.088554, y: -25.735987}
+      - {x: 27.429277, y: -25.033518}
       - {x: 27.24338, y: 1.7930902}
       - {x: 20.834595, y: 1.6891481}
       - {x: 16.942629, y: 1.6019005}
@@ -420,8 +420,8 @@ PolygonCollider2D:
   m_Points:
     m_Paths:
     - - {x: -28.084167, y: 30.086727}
-      - {x: -27.697685, y: -24.016045}
-      - {x: 27.272903, y: -23.939003}
+      - {x: -28.088554, y: -25.736015}
+      - {x: 27.429276, y: -25.033546}
       - {x: 27.243408, y: 1.7930908}
       - {x: 20.834595, y: 1.689148}
       - {x: 16.942627, y: 1.6018677}
@@ -459,7 +459,7 @@ Transform:
   m_GameObject: {fileID: 7748599684720470333}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 0.0000087072885, w: 1}
-  m_LocalPosition: {x: -27.69751, y: -23.015991, z: 0}
+  m_LocalPosition: {x: -28.088379, y: -24.735962, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
