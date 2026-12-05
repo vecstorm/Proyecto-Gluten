@@ -6,7 +6,7 @@ public class MenuManager : MonoBehaviour
     [SerializeField] public GameObject mainMenuCanvas;
     [SerializeField] public GameObject optionCanvas;
     [SerializeField] public GameObject CreditMenu;
-    public GameObject Player;
+    //public GameObject Player;
 
     [SerializeField] private string newGameSceneName = "Tutorial1";
     [SerializeField] private string menuSceneName = "SceneMenus";
@@ -63,7 +63,7 @@ public class MenuManager : MonoBehaviour
     {
         if (isTransitioning) return;
 
-        DontDestroyOnLoad(Player);
+        //DontDestroyOnLoad(Player);
         Time.timeScale = 1f;
         GameSave.LoadFromDisk();
 

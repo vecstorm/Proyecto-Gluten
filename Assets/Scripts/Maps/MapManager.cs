@@ -5,6 +5,9 @@ public class MapManager : MonoBehaviour
 {
     [Header("Configuración MapCanva")]
     [SerializeField] private GameObject MapCanva;
+
+    [Header("Guardado")]
+    [SerializeField] private bool saveToDiskOnUnlock = true;
     [SerializeField] private string menuSceneName = "SceneMenus";
 
     // Array de escenas, lo creamos para poner el ID más alto de las imagenes
@@ -16,11 +19,6 @@ public class MapManager : MonoBehaviour
     public static MapManager Instance;
 
     public PlayerInputs playerInputs;
-
-    private bool IsInMenuScene()
-    {
-        return SceneManager.GetActiveScene().name == menuSceneName;
-    }
 
     private void Awake()
     {
@@ -81,26 +79,10 @@ public class MapManager : MonoBehaviour
         SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
-    {
-        if (scene.name == menuSceneName)
-        {
-            if (MapCanva != null)
-            {
-                MapCanva.SetActive(false);
-            }
-
-            if (playerInputs != null)
-            {
-                playerInputs.ConsumeMapPressed();
-            }
-        }
-    }
-
     private void Start()
     {
         CollectImages();
-        UpdateMapVisuals();
+        SyncMapFromSave();
 
         // Nos aseguramos de que el mapa empiece cerrado al arrancar el juego
         if (MapCanva != null)
@@ -109,23 +91,34 @@ public class MapManager : MonoBehaviour
         }
     }
 
-    private void Update()
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        if (IsInMenuScene())
+        // Al volver al menú, el Player persistente se destruye; limpiamos referencia y cerramos el mapa
+        if (scene.name == menuSceneName)
         {
-            if (playerInputs != null && playerInputs.MapPressed)
-            {
-                playerInputs.ConsumeMapPressed();
-            }
-
-            if (MapCanva != null && MapCanva.activeSelf)
+            playerInputs = null;
+            if (MapCanva != null)
             {
                 MapCanva.SetActive(false);
             }
-            return;
+        }
+        else if (playerInputs == null)
+        {
+            playerInputs = FindFirstObjectByType<PlayerInputs>();
         }
 
-        if (playerInputs != null && playerInputs.MapPressed)
+        SyncMapFromSave();
+    }
+
+    private void Update()
+    {
+        if (playerInputs == null)
+        {
+            playerInputs = FindFirstObjectByType<PlayerInputs>();
+            if (playerInputs == null) return;
+        }
+
+        if (playerInputs.MapPressed)
         {
             playerInputs.ConsumeMapPressed();
             HabilityMap();
@@ -143,41 +136,66 @@ public class MapManager : MonoBehaviour
 
     private void CreateZoneArray()
     {
-        // Guardaremos el ID más alto de las escenas
         int maxID = 0;
 
-        // Comprobamos la lista de las imagenes no esten vacias
         if (mapZoneImages != null)
         {
-            // Recorremos todas las imágenes del mapa
             foreach (var img in mapZoneImages)
             {
-                // Comprobamos que la imagen exista y que su ID sea mayor al que tenemos guardado
                 if (img != null && img.ImageID > maxID)
                     maxID = img.ImageID;
             }
         }
 
-        // Creamos un array de booleanos según el ID más alto de las zonas
         unlockedZones = new bool[maxID + 1];
+    }
+
+    public void SyncMapFromSave()
+    {
+        CollectImages();
+
+        if (unlockedZones == null)
+        {
+            CreateZoneArray();
+        }
+
+        if (!GameSave.isLoaded)
+        {
+            GameSave.LoadFromDisk();
+        }
+
+        if (GameSave.data != null && GameSave.data.hasSave && GameSave.data.unlockedMapZones != null)
+        {
+            LoadMapFromSave(GameSave.data);
+        }
+        else
+        {
+            UpdateMapVisuals();
+        }
     }
 
     // Metodo que recibira el ID de la escena actual y marca su booleano como true
     public void UnlockZone(int zoneID)
     {
-        // Verificamos que el ID esté dentro del tamaño del array booleano
         if (unlockedZones != null && zoneID >= 0 && zoneID < unlockedZones.Length)
         {
-            unlockedZones[zoneID] = true; // Se queda en true de forma permanente
+            bool wasAlreadyUnlocked = unlockedZones[zoneID];
+            unlockedZones[zoneID] = true;
             Debug.Log($"Zona {zoneID} desbloqueada en el array de booleanos");
+
+            UpdateMapVisuals();
+
+            // Guarda el progreso en disco si hay partida activa y la opción está habilitada
+            if (saveToDiskOnUnlock && !wasAlreadyUnlocked && GameSave.data != null && GameSave.data.hasSave)
+            {
+                DumpMapToSave(GameSave.data);
+                //GameSave.SaveToDisk();
+            }
         }
         else
         {
             Debug.LogWarning($"El ID de zona {zoneID} está fuera del rango del array booleano");
         }
-
-        // Actualizamos el mapa
-        UpdateMapVisuals();
     }
 
     // Función que recorre todas las imagenes del mapa y enciende las que estan en true
@@ -188,16 +206,12 @@ public class MapManager : MonoBehaviour
             CollectImages();
         }
 
-        if (mapZoneImages == null) return;
-
-        // Si el array de la escena no existe, no se muestra nada
-        if (unlockedZones == null) return;
+        if (mapZoneImages == null || unlockedZones == null) return;
 
         foreach (var zoneImage in mapZoneImages)
         {
             if (zoneImage != null)
             {
-                // Si el ID de la imagen coincide con un índice en true del array, se activa; si no, se oculta
                 if (zoneImage.ImageID >= 0 && zoneImage.ImageID < unlockedZones.Length)
                 {
                     bool isUnlocked = unlockedZones[zoneImage.ImageID];
@@ -211,21 +225,68 @@ public class MapManager : MonoBehaviour
         }
     }
 
-    // OPCIONAL: Esta función sirve para abrir o cerrar el mapa
+    // Esta función sirve para abrir o cerrar el mapa
     public void HabilityMap()
     {
-        if (IsInMenuScene())
-        {
-            if (MapCanva != null && MapCanva.activeSelf)
-            {
-                MapCanva.SetActive(false);
-            }
-            return;
-        }
-
         if (MapCanva != null)
         {
             MapCanva.SetActive(!MapCanva.activeSelf);
         }
+    }
+
+    public void DumpMapToSave(SaveData data)
+    {
+        if (data == null) return;
+
+        if (unlockedZones == null)
+        {
+            CreateZoneArray();
+        }
+
+        data.unlockedMapZones = unlockedZones != null
+            ? (bool[])unlockedZones.Clone()
+            : new bool[0];
+    }
+
+    public void LoadMapFromSave(SaveData data)
+    {
+        if (unlockedZones == null)
+        {
+            CreateZoneArray();
+        }
+
+        for (int i = 0; i < unlockedZones.Length; i++)
+        {
+            unlockedZones[i] = false;
+        }
+
+        if (data != null && data.unlockedMapZones != null)
+        {
+            int count = Mathf.Min(unlockedZones.Length, data.unlockedMapZones.Length);
+            for (int i = 0; i < count; i++)
+            {
+                unlockedZones[i] = data.unlockedMapZones[i];
+            }
+        }
+
+        UpdateMapVisuals();
+    }
+
+    public void ResetMapZones()
+    {
+        if (unlockedZones == null)
+        {
+            CreateZoneArray();
+        }
+
+        if (unlockedZones != null)
+        {
+            for (int i = 0; i < unlockedZones.Length; i++)
+            {
+                unlockedZones[i] = false;
+            }
+        }
+
+        UpdateMapVisuals();
     }
 }

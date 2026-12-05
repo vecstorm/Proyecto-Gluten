@@ -3,8 +3,39 @@ using UnityEngine;
 public class SkillPickup : MonoBehaviour
 {
     [SerializeField] private SkillData skillToUnlock;
-
     [SerializeField] private bool collected = false;
+
+    private void Start()
+    {
+        if (skillToUnlock == null || string.IsNullOrEmpty(skillToUnlock.skillId))
+        {
+            Debug.LogWarning($"SkillPickup en '{gameObject.name}' no tiene skillToUnlock o skillId asignado.");
+            return;
+        }
+
+        if (GameSave.data == null)
+        {
+            GameSave.LoadFromDisk();
+        }
+
+        bool alreadyUnlockedInSave =
+            GameSave.data != null &&
+            GameSave.data.hasSave &&
+            GameSave.data.unlockedSkillIds != null &&
+            GameSave.data.unlockedSkillIds.Contains(skillToUnlock.skillId);
+
+        SkillUnlockManager manager = FindAnyObjectByType<SkillUnlockManager>();
+        bool alreadyUnlockedInManager = manager != null && manager.IsSkillUnlocked(skillToUnlock.skillId);
+
+        Debug.Log($"SkillPickup Start ({gameObject.name}): skillName='{skillToUnlock.skillName}', skillId='{skillToUnlock.skillId}', enSave={alreadyUnlockedInSave}, enManager={alreadyUnlockedInManager}");
+
+        if (alreadyUnlockedInSave || alreadyUnlockedInManager)
+        {
+            Debug.Log("Habilidad ya desbloqueada, destruyendo pickup: " + skillToUnlock.skillName);
+            collected = true;
+            Destroy(gameObject);
+        }
+    }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -13,47 +44,36 @@ public class SkillPickup : MonoBehaviour
             return;
         }
 
+        if (skillToUnlock == null || string.IsNullOrEmpty(skillToUnlock.skillId))
+        {
+            Debug.LogWarning($"SkillPickup en '{gameObject.name}' no tiene skillToUnlock válido.");
+            return;
+        }
+
         SkillUnlockManager manager = FindAnyObjectByType<SkillUnlockManager>();
 
-        if (manager == null) 
+        if (manager == null)
         {
-            Debug.Log("no se ha encontrado un SkillUnlockManager en la escena");
+            Debug.LogWarning("No se ha encontrado un SkillUnlockManager en la escena.");
             return;
         }
 
         if (manager.UnlockSkill(skillToUnlock))
         {
-            AudioController.Instance.PlayPlayerInteraction(PlayerInteractionSFX.UnlockAbility);
+            if (AudioController.Instance != null)
+            {
+                AudioController.Instance.PlayPlayerInteraction(PlayerInteractionSFX.UnlockAbility);
+            }
+
             collected = true;
             Debug.Log("Habilidad desbloqueada: " + skillToUnlock.skillName);
             DestroyPickeable();
         }
-
     }
 
     public void DestroyPickeable()
     {
-        //Animaciones sonidos y particulas
         ParticleManager.SpawnParticles("PickObject", transform.position, Quaternion.identity);
         Destroy(gameObject);
-    }
-
-    private void Start()
-    {
-        if (GameSave.data != null && GameSave.data.hasSave) { 
-            Debug.Log("SkillPickup Start: " + skillToUnlock.skillName);
-        Debug.Log("SkillPickup Start: " + skillToUnlock.skillId);
-        Debug.Log("SkillPickup Start: " + GameSave.data.unlockedSkillIds.Count);
-        Debug.Log("SkillPickup Start: " + string.Join(", ", GameSave.data.unlockedSkillIds));
-        if (skillToUnlock != null &&
-            !string.IsNullOrEmpty(skillToUnlock.skillId) &&
-            GameSave.data != null &&
-            GameSave.data.unlockedSkillIds != null &&
-            GameSave.data.unlockedSkillIds.Contains(skillToUnlock.skillId))
-        {
-            Debug.Log("Habilidad ya desbloqueada: " + skillToUnlock.skillName);
-            Destroy(gameObject);
-        }
-        }
     }
 }

@@ -36,28 +36,75 @@ public static class GameSave
 
     public static void Save()
     {
+        if (data == null)
+            data = new SaveData();
+
         data.hasSave = true;
         data.sceneName = SceneManager.GetActiveScene().name;
+
+        // 1. Volcar habilidades desbloqueadas
+        SkillUnlockManager skillManager = UnityEngine.Object.FindFirstObjectByType<SkillUnlockManager>();
+        if (skillManager != null)
+        {
+            skillManager.DumpSkillsToSave(data);
+            Debug.Log("Guardando skills (" + (data.unlockedSkillIds != null ? data.unlockedSkillIds.Count : 0) + "): " +
+                      (data.unlockedSkillIds != null ? string.Join(", ", data.unlockedSkillIds) : "null"));
+        }
+
+        // 2. Volcar zonas desbloqueadas del mapa
+        if (MapManager.Instance != null)
+        {
+            MapManager.Instance.DumpMapToSave(data);
+        }
+
+        // 3. Guardar posición y estadísticas actuales del Player si está en escena
+        PlayerController player = UnityEngine.Object.FindFirstObjectByType<PlayerController>();
+        if (player != null)
+        {
+            data.playerPosition = player.transform.position;
+
+            CharacterStats stats = player.GetComponent<CharacterStats>();
+            if (stats != null)
+            {
+                stats.SaveStats();
+            }
+        }
+
         File.WriteAllText(SavePath, JsonUtility.ToJson(data, true));
+        Debug.Log("Partida guardada en: " + SavePath);
     }
 
     public static void DeleteSave()
     {
-        if (System.IO.File.Exists(SavePath))
+        if (File.Exists(SavePath))
         {
-            System.IO.File.Delete(SavePath);
+            File.Delete(SavePath);
         }
 
         data = new SaveData();
         data.hasSave = false;
+        isLoaded = false;
     }
 
     public static void LoadFromDisk()
     {
         if (File.Exists(SavePath))
-            data = JsonUtility.FromJson<SaveData>(File.ReadAllText(SavePath)) ?? new SaveData();
+        {
+            string json = File.ReadAllText(SavePath);
+            data = JsonUtility.FromJson<SaveData>(json) ?? new SaveData();
+        }
         else
+        {
             data = new SaveData();
+        }
+
+        isLoaded = true;
+
+        // Aplicar zonas del mapa si ya existe el MapManager y hay partida guardada
+        if (MapManager.Instance != null && data != null && data.hasSave)
+        {
+            MapManager.Instance.LoadMapFromSave(data);
+        }
     }
 
     public static void MarkUnlocked(string id)
@@ -66,5 +113,5 @@ public static class GameSave
             data.unlockedIds.Add(id);
     }
 
-    public static bool IsUnlocked(string id) => data.unlockedIds.Contains(id);
+    public static bool IsUnlocked(string id) => data != null && data.unlockedIds != null && data.unlockedIds.Contains(id);
 }
