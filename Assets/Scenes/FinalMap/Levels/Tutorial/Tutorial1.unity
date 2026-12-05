@@ -58784,6 +58784,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4023918390242134760, guid: 3c4ae757c471637499ff08e1c537d6b6, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4023918390242134760, guid: 3c4ae757c471637499ff08e1c537d6b6, type: 3}
       propertyPath: m_TagString
       value: ImageToDisable
       objectReference: {fileID: 0}
@@ -79774,7 +79778,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5284879378559292357, guid: 7522621923bf21c44892c2a092e48d16, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -99963,15 +99967,35 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1996457403281644098, guid: 21e3b904167c21f419a7ec894fc5059e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -18.840088
+      value: -18.826172
       objectReference: {fileID: 0}
     - target: {fileID: 1996457403281644098, guid: 21e3b904167c21f419a7ec894fc5059e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -17.868958
+      value: -18.405457
       objectReference: {fileID: 0}
-    - target: {fileID: 1996457403281644098, guid: 21e3b904167c21f419a7ec894fc5059e, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -10.09
+    - target: {fileID: 5574039829365151000, guid: 21e3b904167c21f419a7ec894fc5059e, type: 3}
+      propertyPath: Damping.y
+      value: 1.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5574039829365151000, guid: 21e3b904167c21f419a7ec894fc5059e, type: 3}
+      propertyPath: TargetOffset.y
+      value: 1.08
+      objectReference: {fileID: 0}
+    - target: {fileID: 5574039829365151000, guid: 21e3b904167c21f419a7ec894fc5059e, type: 3}
+      propertyPath: Composition.DeadZone.Size.y
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5574039829365151000, guid: 21e3b904167c21f419a7ec894fc5059e, type: 3}
+      propertyPath: Composition.ScreenPosition.y
+      value: 0.06
+      objectReference: {fileID: 0}
+    - target: {fileID: 5574039829365151000, guid: 21e3b904167c21f419a7ec894fc5059e, type: 3}
+      propertyPath: Composition.HardLimits.Size.y
+      value: 0.71
+      objectReference: {fileID: 0}
+    - target: {fileID: 5574039829365151000, guid: 21e3b904167c21f419a7ec894fc5059e, type: 3}
+      propertyPath: Composition.HardLimits.Offset.x
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 6506946916301959244, guid: 21e3b904167c21f419a7ec894fc5059e, type: 3}
       propertyPath: Target.TrackingTarget
@@ -100017,29 +100041,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8156706875108173040, guid: 21e3b904167c21f419a7ec894fc5059e, type: 3}
-      propertyPath: m_ColliderPaths.Array.size
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 8369856950031342764, guid: 21e3b904167c21f419a7ec894fc5059e, type: 3}
       propertyPath: m_Name
       value: '[Camera]Tutorial1'
       objectReference: {fileID: 0}
-    - target: {fileID: 8369856950031342764, guid: 21e3b904167c21f419a7ec894fc5059e, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 8888146585155080352, guid: 21e3b904167c21f419a7ec894fc5059e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -11.095337
+      value: -11.498535
       objectReference: {fileID: 0}
     - target: {fileID: 8888146585155080352, guid: 21e3b904167c21f419a7ec894fc5059e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -14.763123
-      objectReference: {fileID: 0}
-    - target: {fileID: 8888146585155080352, guid: 21e3b904167c21f419a7ec894fc5059e, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -10.09
+      value: -15.194641
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
