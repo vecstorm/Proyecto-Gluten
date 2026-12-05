@@ -52,6 +52,7 @@ public class ShowTutorialUI : MonoBehaviour
 
     private float alphaTextoObjetivo = 0f;
     private float alphaTexto = 0f;
+    private bool dentroDeZona;
 
     private CanvasGroup panelCanvasGroup;
 
@@ -127,6 +128,7 @@ public class ShowTutorialUI : MonoBehaviour
         PrepararIcono();
         AplicarPaddingHorizontal();
 
+        dentroDeZona = false;
         alphaTexto = 0f;
         alphaTextoObjetivo = 0f;
 
@@ -174,6 +176,11 @@ public class ShowTutorialUI : MonoBehaviour
     void Update()
     {
         if (tutorialUI == null || panelTutorial == null) return;
+
+        if (Time.timeScale <= 0f)
+            alphaTextoObjetivo = 0f;
+        else if (dentroDeZona)
+            alphaTextoObjetivo = 1f;
 
         float durT = (alphaTextoObjetivo > alphaTexto) ? tiempoAparecerTexto : tiempoDesaparecerTexto;
 
@@ -297,6 +304,8 @@ public class ShowTutorialUI : MonoBehaviour
         PlayerController player = collision.GetComponent<PlayerController>();
         if (player == null || tutorialUI == null || panelTutorial == null || inputActionsAsset == null) return;
 
+        dentroDeZona = true;
+
         if (playerActionMap == null)
         {
             playerActionMap = inputActionsAsset.FindActionMap("Player", true);
@@ -329,6 +338,7 @@ public class ShowTutorialUI : MonoBehaviour
         PlayerController player = collision.GetComponent<PlayerController>();
         if (player != null && panelTutorial != null)
         {
+            dentroDeZona = false;
             alphaTextoObjetivo = 0f;
         }
     }
