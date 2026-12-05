@@ -1,9 +1,11 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class MapManager : MonoBehaviour
 {
     [Header("Configuración MapCanva")]
     [SerializeField] private GameObject MapCanva;
+    [SerializeField] private string menuSceneName = "SceneMenus";
 
     // Array de escenas, lo creamos para poner el ID más alto de las imagenes
     private bool[] unlockedZones;
@@ -14,6 +16,11 @@ public class MapManager : MonoBehaviour
     public static MapManager Instance;
 
     public PlayerInputs playerInputs;
+
+    private bool IsInMenuScene()
+    {
+        return SceneManager.GetActiveScene().name == menuSceneName;
+    }
 
     private void Awake()
     {
@@ -64,6 +71,32 @@ public class MapManager : MonoBehaviour
         CreateZoneArray();
     }
 
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (scene.name == menuSceneName)
+        {
+            if (MapCanva != null)
+            {
+                MapCanva.SetActive(false);
+            }
+
+            if (playerInputs != null)
+            {
+                playerInputs.ConsumeMapPressed();
+            }
+        }
+    }
+
     private void Start()
     {
         CollectImages();
@@ -76,19 +109,31 @@ public class MapManager : MonoBehaviour
         }
     }
 
-	private void Update()
-	{
-        if (playerInputs.MapPressed)
+    private void Update()
+    {
+        if (IsInMenuScene())
         {
-			playerInputs.ConsumeMapPressed();
+            if (playerInputs != null && playerInputs.MapPressed)
+            {
+                playerInputs.ConsumeMapPressed();
+            }
 
-			HabilityMap();
-            
+            if (MapCanva != null && MapCanva.activeSelf)
+            {
+                MapCanva.SetActive(false);
+            }
+            return;
         }
-	}
 
-	// Buscamos todas las imágenes de mapa en el Canvas
-	private void CollectImages()
+        if (playerInputs != null && playerInputs.MapPressed)
+        {
+            playerInputs.ConsumeMapPressed();
+            HabilityMap();
+        }
+    }
+
+    // Buscamos todas las imágenes de mapa en el Canvas
+    private void CollectImages()
     {
         if (MapCanva != null)
         {
@@ -169,6 +214,15 @@ public class MapManager : MonoBehaviour
     // OPCIONAL: Esta función sirve para abrir o cerrar el mapa
     public void HabilityMap()
     {
+        if (IsInMenuScene())
+        {
+            if (MapCanva != null && MapCanva.activeSelf)
+            {
+                MapCanva.SetActive(false);
+            }
+            return;
+        }
+
         if (MapCanva != null)
         {
             MapCanva.SetActive(!MapCanva.activeSelf);

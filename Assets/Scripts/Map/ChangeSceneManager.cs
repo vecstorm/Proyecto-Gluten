@@ -1,4 +1,3 @@
-
 using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
@@ -9,15 +8,21 @@ using UnityEngine.UI;
 public class ChangeSceneManager : MonoBehaviour
 {
     [SerializeField] private Image fadeImage;
-    [SerializeField] private float fadeTime;
+    [SerializeField] private float fadeTime = 0.35f;
 
     [SerializeField] private List<string> sceneNames = new List<string>();
     [SerializeField] private GameObject player;
+
+    // Coordenadas iniciales cuando no hay partida guardada y no hay salida
+    [SerializeField] private Vector3 defaultPlayerPosition = Vector3.zero;
+    [SerializeField] private string menuSceneName = "SceneMenus";
+    [SerializeField] private string defaultGameSceneName = "Tutorial1";
 
     private SceneExitsManager exitsManager;
     private int destinationExitId;
 
     private bool developerSceneChange;
+    private bool loadingSavedGame;
 
     public static ChangeSceneManager Instance;
 
@@ -38,12 +43,17 @@ public class ChangeSceneManager : MonoBehaviour
     {
         SceneManager.sceneLoaded += OnSceneLoaded;
 
-        fadeImage.color = new Color(
-            fadeImage.color.r,
-            fadeImage.color.g,
-            fadeImage.color.b,
-            0f
-        );
+        if (fadeImage != null)
+        {
+            fadeImage.DOKill();
+            fadeImage.color = new Color(
+                fadeImage.color.r,
+                fadeImage.color.g,
+                fadeImage.color.b,
+                0f
+            );
+            fadeImage.raycastTarget = false;
+        }
     }
 
     private void OnDisable()
@@ -54,95 +64,199 @@ public class ChangeSceneManager : MonoBehaviour
     public void ChangeScene(int sceneIndex, int destinationExitId)
     {
         this.destinationExitId = destinationExitId;
+        loadingSavedGame = false;
 
-        fadeImage.color = new Color(
-            fadeImage.color.r,
-            fadeImage.color.g,
-            fadeImage.color.b,
-            1f
-        );
+        if (sceneIndex < 0 || sceneIndex >= sceneNames.Count)
+        {
+            Debug.LogWarning("ChangeScene: índice de escena fuera de rango: " + sceneIndex);
+            return;
+        }
 
+        PrepareFadeIn();
         StartCoroutine(FadeCoroutine(sceneIndex));
     }
+
     private IEnumerator FadeCoroutine(int sceneIndex)
     {
-        // Fade In: aparece la imagen
-        yield return fadeImage.DOFade(1f, fadeTime)
-            .SetEase(Ease.Linear)
-            .WaitForCompletion();
+        if (fadeImage != null)
+        {
+            yield return fadeImage.DOFade(1f, fadeTime)
+                .SetEase(Ease.Linear)
+                .SetUpdate(true)
+                .WaitForCompletion();
+        }
 
         Debug.Log("Vamos a la escena " + sceneNames[sceneIndex]);
-
-        // Cambiar de escena
         SceneManager.LoadScene(sceneNames[sceneIndex]);
     }
 
-
-    public void ChangeSceneByName(string SceneName)
+    public void ChangeSceneByName(string sceneName)
     {
+        destinationExitId = 0;
+        loadingSavedGame = false;
+        PrepareFadeIn();
+        StartCoroutine(FadeCoroutineByName(sceneName));
+    }
 
-        fadeImage.color = new Color(
-            fadeImage.color.r,
-            fadeImage.color.g,
-            fadeImage.color.b,
-            1f
-        );
+    public void LoadSavedGameScene(string sceneName)
+    {
+        destinationExitId = 0;
+        loadingSavedGame = true;
+        PrepareFadeIn();
+        StartCoroutine(FadeCoroutineByName(sceneName));
+    }
 
-        StartCoroutine(FadeCoroutineByName(SceneName));
+    private void PrepareFadeIn()
+    {
+        if (fadeImage != null)
+        {
+            fadeImage.DOKill();
+            fadeImage.raycastTarget = true;
+            fadeImage.color = new Color(
+                fadeImage.color.r,
+                fadeImage.color.g,
+                fadeImage.color.b,
+                0f
+            );
+        }
     }
 
     private IEnumerator FadeCoroutineByName(string sceneName)
     {
-        // Fade In: aparece la imagen
-        yield return fadeImage.DOFade(1f, fadeTime)
-            .SetEase(Ease.Linear)
-            .WaitForCompletion();
-
-        Debug.Log("Vamos a la escena " + sceneName);
-        if (sceneName.Equals("")) {
-            sceneName = "Tutorial2";
+        if (fadeImage != null)
+        {
+            yield return fadeImage.DOFade(1f, fadeTime)
+                .SetEase(Ease.Linear)
+                .SetUpdate(true)
+                .WaitForCompletion();
         }
 
-        // Cambiar de escena
+        Debug.Log("Vamos a la escena " + sceneName);
+        if (string.IsNullOrEmpty(sceneName))
+        {
+            sceneName = defaultGameSceneName;
+        }
+
         SceneManager.LoadScene(sceneName);
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         Debug.Log("Escena " + scene.name + " Cargada");
+        Time.timeScale = 1f;
+        GameSave.LoadFromDisk();
 
-        exitsManager = FindFirstObjectByType<SceneExitsManager>();
-
-        // Comprobar si existe un gestor de salidas
-        if (exitsManager != null)
+        if (scene.name == menuSceneName)
         {
-            Transform exitPosition;
-
-            if (developerSceneChange)
+            
+        }
+        else
+        {
+            // Si aún no tenemos referencia al Player (por ejemplo, al salir del menú), lo localizamos en la escena
+            if (player == null)
             {
-                exitPosition = exitsManager.GetFirstSceneExitPosition();
+                PlayerController foundPlayer = FindFirstObjectByType<PlayerController>();
+                if (foundPlayer != null)
+                {
+                    player = foundPlayer.gameObject;
+                }
+            }
+
+            if (player != null)
+            {
+                // Lo sacamos de la escena anterior y lo hacemos persistente entre escenas de juego
+                if (player.transform.parent != null)
+                {
+                    player.transform.SetParent(null);
+                }
+                DontDestroyOnLoad(player);
+
+                exitsManager = FindFirstObjectByType<SceneExitsManager>();
+                bool hasSave = GameSave.data != null && GameSave.data.hasSave;
+                bool usesExit = developerSceneChange || destinationExitId != 0;
+
+                Rigidbody2D rb = player.GetComponent<Rigidbody2D>();
+                RigidbodyType2D previousBodyType = RigidbodyType2D.Dynamic;
+
+                if (rb != null)
+                {
+                    previousBodyType = rb.bodyType;
+                    rb.linearVelocity = Vector2.zero;
+                    rb.angularVelocity = 0f;
+                    rb.bodyType = RigidbodyType2D.Kinematic;
+                }
+
+                Vector3 targetPos = defaultPlayerPosition;
+
+                if (loadingSavedGame && hasSave)
+                {
+                    targetPos = GameSave.data.playerPosition;
+
+                    CharacterStats stats = player.GetComponent<CharacterStats>();
+                    if (stats != null)
+                    {
+                        stats.LoadStats();
+                    }
+                }
+                else if (usesExit && exitsManager != null)
+                {
+                    Transform exitPosition = developerSceneChange
+                        ? exitsManager.GetFirstSceneExitPosition()
+                        : exitsManager.GetSceneExitPosition(destinationExitId);
+
+                    if (exitPosition != null)
+                    {
+                        targetPos = exitPosition.position;
+                    }
+                    else
+                    {
+                        Debug.LogWarning("No se encuentra la salida con ID: " + destinationExitId);
+                        targetPos = !hasSave ? defaultPlayerPosition : GameSave.data.playerPosition;
+                    }
+                }
+                else
+                {
+                    targetPos = (!hasSave || GameSave.data == null)
+                        ? defaultPlayerPosition
+                        : GameSave.data.playerPosition;
+                }
+
+                player.transform.position = targetPos;
+                if (rb != null)
+                {
+                    rb.position = targetPos;
+                    rb.linearVelocity = Vector2.zero;
+                    rb.angularVelocity = 0f;
+                }
+
+                Physics2D.SyncTransforms();
+
+                if (rb != null)
+                {
+                    rb.bodyType = previousBodyType;
+                }
             }
             else
             {
-                exitPosition = exitsManager.GetSceneExitPosition(destinationExitId);
-            }
-
-
-            if (exitPosition != null && player != null)
-            {
-                player.transform.position = exitPosition.position;
-
-            }
-            else
-            {
-                Debug.LogWarning("No se encuentra la salida con ID: " + destinationExitId);
+                Debug.LogWarning($"[ChangeSceneManager] No se encontró el Player al cargar la escena {scene.name}.");
             }
         }
 
+        destinationExitId = 0;
+        loadingSavedGame = false;
         developerSceneChange = false;
 
-        // Fade Out: desaparece la imagen
-        fadeImage.DOFade(0f, fadeTime * 2);
+        if (fadeImage != null)
+        {
+            fadeImage.DOKill();
+            fadeImage.DOFade(0f, fadeTime * 2)
+                .SetEase(Ease.Linear)
+                .SetUpdate(true)
+                .OnComplete(() =>
+                {
+                    fadeImage.raycastTarget = false;
+                });
+        }
     }
 
     public List<string> GetSceneNames()
@@ -161,8 +275,8 @@ public class ChangeSceneManager : MonoBehaviour
             return;
         }
 
+        destinationExitId = 0;
         developerSceneChange = true;
-
         ChangeSceneByName(sceneName);
     }
 }

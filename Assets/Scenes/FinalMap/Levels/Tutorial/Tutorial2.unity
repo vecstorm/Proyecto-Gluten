@@ -3468,6 +3468,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8587f0db2aef24d47956b9fbe1af56c4, type: 3}
+--- !u!114 &292876071 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1799511790910054465, guid: 8587f0db2aef24d47956b9fbe1af56c4, type: 3}
+  m_PrefabInstance: {fileID: 292876070}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b367e5c88aed98746b0c0f646c31c083, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CheckpointInteract
 --- !u!1001 &304378835
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5378,6 +5389,14 @@ PrefabInstance:
     - target: {fileID: 2624725642406581853, guid: 18c1ed12ba848d94694e293fda7c9fa4, type: 3}
       propertyPath: m_Name
       value: MejoraCanvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 5661915580188006369, guid: 18c1ed12ba848d94694e293fda7c9fa4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 292876071}
+    - target: {fileID: 5661915580188006369, guid: 18c1ed12ba848d94694e293fda7c9fa4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ActivarCheckpoint
       objectReference: {fileID: 0}
     - target: {fileID: 6969633847524744303, guid: 18c1ed12ba848d94694e293fda7c9fa4, type: 3}
       propertyPath: m_Pivot.x

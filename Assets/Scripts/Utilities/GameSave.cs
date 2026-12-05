@@ -19,6 +19,7 @@ public class SaveData
     public int bonusAttackPoints;
     public int attackUpgradeCost;
     public float basicAttackDamage;
+    public bool[] unlockedMapZones;
 
     public List<int> keyIds = new List<int>();
     public List<string> unlockedIds = new List<string>();
@@ -29,6 +30,7 @@ public static class GameSave
 {
     public static SaveData data = new SaveData();
     public static bool isLoadingSave = false;
+    public static bool isLoaded = false;
 
     private static string SavePath => Path.Combine(Application.persistentDataPath, "savegame.json");
 
