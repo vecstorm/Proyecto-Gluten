@@ -347,11 +347,11 @@ MonoBehaviour:
       Size: {x: 0.1, y: 0.17}
     HardLimits:
       Enabled: 1
-      Size: {x: 0.6, y: 0.51}
-      Offset: {x: 0.09, y: 1}
+      Size: {x: 0.6, y: 0.3}
+      Offset: {x: 0.09, y: 0}
   CenterOnActivate: 1
-  TargetOffset: {x: 0, y: 1.63, z: 0}
-  Damping: {x: 0.5, y: 1.5, z: 1}
+  TargetOffset: {x: 0, y: 1, z: 0}
+  Damping: {x: 0.5, y: 0.5, z: 1}
   Lookahead:
     Enabled: 1
     Time: 0.319

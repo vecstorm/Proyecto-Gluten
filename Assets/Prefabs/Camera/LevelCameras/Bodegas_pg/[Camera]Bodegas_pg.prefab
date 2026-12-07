@@ -32,7 +32,7 @@ Transform:
   m_GameObject: {fileID: 1324920324593751385}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 0.0000087072885, w: 1}
-  m_LocalPosition: {x: -579.0239, y: -9.51147, z: 0}
+  m_LocalPosition: {x: -581.3, y: -7.4, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -102,11 +102,11 @@ MonoBehaviour:
       Size: {x: 0.1, y: 0.17}
     HardLimits:
       Enabled: 1
-      Size: {x: 0.6, y: 0.51}
-      Offset: {x: 0.09, y: 1}
+      Size: {x: 0.6, y: 0.3}
+      Offset: {x: 0.09, y: 0}
   CenterOnActivate: 1
-  TargetOffset: {x: 0, y: 1.63, z: 0}
-  Damping: {x: 0.5, y: 1.5, z: 1}
+  TargetOffset: {x: 0, y: 1, z: 0}
+  Damping: {x: 0.5, y: 0.5, z: 1}
   Lookahead:
     Enabled: 1
     Time: 0.319
@@ -228,7 +228,7 @@ Transform:
   m_GameObject: {fileID: 2277271067805468498}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 0.0000087072885, w: 1}
-  m_LocalPosition: {x: -35.64795, y: 2.6534996, z: 0}
+  m_LocalPosition: {x: -35.64789, y: 2.6535, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
