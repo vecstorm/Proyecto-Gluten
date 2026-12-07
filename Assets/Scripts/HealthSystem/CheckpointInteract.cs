@@ -70,6 +70,7 @@ public class CheckpointInteract : MonoBehaviour
                 indicadorUI.SetActive(true);
             GameObject player = GameObject.FindWithTag("Player");
             player.GetComponent<PlayerController>().SetRespawnScene(saveSceneName);
+            player.GetComponent<RespawnPointScript>().respawnPointPlayer=transform.position;
 
             if (!playerAlreadyInteracted)
             {
