@@ -175,6 +175,7 @@ GameObject:
   - component: {fileID: 10099185}
   - component: {fileID: 10099187}
   - component: {fileID: 10099186}
+  - component: {fileID: 10099188}
   m_Layer: 5
   m_Name: AnimatedPlayer
   m_TagString: Untagged
@@ -236,6 +237,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 10099184}
   m_CullTransparentMesh: 1
+--- !u!111 &10099188
+Animation:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 10099184}
+  m_Enabled: 1
+  serializedVersion: 4
+  m_Animation: {fileID: 7400000, guid: 1d41dabfadccc514c9f7910ef2da1411, type: 2}
+  m_Animations:
+  - {fileID: 7400000, guid: 1d41dabfadccc514c9f7910ef2da1411, type: 2}
+  m_WrapMode: 0
+  m_PlayAutomatically: 1
+  m_AnimatePhysics: 0
+  m_UpdateMode: 0
+  m_CullingType: 0
 --- !u!1 &13872720 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2205747106170323343, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
@@ -439,7 +457,7 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.52156866, g: 0.0627451, b: 0.015686275, a: 1}
     m_PressedColor: {r: 1, g: 1, b: 1, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_SelectedColor: {r: 0.14657877, g: 0.46610823, b: 0.6528301, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -924,7 +942,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
+    rgba: 4294967295
   m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -3276,6 +3294,7 @@ GameObject:
   - component: {fileID: 381246507}
   - component: {fileID: 381246506}
   - component: {fileID: 381246505}
+  - component: {fileID: 381246508}
   m_Layer: 5
   m_Name: PanelMainMenu
   m_TagString: Untagged
@@ -3345,6 +3364,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &381246508
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 381246504}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d49de573f25bedb439b532d6dbb1adb5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuButtonSelector
+  buttonToSelect: {fileID: 1503886445}
 --- !u!1 &383267610 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1554349497202647212, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
@@ -4573,7 +4605,7 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.52156866, g: 0.0627451, b: 0.015686275, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_SelectedColor: {r: 0.14657877, g: 0.46610823, b: 0.6528301, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -4720,7 +4752,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventSystem
-  m_FirstSelected: {fileID: 0}
+  m_FirstSelected: {fileID: 1503886443}
   m_sendNavigationEvents: 1
   m_DragThreshold: 10
 --- !u!4 &475403098
@@ -4894,7 +4926,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &497809772
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5516,7 +5548,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &541205644
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6736,6 +6768,7 @@ GameObject:
   - component: {fileID: 730913972}
   - component: {fileID: 730913974}
   - component: {fileID: 730913973}
+  - component: {fileID: 730913975}
   m_Layer: 5
   m_Name: Panel
   m_TagString: Untagged
@@ -6803,6 +6836,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 730913971}
   m_CullTransparentMesh: 1
+--- !u!114 &730913975
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 730913971}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d49de573f25bedb439b532d6dbb1adb5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuButtonSelector
+  buttonToSelect: {fileID: 1610562402}
 --- !u!1 &735370938 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8384654220190448158, guid: f25dcd618d3acd64795bf8bb32edb6c9, type: 3}
@@ -9994,7 +10040,7 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.52156866, g: 0.0627451, b: 0.015686275, a: 1}
     m_PressedColor: {r: 1, g: 1, b: 1, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_SelectedColor: {r: 0.14657877, g: 0.46610823, b: 0.6528301, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -10424,6 +10470,22 @@ PrefabInstance:
       propertyPath: m_Colors.m_NormalColor.r
       value: 0.52156866
       objectReference: {fileID: 0}
+    - target: {fileID: 5024266567257472466, guid: f25dcd618d3acd64795bf8bb32edb6c9, type: 3}
+      propertyPath: m_Navigation.m_SelectOnUp
+      value: 
+      objectReference: {fileID: 165689062}
+    - target: {fileID: 5024266567257472466, guid: f25dcd618d3acd64795bf8bb32edb6c9, type: 3}
+      propertyPath: m_Navigation.m_SelectOnDown
+      value: 
+      objectReference: {fileID: 453514259}
+    - target: {fileID: 5024266567257472466, guid: f25dcd618d3acd64795bf8bb32edb6c9, type: 3}
+      propertyPath: m_Navigation.m_SelectOnLeft
+      value: 
+      objectReference: {fileID: 1001905871}
+    - target: {fileID: 5024266567257472466, guid: f25dcd618d3acd64795bf8bb32edb6c9, type: 3}
+      propertyPath: m_Navigation.m_SelectOnRight
+      value: 
+      objectReference: {fileID: 1764523132}
     - target: {fileID: 5024266567257472466, guid: f25dcd618d3acd64795bf8bb32edb6c9, type: 3}
       propertyPath: m_Colors.m_HighlightedColor.b
       value: 1
@@ -12207,6 +12269,7 @@ GameObject:
   - component: {fileID: 1179658926}
   - component: {fileID: 1179658925}
   - component: {fileID: 1179658924}
+  - component: {fileID: 1179658927}
   m_Layer: 5
   m_Name: PanelCredits
   m_TagString: Untagged
@@ -12277,6 +12340,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1179658927
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1179658923}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d49de573f25bedb439b532d6dbb1adb5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuButtonSelector
+  buttonToSelect: {fileID: 1816155275}
 --- !u!114 &1188520677 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 9055111246733806914, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
@@ -13586,7 +13662,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1457512770
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13788,7 +13864,7 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.52156866, g: 0.0627451, b: 0.015686275, a: 1}
     m_PressedColor: {r: 1, g: 1, b: 1, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_SelectedColor: {r: 0.14657877, g: 0.46610823, b: 0.6528301, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -15711,7 +15787,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1703522420
 RectTransform:
   m_ObjectHideFlags: 0
@@ -20699,8 +20775,8 @@ MonoBehaviour:
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 1, g: 0.8035699, b: 0.5264151, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_SelectedColor: {r: 0.690566, g: 0.07166243, b: 0.07166243, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -20864,6 +20940,7 @@ GameObject:
   - component: {fileID: 4999767810070072856}
   - component: {fileID: 6193963961809807331}
   - component: {fileID: 1729380891265679172}
+  - component: {fileID: 6193963961809807332}
   m_Layer: 5
   m_Name: PanelGeneral
   m_TagString: Untagged
@@ -21453,7 +21530,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &4433127362417892251
 RectTransform:
   m_ObjectHideFlags: 0
@@ -22237,6 +22314,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3220894715289466089}
   m_CullTransparentMesh: 1
+--- !u!114 &6193963961809807332
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3220894715289466089}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d49de573f25bedb439b532d6dbb1adb5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuButtonSelector
+  buttonToSelect: {fileID: 2883972069200859973}
 --- !u!114 &6209723909759660677
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23691,7 +23781,7 @@ MonoBehaviour:
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 1, g: 0.8035699, b: 0.5264151, a: 1}
-    m_PressedColor: {r: 1, g: 0.81105274, b: 0.5566037, a: 1}
+    m_PressedColor: {r: 0.6754716, g: 0.22813092, b: 0.22813092, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -23774,6 +23864,7 @@ MonoBehaviour:
   CanvasRebinding: {fileID: 3659394061380517239}
   keyboardRebinding: {fileID: 541205643}
   controllerRebinding: {fileID: 1457512769}
+  CanvasOptions: {fileID: 0}
 --- !u!114 &8932658817639855558
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24647,6 +24738,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 403815413}
     - target: {fileID: 2763371311402022079, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2763371311402022079, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
       objectReference: {fileID: 0}
@@ -24677,6 +24772,18 @@ PrefabInstance:
     - target: {fileID: 2883972069058172112, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
       propertyPath: m_Navigation.m_Mode
       value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2883972069058172112, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
+      propertyPath: m_Colors.m_SelectedColor.b
+      value: 0.2905161
+      objectReference: {fileID: 0}
+    - target: {fileID: 2883972069058172112, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
+      propertyPath: m_Colors.m_SelectedColor.g
+      value: 0.2905161
+      objectReference: {fileID: 0}
+    - target: {fileID: 2883972069058172112, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
+      propertyPath: m_Colors.m_SelectedColor.r
+      value: 0.7584905
       objectReference: {fileID: 0}
     - target: {fileID: 2883972069058172112, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
       propertyPath: m_Navigation.m_SelectOnDown
@@ -24782,6 +24889,10 @@ PrefabInstance:
       propertyPath: m_Navigation.m_SelectOnRight
       value: 
       objectReference: {fileID: 1823594821}
+    - target: {fileID: 3602272885290780722, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
+      propertyPath: buttonToSelect
+      value: 
+      objectReference: {fileID: 1428894878}
     - target: {fileID: 3629087891241022563, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
       propertyPath: m_fontSize
       value: 48
@@ -24931,6 +25042,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3904352355672330594, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3904352355672330594, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
       objectReference: {fileID: 0}
@@ -24942,6 +25057,10 @@ PrefabInstance:
       propertyPath: m_RebindOverlay
       value: 
       objectReference: {fileID: 1941322802}
+    - target: {fileID: 4009509483858794560, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4009509483858794560, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -26031,6 +26150,18 @@ PrefabInstance:
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 8771864777631682645, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
+      propertyPath: m_Colors.m_SelectedColor.b
+      value: 0.2905161
+      objectReference: {fileID: 0}
+    - target: {fileID: 8771864777631682645, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
+      propertyPath: m_Colors.m_SelectedColor.g
+      value: 0.2905161
+      objectReference: {fileID: 0}
+    - target: {fileID: 8771864777631682645, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
+      propertyPath: m_Colors.m_SelectedColor.r
+      value: 0.7584905
+      objectReference: {fileID: 0}
+    - target: {fileID: 8771864777631682645, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
       propertyPath: m_Navigation.m_SelectOnDown
       value: 
       objectReference: {fileID: 585770710}
@@ -26098,6 +26229,14 @@ PrefabInstance:
       propertyPath: m_Navigation.m_SelectOnRight
       value: 
       objectReference: {fileID: 1436004634}
+    - target: {fileID: 8932658818319315536, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8932658818319315536, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
+      propertyPath: CanvasOptions
+      value: 
+      objectReference: {fileID: 1047338624}
     - target: {fileID: 8932658818319315536, guid: e5a38cb3e78152b4883db7b1fa4e21a6, type: 3}
       propertyPath: keyboardRebinding
       value: 
