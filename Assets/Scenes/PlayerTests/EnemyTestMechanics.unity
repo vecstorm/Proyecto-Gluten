@@ -3358,7 +3358,7 @@ PrefabInstance:
     - target: {fileID: 2542858497437932823, guid: 8587f0db2aef24d47956b9fbe1af56c4, type: 3}
       propertyPath: healUpgradePanel
       value: 
-      objectReference: {fileID: 893437618}
+      objectReference: {fileID: 0}
     - target: {fileID: 2542858497437932823, guid: 8587f0db2aef24d47956b9fbe1af56c4, type: 3}
       propertyPath: healthUpgradeMenu
       value: 
@@ -7787,34 +7787,6 @@ PrefabInstance:
       propertyPath: characterStats
       value: 
       objectReference: {fileID: 1914513969}
-    - target: {fileID: 3548543908289537481, guid: 18c1ed12ba848d94694e293fda7c9fa4, type: 3}
-      propertyPath: healthContainer
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 3548543908289537481, guid: 18c1ed12ba848d94694e293fda7c9fa4, type: 3}
-      propertyPath: attackPointPrefab
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 3548543908289537481, guid: 18c1ed12ba848d94694e293fda7c9fa4, type: 3}
-      propertyPath: upgradeButtonPrefab
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 4368851874829295717, guid: 18c1ed12ba848d94694e293fda7c9fa4, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 1254517327}
-    - target: {fileID: 5661915580188006369, guid: 18c1ed12ba848d94694e293fda7c9fa4, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 1254517326}
-    - target: {fileID: 5775597268792142381, guid: 18c1ed12ba848d94694e293fda7c9fa4, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6660205540908782132, guid: 18c1ed12ba848d94694e293fda7c9fa4, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 1254517327}
     - target: {fileID: 6969633847524744303, guid: 18c1ed12ba848d94694e293fda7c9fa4, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -9406,11 +9378,6 @@ Transform:
   - {fileID: 2084739834}
   m_Father: {fileID: 1274483825}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &893437618 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5775597268792142381, guid: 18c1ed12ba848d94694e293fda7c9fa4, type: 3}
-  m_PrefabInstance: {fileID: 752539396}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &900809520
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13256,17 +13223,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ab6152318ca241b418d64a18001711e8, type: 3}
---- !u!114 &1254517326 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1799511790910054465, guid: 8587f0db2aef24d47956b9fbe1af56c4, type: 3}
-  m_PrefabInstance: {fileID: 285991084}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b367e5c88aed98746b0c0f646c31c083, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CheckpointInteract
 --- !u!114 &1254517327 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2542858497437932823, guid: 8587f0db2aef24d47956b9fbe1af56c4, type: 3}
@@ -14938,7 +14894,8 @@ PrefabInstance:
       propertyPath: skillManager
       value: 
       objectReference: {fileID: 603519867}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 13226717123917969, guid: 7bee0321503cc9647a36e1374d1c6c42, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

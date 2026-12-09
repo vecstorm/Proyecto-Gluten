@@ -3,85 +3,128 @@ using UnityEngine.UI;
 
 public class UpgradeStationUI : MonoBehaviour
 {
-    private bool playerNearby = false;
-    [SerializeField] PlayerInputs playerInputs;
+    #region Variables
 
-    [SerializeField] public GameObject healUpgradePanel;
-    [SerializeField] public GameObject upgradePanel;
-    [SerializeField] private HealthUpgradeMenu healthUpgradeMenu;
+    private bool playerNearby;
+
+    [Header("Player References")]
+
+    [SerializeField] private PlayerInputs playerInputs;
+    [SerializeField] private PlayerController playerController;
     [SerializeField] private CharacterStats characterStats;
 
+    [Header("UI References")]
+
+    [SerializeField] public GameObject upgradePanel;
+    [SerializeField] private HealthUpgradeMenu healthUpgradeMenu;
     [SerializeField] private Button closeUpgradeButton;
-    [SerializeField] private Button closeHealButton;
-    [SerializeField] private Button openUpgradeButton;
 
-	private void Awake()
-	{
-		if (playerInputs == null)
-			playerInputs = FindFirstObjectByType<PlayerInputs>();
+    [Header("Checkpoint")]
 
-		if (healthUpgradeMenu == null)
-			healthUpgradeMenu = FindFirstObjectByType<HealthUpgradeMenu>();
+    [SerializeField] private CheckpointInteract checkpointInteract;
 
-		if (characterStats == null)
-			characterStats = FindFirstObjectByType<CharacterStats>();
+    #endregion
 
-		GameObject canvasObject = GameObject.Find("MejoraCanvas");
+    #region Unity Callbacks
 
-		if (canvasObject != null)
-		{
-			if (healUpgradePanel == null)
-				healUpgradePanel = canvasObject.transform.Find("HealPanel")?.gameObject;
+    private void Awake()
+    {
+        if (playerInputs == null)
+            playerInputs = FindFirstObjectByType<PlayerInputs>();
 
-			if (upgradePanel == null)
-				upgradePanel = canvasObject.transform.Find("UpgradePanel")?.gameObject;
+        if (playerController == null)
+            playerController = FindFirstObjectByType<PlayerController>();
+
+        if (healthUpgradeMenu == null)
+            healthUpgradeMenu = FindFirstObjectByType<HealthUpgradeMenu>();
+
+        if (characterStats == null)
+            characterStats = FindFirstObjectByType<CharacterStats>();
+
+        GameObject canvasObject = GameObject.Find("MejoraCanvas");
+
+        if (canvasObject != null)
+        {
+            if (upgradePanel == null)
+                upgradePanel = canvasObject.transform
+                    .Find("UpgradePanel")?.gameObject;
 
             if (closeUpgradeButton == null)
-                closeUpgradeButton = canvasObject.transform.Find("UpgradePanel/CloseButton")?.GetComponent<Button>();
-
-            if (closeHealButton == null)
-                closeHealButton = canvasObject.transform.Find("HealPanel/CloseButton")?.GetComponent<Button>();
-
-            if (openUpgradeButton == null)
-                openUpgradeButton = canvasObject.transform.Find("HealPanel/UpgradeButton")?.GetComponent<Button>();
-
-            if (closeUpgradeButton != null)
-                closeUpgradeButton.onClick.AddListener(CloseUpgradePanel);
-
-            if (closeHealButton != null)
-                closeHealButton.onClick.AddListener(CloseHealPanel);
-            
-            if (openUpgradeButton != null)
-                openUpgradeButton.onClick.AddListener(OpenUpgradePanel);
-
-		}
-
-	}
-	private void Start()
-    {
-        SetPanel(false, healUpgradePanel);
-        SetPanel(false, upgradePanel);
-
+                closeUpgradeButton = canvasObject.transform
+                    .Find("UpgradePanel/CloseButton")
+                    ?.GetComponent<Button>();
+        }
     }
 
+    private void OnEnable()
+    {
+        if (playerController != null)
+            playerController.OnStateChanged += HandleStateChanged;
+
+        if (closeUpgradeButton != null)
+            closeUpgradeButton.onClick.AddListener(CloseUpgradePanel);
+    }
+
+    private void OnDisable()
+    {
+        if (playerController != null)
+            playerController.OnStateChanged -= HandleStateChanged;
+
+        if (closeUpgradeButton != null)
+            closeUpgradeButton.onClick.RemoveListener(CloseUpgradePanel);
+    }
+
+    private void Start()
+    {
+        SetPanel(false, upgradePanel);
+    }
 
     private void Update()
     {
-        if (playerNearby && playerInputs.ActionPressed)
+        if (!playerNearby || playerController == null)
+            return;
+
+        bool playerSat =
+            playerController.CurrentState == PlayerState.Sit;
+
+        // Interacción inicial con la vela.
+        if (!playerSat && playerInputs.ActionPressed)
         {
-            AudioController.Instance.PlayPlayerInteraction(PlayerInteractionSFX.SitAtSavePoint);
             playerInputs.ConsumeActionPressed();
-            Debug.Log("Has interactuado con la estación");
-            SetPanel(true, healUpgradePanel);
+
+            if (playerController.ChangeState(PlayerState.Sit))
+            {
+                AudioController.Instance.PlayPlayerInteraction(
+                    PlayerInteractionSFX.SitAtSavePoint
+                );
+
+                checkpointInteract.ActivarCheckpoint();
+
+                Debug.Log("El jugador se ha sentado en la estación");
+            }
+        }
+
+        // Abrimos el menú únicamente mientras está sentado.
+        if (playerController.CurrentState == PlayerState.Sit && playerInputs.ActionHold)
+        {
+            playerInputs.ConsumeActionHold();
+
+            if (upgradePanel.activeSelf)
+                CloseUpgradePanel();
+            else
+                OpenUpgradePanel();
         }
     }
+
+    #endregion
+
+    #region Triggers
 
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
         {
             playerNearby = true;
-           
         }
     }
 
@@ -90,36 +133,53 @@ public class UpgradeStationUI : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             playerNearby = false;
-            Debug.Log("Te has alejado dse la estación");
-            SetPanel(false, healUpgradePanel);
-            SetPanel(false, upgradePanel);
+
+            Debug.Log("Te has alejado de la estación");
+
+            CloseUpgradePanel();
         }
     }
 
-    public void SetPanel(bool setPanel, GameObject panel)
+    #endregion
+
+    #region State Management
+
+    /// <summary>
+    /// Cierra el menú cuando el jugador abandona
+    /// el estado de sentado.
+    /// </summary>
+    private void HandleStateChanged(
+        PlayerState previousState,
+        PlayerState newState)
     {
-        panel.SetActive(setPanel);
+        if (playerNearby &&
+            previousState == PlayerState.Sit &&
+            newState != PlayerState.Sit)
+        {
+            CloseUpgradePanel();
+        }
     }
 
-    public void CloseHealPanel()
-    {
-        healUpgradePanel.SetActive(false);
-        upgradePanel.SetActive(false);
+    #endregion
 
+    #region UI Management
+
+    public void SetPanel(bool setPanel, GameObject panel)
+    {
+        if (panel != null)
+            panel.SetActive(setPanel);
     }
 
     public void CloseUpgradePanel()
     {
-        upgradePanel.SetActive(false);
-        healUpgradePanel.SetActive(true);
-
+        SetPanel(false, upgradePanel);
     }
 
     public void OpenUpgradePanel()
     {
-        upgradePanel.SetActive(true);
+        SetPanel(true, upgradePanel);
         healthUpgradeMenu.Initialize(characterStats.MaxHealth);
-        healUpgradePanel.SetActive(false);
     }
 
+    #endregion
 }

@@ -550,12 +550,12 @@ GameObject:
   - component: {fileID: 3141295514987657184}
   - component: {fileID: 1354122650595508405}
   m_Layer: 5
-  m_Name: MejoraCanvas
+  m_Name: MejoraCanvasVIEJO
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &6969633847524744303
 RectTransform:
   m_ObjectHideFlags: 0
@@ -656,6 +656,7 @@ MonoBehaviour:
   attackContainer: {fileID: 7081503485851668612}
   healthPointPrefab: {fileID: 2104668982839525214, guid: 6e8870b16e9458e4faf4fcf9167d26f6, type: 3}
   attackPointPrefab: {fileID: 2104668982839525214, guid: 6e8870b16e9458e4faf4fcf9167d26f6, type: 3}
+  lockedPointPrefab: {fileID: 0}
   upgradeButtonPrefab: {fileID: 6724926786978463667, guid: 537017b7eb8d2bf4d848e5d455f4051c, type: 3}
   playerCombat: {fileID: 0}
   characterStats: {fileID: 0}
@@ -663,6 +664,7 @@ MonoBehaviour:
   healthUpgradeCostIncrease: 20
   initialAttackUpgradeCost: 30
   attackUpgradeCostIncrease: 20
+  numberOfUpgradesText: {fileID: 0}
 --- !u!1 &2831423009626773676
 GameObject:
   m_ObjectHideFlags: 0
@@ -1016,7 +1018,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &889375573778081474
 RectTransform:
   m_ObjectHideFlags: 0

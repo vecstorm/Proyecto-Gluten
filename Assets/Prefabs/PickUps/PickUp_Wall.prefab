@@ -29,7 +29,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 4, y: 4, z: 0}
-  m_LocalScale: {x: 4.77, y: 4.77, z: 4.77}
+  m_LocalScale: {x: 0.3719448, y: 0.3719448, z: 0.3719448}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 6082202877488529846}
@@ -48,6 +48,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SkillPickup
   skillToUnlock: {fileID: 11400000, guid: 06ee8debb603d544aad1e4bbbee8b244, type: 2}
+  collected: 0
 --- !u!58 &7547182076422126654
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -133,12 +134,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
-  m_Color: {r: 1, g: 0.9398438, b: 0, a: 1}
+  m_Sprite: {fileID: 7319921386500596471, guid: c2a56850fbe8b9146b5ae2b8d876413c, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.16, y: 0.16}
+  m_Size: {x: 4.48, y: 4.48}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -157,15 +158,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2278187035818051141, guid: 25b687fbd35119b4ab996d3799ed8abe, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1
+      value: 1.617709
       objectReference: {fileID: 0}
     - target: {fileID: 2278187035818051141, guid: 25b687fbd35119b4ab996d3799ed8abe, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1
+      value: 1.617709
       objectReference: {fileID: 0}
     - target: {fileID: 2278187035818051141, guid: 25b687fbd35119b4ab996d3799ed8abe, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1
+      value: 1.617709
       objectReference: {fileID: 0}
     - target: {fileID: 2278187035818051141, guid: 25b687fbd35119b4ab996d3799ed8abe, type: 3}
       propertyPath: m_LocalPosition.x

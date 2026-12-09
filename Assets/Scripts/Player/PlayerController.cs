@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 /// <summary>
 /// Define todos los estados en los que puede encontrarse el jugador.
 /// </summary>
-public enum PlayerState { Idle, Walk, Run, Jump, Airborne, DoubleJump, Dash, WallGrab, WallSlide, WallJump, Hook, Attack, Parry, Hurt, Dead }
+public enum PlayerState { Idle, Walk, Run, Jump, Airborne, DoubleJump, Dash, WallGrab, WallSlide, WallJump, Hook, Attack, Parry, Sit, Hurt, Dead }
 
 /// <summary>
 /// Gestiona todo el control del jugador mediante una m�quina de estados.
@@ -297,7 +297,7 @@ public class PlayerController : MonoBehaviour
 
         playerInputs.UpdateInputBuffers();
 
-        playerMovement.CheckGround(currentState == PlayerState.Idle || currentState == PlayerState.Walk || currentState == PlayerState.Run);
+        playerMovement.CheckGround(currentState == PlayerState.Idle || currentState == PlayerState.Walk || currentState == PlayerState.Run || currentState == PlayerState.Sit);
         playerMovement.CheckWall(facingDirection);
 
         playerMovement.UpdateCooldowns();
@@ -464,13 +464,13 @@ public class PlayerController : MonoBehaviour
         switch (from)
         {
             case PlayerState.Idle:
-                return IsOneOf(to, PlayerState.Walk, PlayerState.Run, PlayerState.Jump, PlayerState.Dash, PlayerState.Attack, PlayerState.Parry, PlayerState.Hook);
+                return IsOneOf(to, PlayerState.Walk, PlayerState.Run, PlayerState.Jump, PlayerState.Dash, PlayerState.Attack, PlayerState.Parry, PlayerState.Hook, PlayerState.Sit);
 
             case PlayerState.Walk:
-                return IsOneOf(to, PlayerState.Idle, PlayerState.Run, PlayerState.Airborne, PlayerState.Jump, PlayerState.Dash, PlayerState.Attack, PlayerState.Parry, PlayerState.Hook);
+                return IsOneOf(to, PlayerState.Idle, PlayerState.Run, PlayerState.Airborne, PlayerState.Jump, PlayerState.Dash, PlayerState.Attack, PlayerState.Parry, PlayerState.Hook, PlayerState.Sit);
 
             case PlayerState.Run:
-                return IsOneOf(to, PlayerState.Idle, PlayerState.Walk, PlayerState.Airborne, PlayerState.Jump, PlayerState.Dash, PlayerState.Attack, PlayerState.Parry, PlayerState.Hook);
+                return IsOneOf(to, PlayerState.Idle, PlayerState.Walk, PlayerState.Airborne, PlayerState.Jump, PlayerState.Dash, PlayerState.Attack, PlayerState.Parry, PlayerState.Hook, PlayerState.Sit);
 
             case PlayerState.Jump:
                 return IsOneOf(to, PlayerState.Airborne, PlayerState.DoubleJump, PlayerState.Dash, PlayerState.WallGrab, PlayerState.Hook, PlayerState.Attack, PlayerState.Parry);
@@ -501,6 +501,9 @@ public class PlayerController : MonoBehaviour
 
             case PlayerState.Parry:
                 return IsOneOf(to, PlayerState.Idle, PlayerState.Walk, PlayerState.Run, PlayerState.Airborne, PlayerState.Attack);
+
+            case PlayerState.Sit:
+                return IsOneOf(to, PlayerState.Walk, PlayerState.Run);
 
             case PlayerState.Hurt:
                 return IsOneOf(to, PlayerState.Idle, PlayerState.Walk, PlayerState.Run, PlayerState.Airborne, PlayerState.WallGrab, PlayerState.WallSlide, PlayerState.Dead);
@@ -652,6 +655,15 @@ public class PlayerController : MonoBehaviour
 
                 break;
 
+            case PlayerState.Sit:
+
+                playerMovement.StopMovement();
+
+                playerHook.CancelHook();
+                hookMomentumTimer = 0f;
+
+                break;
+
             case PlayerState.Hurt:
 
                 playerHook.CancelHook();
@@ -786,6 +798,10 @@ public class PlayerController : MonoBehaviour
 
             case PlayerState.Parry:
                 Parry();
+                break;
+
+            case PlayerState.Sit:
+                Sit();
                 break;
 
             case PlayerState.Hurt:
@@ -944,6 +960,9 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private bool TryCombatActions()
     {
+        if (currentState == PlayerState.Sit)
+            return false;
+
         if (playerCombat == null)
             return false;
 
@@ -1105,17 +1124,12 @@ public class PlayerController : MonoBehaviour
     {
         if (currentState != PlayerState.Dead)
             return;
-
         AudioController.Instance.SetCurrentMusicState(1);
         AudioController.Instance.PlayCurrentSong();
         AudioController.Instance.PlayPlayerStatus(PlayerStatusSFX.Respawn);
+        Vector2 respawnPosition = GetComponent<RespawnPointScript>().respawnPointPlayer;
 
-        // Determinamos la posici�n de reaparici�n
-        Vector2 respawnPosition = CheckpointZone2D.hasSafePoint
-            ? CheckpointZone2D.lastSafePosition
-            : (Vector2)initialSpawnPosition;
-
-        // Detenemos completamente la f�sica
+        // Detenemos completamente la fisica
         if (rb != null)
         {
             rb.linearVelocity = Vector2.zero;
@@ -1270,6 +1284,28 @@ public class PlayerController : MonoBehaviour
 
         if (TryHook())
             return;
+    }
+
+    /// <summary>
+    /// Mantiene al jugador sentado hasta que introduce una dirección de movimiento horizontal.
+    /// </summary>
+    private void Sit()
+    {
+        playerMovement.StopHorizontalMovement();
+
+        // Descartamos las acciones introducidas mientras está sentado.
+        playerInputs.ConsumeJumpInput();
+        playerInputs.ConsumeDashInput();
+        playerInputs.ConsumeHookInput();
+        playerInputs.ConsumeAttackInput();
+        playerInputs.ConsumeParryInput();
+        playerInputs.ConsumeRangedAttackInput();
+
+        // Solo permitimos levantarse mediante movimiento horizontal.
+        if (Mathf.Abs(playerInputs.MovementDirection) > 0.01f)
+        {
+            ChangeState(PlayerState.Walk);
+        }
     }
 
     #endregion

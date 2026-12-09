@@ -53,9 +53,6 @@ public class PlayerAnimationController : MonoBehaviour
     private static readonly int HookHash =
         Animator.StringToHash("DoHook");
 
-    private static readonly int HookEndHash =
-        Animator.StringToHash("DoHookEnd");
-
     private static readonly int AttackHash =
         Animator.StringToHash("DoAttack");
 
@@ -74,8 +71,14 @@ public class PlayerAnimationController : MonoBehaviour
     private static readonly int HookAttachHash =
         Animator.StringToHash("DoHookAttach");
 
-    private static readonly int HookRetractingHash =
-        Animator.StringToHash("IsHookRetracting");
+    private static readonly int WallSlidingHash =
+        Animator.StringToHash("IsWallSliding");
+
+    private static readonly int HookBusyHash =
+        Animator.StringToHash("IsHookBusy");
+
+    private static readonly int SittingHash =
+        Animator.StringToHash("IsSitting");
 
     #endregion
 
@@ -124,7 +127,7 @@ public class PlayerAnimationController : MonoBehaviour
     {
         UpdateMovementParameters();
 
-        animator.SetBool("IsWallSliding", playerController.CurrentState == PlayerState.WallSlide);
+        animator.SetBool(WallSlidingHash, playerController.CurrentState == PlayerState.WallSlide);
 
         UpdateHookAnimation();
     }
@@ -159,7 +162,7 @@ public class PlayerAnimationController : MonoBehaviour
         {
             case HookState.Preparing:
                 animator.SetTrigger(HookHash);
-                animator.SetBool("IsHookBusy", true);
+                animator.SetBool(HookBusyHash, true);
                 break;
 
             case HookState.Pulling:
@@ -167,7 +170,7 @@ public class PlayerAnimationController : MonoBehaviour
                 break;
 
             case HookState.Ready:
-                animator.SetBool("IsHookBusy", false);
+                animator.SetBool(HookBusyHash, false);
                 break;
         }
 
@@ -192,6 +195,8 @@ public class PlayerAnimationController : MonoBehaviour
     private void HandleStateChanged(PlayerState previousState, PlayerState newState)
     {
         Debug.Log("Cambio de estado: " + previousState + " -> " + newState);
+
+        animator.SetBool(SittingHash, newState == PlayerState.Sit);
 
         switch (newState)
         {
@@ -245,6 +250,7 @@ public class PlayerAnimationController : MonoBehaviour
             case PlayerState.Jump:
             case PlayerState.Airborne:
             case PlayerState.WallSlide:
+            case PlayerState.Sit:
                 break;
         }
     }
