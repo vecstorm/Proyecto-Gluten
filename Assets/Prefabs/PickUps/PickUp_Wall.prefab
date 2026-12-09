@@ -29,7 +29,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 4, y: 4, z: 0}
-  m_LocalScale: {x: 0.3719448, y: 0.3719448, z: 0.3719448}
+  m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 6082202877488529846}
@@ -134,7 +134,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7319921386500596471, guid: c2a56850fbe8b9146b5ae2b8d876413c, type: 3}
+  m_Sprite: {fileID: -427451311531715964, guid: b4ad199359d71eb4babd42182a3a4598, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -157,24 +157,8 @@ PrefabInstance:
       value: PickeableAura (1)
       objectReference: {fileID: 0}
     - target: {fileID: 2278187035818051141, guid: 25b687fbd35119b4ab996d3799ed8abe, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 1.617709
-      objectReference: {fileID: 0}
-    - target: {fileID: 2278187035818051141, guid: 25b687fbd35119b4ab996d3799ed8abe, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 1.617709
-      objectReference: {fileID: 0}
-    - target: {fileID: 2278187035818051141, guid: 25b687fbd35119b4ab996d3799ed8abe, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 1.617709
-      objectReference: {fileID: 0}
-    - target: {fileID: 2278187035818051141, guid: 25b687fbd35119b4ab996d3799ed8abe, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2278187035818051141, guid: 25b687fbd35119b4ab996d3799ed8abe, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.02
       objectReference: {fileID: 0}
     - target: {fileID: 2278187035818051141, guid: 25b687fbd35119b4ab996d3799ed8abe, type: 3}
       propertyPath: m_LocalPosition.z
@@ -214,15 +198,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3065886745007193250, guid: 25b687fbd35119b4ab996d3799ed8abe, type: 3}
       propertyPath: InitialModule.startColor.maxColor.b
-      value: 0.05480236
+      value: 0.16862746
       objectReference: {fileID: 0}
     - target: {fileID: 3065886745007193250, guid: 25b687fbd35119b4ab996d3799ed8abe, type: 3}
       propertyPath: InitialModule.startColor.maxColor.g
-      value: 0.65141654
+      value: 0.64705884
       objectReference: {fileID: 0}
     - target: {fileID: 3065886745007193250, guid: 25b687fbd35119b4ab996d3799ed8abe, type: 3}
       propertyPath: InitialModule.startColor.maxColor.r
-      value: 0.6754716
+      value: 0.3529412
+      objectReference: {fileID: 0}
+    - target: {fileID: 3065886745007193250, guid: 25b687fbd35119b4ab996d3799ed8abe, type: 3}
+      propertyPath: InitialModule.startColor.minColor.b
+      value: 0.7843138
+      objectReference: {fileID: 0}
+    - target: {fileID: 3065886745007193250, guid: 25b687fbd35119b4ab996d3799ed8abe, type: 3}
+      propertyPath: InitialModule.startColor.minColor.g
+      value: 0.8862746
+      objectReference: {fileID: 0}
+    - target: {fileID: 3065886745007193250, guid: 25b687fbd35119b4ab996d3799ed8abe, type: 3}
+      propertyPath: InitialModule.startColor.minColor.r
+      value: 0.9803922
+      objectReference: {fileID: 0}
+    - target: {fileID: 3065886745007193250, guid: 25b687fbd35119b4ab996d3799ed8abe, type: 3}
+      propertyPath: InitialModule.startColor.minMaxState
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
