@@ -1,0 +1,922 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8894521946051701774
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/RangedEnemySFX
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/RangedEnemySFX
+  Guid:
+    Data1: 1511565453
+    Data2: 1341830442
+    Data3: 254907015
+    Data4: 304639253
+  Banks:
+  - {fileID: -3568609017587712864}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 0
+  Parameters:
+  - {fileID: -1484450485692871294}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-7828731124489790757
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/PatrolEnemySFX
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/PatrolEnemySFX
+  Guid:
+    Data1: 1410650098
+    Data2: 1180312043
+    Data3: -1473016660
+    Data4: 1203362785
+  Banks:
+  - {fileID: -3568609017587712864}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters:
+  - {fileID: -35687546068924406}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-4984465254030608925
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/PlayerInteractionSFX
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/PlayerInteractionSFX
+  Guid:
+    Data1: 1259105962
+    Data2: 1080285971
+    Data3: 1463418303
+    Data4: -1506409902
+  Banks:
+  - {fileID: -3568609017587712864}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters:
+  - {fileID: 7960903484118275268}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-4054405107272554659
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/MeleeEnemySFX
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/MeleeEnemySFX
+  Guid:
+    Data1: -182645733
+    Data2: 1243111766
+    Data3: 429078197
+    Data4: 842697707
+  Banks:
+  - {fileID: -3568609017587712864}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters:
+  - {fileID: 5723244398209966302}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-4043906497733834147
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/MiniBossSFX
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/MiniBossSFX
+  Guid:
+    Data1: -510205721
+    Data2: 1186363814
+    Data3: -225923167
+    Data4: 1694876709
+  Banks:
+  - {fileID: -3568609017587712864}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters:
+  - {fileID: 8608428964002066074}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-3568609017587712864
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Master.bank
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
+  Path: FMOD/ProjectGluten/Build/Desktop/Master.bank
+  Name: Master
+  StudioPath: bank:/Master
+  lastModified: 639315759881420383
+  FileSizes:
+  - Name: Desktop
+    Value: 8745152
+  Exists: 1
+--- !u!114 &-2132349706723039681
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/PlayerMovementSFX
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/PlayerMovementSFX
+  Guid:
+    Data1: -173611380
+    Data2: 1216069981
+    Data3: 393847197
+    Data4: 1283306754
+  Banks:
+  - {fileID: -3568609017587712864}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 0
+  Parameters:
+  - {fileID: 897748191311282707}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-1484450485692871294
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/RangedEnemySFX/RangedEnemyActions
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: RangedEnemyActions
+  StudioPath: 
+  Min: 0
+  Max: 5
+  Default: 0
+  ID:
+    data1: 2833814625
+    data2: 3755520169
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - Footstep
+  - Shoot
+  - ProjectileMovement
+  - ProjectileImpact
+  - Hurt
+  - Death
+  Exists: 1
+--- !u!114 &-1453991237939430478
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/PlayerStatusSFX
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/PlayerStatusSFX
+  Guid:
+    Data1: -1037201810
+    Data2: 1173926184
+    Data3: -148748133
+    Data4: 1858215058
+  Banks:
+  - {fileID: -3568609017587712864}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters:
+  - {fileID: -306723776294893729}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-1079464107458560741
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/UISFX
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/UISFX
+  Guid:
+    Data1: -837781737
+    Data2: 1175586854
+    Data3: -1440576585
+    Data4: 1706848285
+  Banks:
+  - {fileID: -3568609017587712864}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters:
+  - {fileID: -122939679631873717}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-1053283412772545800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/FinalBossSFX/FinalBossActions
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: FinalBossActions
+  StudioPath: 
+  Min: 0
+  Max: 21
+  Default: 2
+  ID:
+    data1: 2719737035
+    data2: 558507849
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - Intro
+  - BodyMovement
+  - MoveArm
+  - PunchSwing
+  - PunchImpact
+  - SlamSwing
+  - SlamImpact
+  - DebrisSpawn
+  - DebrisFalling
+  - DebrisImpact
+  - CannonPrepare
+  - CannonLoad
+  - CannonShoot
+  - HelmetOpen
+  - HelmetClose
+  - ChestOpen
+  - ChestClose
+  - ArmourBreak
+  - ArmHurt
+  - HeadHurt
+  - Stun
+  - Death
+  Exists: 1
+--- !u!114 &-306723776294893729
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/PlayerStatusSFX/PlayerStatusActions
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: PlayerStatusActions
+  StudioPath: 
+  Min: 0
+  Max: 2
+  Default: 0
+  ID:
+    data1: 59318089
+    data2: 3555566427
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - Hurt
+  - Death
+  - Respawn
+  Exists: 1
+--- !u!114 &-122939679631873717
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/UISFX/UIActions
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: UIActions
+  StudioPath: 
+  Min: 0
+  Max: 2
+  Default: 0
+  ID:
+    data1: 2323869197
+    data2: 1738177130
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - ButtonHover
+  - ButtonClick
+  - Play
+  Exists: 1
+--- !u!114 &-35687546068924406
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/PatrolEnemySFX/PatrolEnemyActions
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: PatrolEnemyActions
+  StudioPath: 
+  Min: 0
+  Max: 2
+  Default: 0
+  ID:
+    data1: 3583447168
+    data2: 3555916222
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - Footstep
+  - Hurt
+  - Death
+  Exists: 1
+--- !u!114 &-25621265305761245
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/PlayerCombatSFX/PlayerCombatActions
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: PlayerCombatActions
+  StudioPath: 
+  Min: 0
+  Max: 3
+  Default: 0
+  ID:
+    data1: 4041085941
+    data2: 269669815
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - MeleeAttack
+  - RangedAttack
+  - ParryStart
+  - ParrySuccess
+  Exists: 1
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d32cf7c32a3ed8347bac48ef5ed56d82, type: 3}
+  m_Name: FMODStudioCache
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EventCache
+  EditorBanks:
+  - {fileID: 3383501986459370045}
+  - {fileID: -3568609017587712864}
+  EditorEvents:
+  - {fileID: -1079464107458560741}
+  - {fileID: -4054405107272554659}
+  - {fileID: 5051212994078887199}
+  - {fileID: 2913642786569216804}
+  - {fileID: -1453991237939430478}
+  - {fileID: -2132349706723039681}
+  - {fileID: -8894521946051701774}
+  - {fileID: -4984465254030608925}
+  - {fileID: 2572440739452270387}
+  - {fileID: 1864326394693411844}
+  - {fileID: 4151412979077021719}
+  - {fileID: -4043906497733834147}
+  - {fileID: -7828731124489790757}
+  - {fileID: 3751699386060163647}
+  EditorParameters: []
+  MasterBanks:
+  - {fileID: -3568609017587712864}
+  StringsBanks:
+  - {fileID: 3383501986459370045}
+  cacheVersion: 131861
+  cacheTime: 639315759881430443
+  SerializableEventsDict:
+  - key: event:/UISFX
+    index: 0
+  - key: event:/MeleeEnemySFX
+    index: 1
+  - key: event:/FinalLevelMusic
+    index: 2
+  - key: event:/TutorialMusic
+    index: 3
+  - key: event:/PlayerStatusSFX
+    index: 4
+  - key: event:/PlayerMovementSFX
+    index: 5
+  - key: event:/RangedEnemySFX
+    index: 6
+  - key: event:/PlayerInteractionSFX
+    index: 7
+  - key: event:/FinalBossSFX
+    index: 8
+  - key: event:/FlyingEnemySFX
+    index: 9
+  - key: event:/PlayerCombatSFX
+    index: 10
+  - key: event:/MiniBossSFX
+    index: 11
+  - key: event:/PatrolEnemySFX
+    index: 12
+  - key: event:/LevelMusic
+    index: 13
+--- !u!114 &201695671130088615
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/FinalLevelMusic/Level2MusicState
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: Level2MusicState
+  StudioPath: 
+  Min: 0
+  Max: 2
+  Default: 0
+  ID:
+    data1: 2362745093
+    data2: 346898060
+  Type: 1
+  IsGlobal: 0
+  Labels: []
+  Exists: 1
+--- !u!114 &468088285955977515
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/FlyingEnemySFX/FlyingEnemyActions
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: FlyingEnemyActions
+  StudioPath: 
+  Min: 0
+  Max: 8
+  Default: 0
+  ID:
+    data1: 2163201282
+    data2: 333121119
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - Flapping
+  - Shoot
+  - ProjectileMovement
+  - ProjectileImpact
+  - Transform
+  - Charge
+  - Explode
+  - Hurt
+  - Death
+  Exists: 1
+--- !u!114 &897748191311282707
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/PlayerMovementSFX/PlayerMovementActions
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: PlayerMovementActions
+  StudioPath: 
+  Min: 0
+  Max: 12
+  Default: 0
+  ID:
+    data1: 3620406541
+    data2: 3167906840
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - Jump
+  - DoubleJump
+  - Land
+  - Dash
+  - WallGrab
+  - WallSlide
+  - WallJump
+  - HookLaunch
+  - HookAttach
+  - HookRetract
+  - HookPull
+  - HookRelease
+  - Footstep
+  Exists: 1
+--- !u!114 &1864326394693411844
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/FlyingEnemySFX
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/FlyingEnemySFX
+  Guid:
+    Data1: -569918536
+    Data2: 1208824473
+    Data3: -889373794
+    Data4: -1974608440
+  Banks:
+  - {fileID: -3568609017587712864}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 0
+  Parameters:
+  - {fileID: 468088285955977515}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &2363598386945257008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/TutorialMusic/TutorialMusicState
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: TutorialMusicState
+  StudioPath: 
+  Min: 0
+  Max: 2
+  Default: 0
+  ID:
+    data1: 1737834605
+    data2: 848788123
+  Type: 1
+  IsGlobal: 0
+  Labels: []
+  Exists: 1
+--- !u!114 &2572440739452270387
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/FinalBossSFX
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/FinalBossSFX
+  Guid:
+    Data1: -464944973
+    Data2: 1292587261
+    Data3: -2051945039
+    Data4: -1110499938
+  Banks:
+  - {fileID: -3568609017587712864}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters:
+  - {fileID: -1053283412772545800}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &2616405042580054034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/LevelMusic/Level1MusicState
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: Level1MusicState
+  StudioPath: 
+  Min: 0
+  Max: 2
+  Default: 0
+  ID:
+    data1: 2153527004
+    data2: 1055182654
+  Type: 1
+  IsGlobal: 0
+  Labels: []
+  Exists: 1
+--- !u!114 &2913642786569216804
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/TutorialMusic
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/TutorialMusic
+  Guid:
+    Data1: -1435680688
+    Data2: 1240157821
+    Data3: 1446512257
+    Data4: 1455438548
+  Banks:
+  - {fileID: -3568609017587712864}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 0
+  Parameters:
+  - {fileID: 2363598386945257008}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 48500
+--- !u!114 &3383501986459370045
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Master.strings.bank
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
+  Path: FMOD/ProjectGluten/Build/Desktop/Master.strings.bank
+  Name: Master.strings
+  StudioPath: bank:/Master.strings
+  lastModified: 639315759881430443
+  FileSizes:
+  - Name: Desktop
+    Value: 2328
+  Exists: 1
+--- !u!114 &3751699386060163647
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/LevelMusic
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/LevelMusic
+  Guid:
+    Data1: 1251370492
+    Data2: 1290683926
+    Data3: -530398583
+    Data4: -1632204422
+  Banks:
+  - {fileID: -3568609017587712864}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 0
+  Parameters:
+  - {fileID: 2616405042580054034}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 62000
+--- !u!114 &4151412979077021719
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/PlayerCombatSFX
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/PlayerCombatSFX
+  Guid:
+    Data1: -1931922976
+    Data2: 1168357702
+    Data3: 355424652
+    Data4: -1495060100
+  Banks:
+  - {fileID: -3568609017587712864}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters:
+  - {fileID: -25621265305761245}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &5051212994078887199
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/FinalLevelMusic
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/FinalLevelMusic
+  Guid:
+    Data1: 1979499312
+    Data2: 1130758045
+    Data3: -1969430398
+    Data4: 7168838
+  Banks:
+  - {fileID: -3568609017587712864}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 0
+  Parameters:
+  - {fileID: 201695671130088615}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 31000
+--- !u!114 &5723244398209966302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/MeleeEnemySFX/MeleeEnemyActions
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: MeleeEnemyActions
+  StudioPath: 
+  Min: 0
+  Max: 5
+  Default: 0
+  ID:
+    data1: 2314377741
+    data2: 3513902579
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - Footstep
+  - Hurt
+  - Death
+  - Stun
+  - AttackPrepare
+  - Attack
+  Exists: 1
+--- !u!114 &7960903484118275268
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/PlayerInteractionSFX/PlayerInteractionActions
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: PlayerInteractionActions
+  StudioPath: 
+  Min: 0
+  Max: 5
+  Default: 0
+  ID:
+    data1: 2575130829
+    data2: 3748955112
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - CollectExperience
+  - SitAtSavePoint
+  - UpgradePoints
+  - UnlockAbility
+  - OpenDoor
+  - CollectKey
+  Exists: 1
+--- !u!114 &8608428964002066074
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/MiniBossSFX/MiniBossActions
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: MiniBossActions
+  StudioPath: 
+  Min: 0
+  Max: 10
+  Default: 0
+  ID:
+    data1: 2882466842
+    data2: 2890574399
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - Intro
+  - AttackPrepare
+  - AttackSwing
+  - HeavyAttackPrepare
+  - HeavyAttackImpact
+  - SpikeSpawn
+  - JumpPrepare
+  - JumpTakeoff
+  - JumpLand
+  - Hurt
+  - Death
+  Exists: 1
