@@ -175,6 +175,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CheckpointInteract
   indicadorUI: {fileID: 8707523683469166149}
+  particleSpawn: {fileID: 887856854779815100}
   saveSceneName: 
 --- !u!114 &2240046711651553405
 MonoBehaviour:
@@ -500,6 +501,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2c20f2f6487129f41b771819a54ffaed, type: 3}
+--- !u!4 &887856854779815100 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2460901608339492094, guid: 2c20f2f6487129f41b771819a54ffaed, type: 3}
+  m_PrefabInstance: {fileID: 3347491615807154242}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7153453035925002334 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5562656104484663324, guid: 2c20f2f6487129f41b771819a54ffaed, type: 3}
