@@ -29,8 +29,11 @@ public class CheckpointInteract : MonoBehaviour
             CharacterStats stats = player.GetComponent<CharacterStats>();
             RespawnPointScript respawn = player.GetComponent<RespawnPointScript>();
             KeyDoorManager keyDoorManager = player.GetComponent<KeyDoorManager>();
+            //ChangeSceneManager changeManager = ChangeSceneManager.Instance;
+            //changeManager.defaultGameSceneName = saveSceneName;
             player.GetComponent<PlayerController>().SetRespawnScene(saveSceneName);
             player.GetComponent<RespawnPointScript>().respawnPointPlayer = transform.position;
+            player.GetComponent<RespawnPointScript>().SetRespawnScene(saveSceneName);
 
             if (stats != null)
             {

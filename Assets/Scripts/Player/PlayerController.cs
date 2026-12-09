@@ -1128,6 +1128,7 @@ public class PlayerController : MonoBehaviour
         AudioController.Instance.PlayCurrentSong();
         AudioController.Instance.PlayPlayerStatus(PlayerStatusSFX.Respawn);
         Vector2 respawnPosition = GetComponent<RespawnPointScript>().respawnPointPlayer;
+        respawnScene = GetComponent<RespawnPointScript>().respawnScene;
 
         // Detenemos completamente la fisica
         if (rb != null)
