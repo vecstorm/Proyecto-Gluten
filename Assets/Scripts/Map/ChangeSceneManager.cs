@@ -12,6 +12,8 @@ public class ChangeSceneManager : MonoBehaviour
 
     [SerializeField] private List<string> sceneNames = new List<string>();
     [SerializeField] private GameObject player;
+    private PlayerMovement playerMovement;
+    private bool playerStopped = false;
 
     // Coordenadas iniciales cuando no hay partida guardada y no hay salida
     [SerializeField] private Vector3 defaultPlayerPosition = Vector3.zero;
@@ -43,6 +45,8 @@ public class ChangeSceneManager : MonoBehaviour
     {
         SceneManager.sceneLoaded += OnSceneLoaded;
 
+        fadeImage.gameObject.SetActive(true);
+
         if (fadeImage != null)
         {
             fadeImage.DOKill();
@@ -54,6 +58,9 @@ public class ChangeSceneManager : MonoBehaviour
             );
             fadeImage.raycastTarget = false;
         }
+
+        playerMovement = player.GetComponent<PlayerMovement>();
+
     }
 
     private void OnDisable()
@@ -61,10 +68,21 @@ public class ChangeSceneManager : MonoBehaviour
         SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
+
+    private void Update()
+    {
+        if (playerStopped)
+        {
+            playerMovement.StopMovement();
+        }
+    }
+
     public void ChangeScene(int sceneIndex, int destinationExitId)
     {
         this.destinationExitId = destinationExitId;
         loadingSavedGame = false;
+
+        playerStopped = true;
 
         if (sceneIndex < 0 || sceneIndex >= sceneNames.Count)
         {
@@ -249,12 +267,13 @@ public class ChangeSceneManager : MonoBehaviour
         if (fadeImage != null)
         {
             fadeImage.DOKill();
-            fadeImage.DOFade(0f, fadeTime * 2)
+            fadeImage.DOFade(0f, fadeTime * 3)
                 .SetEase(Ease.Linear)
                 .SetUpdate(true)
                 .OnComplete(() =>
                 {
                     fadeImage.raycastTarget = false;
+                    playerStopped = false;
                 });
         }
     }
