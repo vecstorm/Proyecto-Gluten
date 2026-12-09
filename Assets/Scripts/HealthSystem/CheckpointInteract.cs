@@ -11,7 +11,7 @@ public class CheckpointInteract : MonoBehaviour
 
     private bool jugadorEnRango = false;
     private bool playerAlreadyInteracted = false;
-    [SerializeField] private string saveSceneName;
+    [SerializeField] private string saveSceneName="Tutorial2";
 
 
     private void Start()
@@ -29,6 +29,8 @@ public class CheckpointInteract : MonoBehaviour
             CharacterStats stats = player.GetComponent<CharacterStats>();
             RespawnPointScript respawn = player.GetComponent<RespawnPointScript>();
             KeyDoorManager keyDoorManager = player.GetComponent<KeyDoorManager>();
+            player.GetComponent<PlayerController>().SetRespawnScene(saveSceneName);
+            player.GetComponent<RespawnPointScript>().respawnPointPlayer = transform.position;
 
             if (stats != null)
             {
@@ -73,8 +75,8 @@ public class CheckpointInteract : MonoBehaviour
             if (indicadorUI != null)
                 indicadorUI.SetActive(true);
             GameObject player = GameObject.FindWithTag("Player");
-            player.GetComponent<PlayerController>().SetRespawnScene(saveSceneName);
-            player.GetComponent<RespawnPointScript>().respawnPointPlayer=transform.position;
+            //player.GetComponent<PlayerController>().SetRespawnScene(saveSceneName);
+            //player.GetComponent<RespawnPointScript>().respawnPointPlayer=transform.position;
 
             if (!playerAlreadyInteracted)
             {
