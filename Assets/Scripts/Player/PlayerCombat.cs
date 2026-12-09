@@ -125,6 +125,16 @@ public class PlayerCombat : MonoBehaviour
     /// </summary>
     public bool CanRangedAttack => rangedAttackCooldownTimer <= 0f;
 
+    /// <summary>
+    /// Devuelve el progreso de recuperación del ataque a distancia.
+    /// 0 significa cooldown recién iniciado y 1 significa disponible.
+    /// </summary>
+    public float RangedAttackCooldownProgress =>
+        rangedAttackCooldown > 0f
+            ? 1f - Mathf.Clamp01(
+                rangedAttackCooldownTimer / rangedAttackCooldown)
+            : 1f;
+
 
     public float BasicAttackDamage => basicAttackDamage;
 
@@ -200,14 +210,13 @@ public class PlayerCombat : MonoBehaviour
                     "SlashTrail",
                     transform,
                     particlePosition,
-                    transform.right * facingDirection
+                    Vector3.right * facingDirection
                 );
 
                 ParticleManager.SpawnParticles(
                     "SlashEffect",
-                    transform,
                     particlePosition,
-                    Vector3.right * -facingDirection
+                    -facingDirection
                 );
 
                 slashEffectsSpawned = true;

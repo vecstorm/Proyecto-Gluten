@@ -124,6 +124,21 @@ public class PlayerInputs : MonoBehaviour
     /// </summary>
     private bool actionPressed;
 
+    private bool actionHold;
+
+    [Header("Interaction")]
+
+    [Tooltip("Tiempo necesario para registrar una pulsación prolongada")]
+    [SerializeField, Min(0f)] private float actionHoldDuration = 0.5f;
+
+    private float holdActionTimer;
+
+    /// <summary>
+    /// Indica si la pulsación prolongada ya se ha registrado.
+    /// No se restablece hasta soltar el botón de interacción.
+    /// </summary>
+    private bool actionHoldTriggered;
+
     private bool mapPressed;
 
     /// <summary>
@@ -165,6 +180,8 @@ public class PlayerInputs : MonoBehaviour
     /// [Getter] Indica si se ha solicitado realizar una acción.
     /// </summary>
     public bool ActionPressed => actionPressed;
+
+    public bool ActionHold => actionHold;
 
     public bool MapPressed => mapPressed;
 
@@ -302,8 +319,36 @@ public class PlayerInputs : MonoBehaviour
         if (parryAction.WasPressedThisFrame())
             BufferInput(ref parryPressed, ref parryBufferTimer, parryBufferDuration);
 
+        // Detectamos una nueva pulsación.
         if (actionAction.WasPressedThisFrame())
+        {
             actionPressed = true;
+            actionHold = false;
+            holdActionTimer = 0f;
+            actionHoldTriggered = false;
+        }
+
+        // Registramos una única pulsación prolongada.
+        if (actionAction.IsPressed() && !actionHoldTriggered)
+        {
+            holdActionTimer += Time.deltaTime;
+
+            if (holdActionTimer >= actionHoldDuration)
+            {
+                actionHold = true;
+                actionHoldTriggered = true;
+                actionPressed = false;
+            }
+        }
+
+        // Restablecemos la pulsación al soltar el botón.
+        if (actionAction.WasReleasedThisFrame())
+        {
+            holdActionTimer = 0f;
+            actionHoldTriggered = false;
+            actionHold = false;
+            actionPressed = false;
+        }
 
         if(mapAction.WasPressedThisFrame())
             mapPressed = true;
@@ -420,6 +465,11 @@ public class PlayerInputs : MonoBehaviour
     public void ConsumeActionPressed()
     {
         actionPressed = false;
+    }
+
+    public void ConsumeActionHold()
+    {
+        actionHold = false;
     }
 
     public void ConsumeMapPressed()

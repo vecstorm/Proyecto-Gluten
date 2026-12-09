@@ -7,6 +7,7 @@ public class CheckpointInteract : MonoBehaviour
 
     [Header("Efectos Visuales / Opcionales")]
     [SerializeField] private GameObject indicadorUI;
+    [SerializeField] private Transform particleSpawn;
 
     private bool jugadorEnRango = false;
     private bool playerAlreadyInteracted = false;
@@ -33,6 +34,9 @@ public class CheckpointInteract : MonoBehaviour
             {
                 // Asegúrate de tener este método en tu CharacterStats o ajusta la lógica aquí
                 stats.FullHeal();
+
+                ParticleManager.SpawnParticles("HealingEffect", player.transform.position, Quaternion.identity);
+
                 stats.SaveStats(); // Guarda el estado del jugador
                 
                 if (respawn != null)
@@ -75,7 +79,7 @@ public class CheckpointInteract : MonoBehaviour
             if (!playerAlreadyInteracted)
             {
                 playerAlreadyInteracted = true;
-                ParticleManager.SpawnParticles("CheckPointEffect", transform);
+                ParticleManager.SpawnParticles("CheckPointEffect", particleSpawn.position, Quaternion.identity);
             }
         }
     }
