@@ -1105,17 +1105,12 @@ public class PlayerController : MonoBehaviour
     {
         if (currentState != PlayerState.Dead)
             return;
-
         AudioController.Instance.SetCurrentMusicState(1);
         AudioController.Instance.PlayCurrentSong();
         AudioController.Instance.PlayPlayerStatus(PlayerStatusSFX.Respawn);
+        Vector2 respawnPosition = GetComponent<RespawnPointScript>().respawnPointPlayer;
 
-        // Determinamos la posici�n de reaparici�n
-        Vector2 respawnPosition = CheckpointZone2D.hasSafePoint
-            ? CheckpointZone2D.lastSafePosition
-            : (Vector2)initialSpawnPosition;
-
-        // Detenemos completamente la f�sica
+        // Detenemos completamente la fisica
         if (rb != null)
         {
             rb.linearVelocity = Vector2.zero;
