@@ -31,9 +31,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
-  - {fileID: 8985359947390606351}
-  - {fileID: 600137149480043435}
-  - {fileID: 261180477500868507}
+  - {fileID: 7677315823835845727}
   - {fileID: 7126312205417861474}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -95,6 +93,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8985359947390606351}
   - component: {fileID: 6525212065116530831}
+  - component: {fileID: 1281596741044656972}
   m_Layer: 0
   m_Name: Circlexp
   m_TagString: Untagged
@@ -111,11 +110,11 @@ Transform:
   m_GameObject: {fileID: 4932482994350075541}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.23, z: 0}
+  m_LocalPosition: {x: 0, y: 0.23000002, z: 0}
   m_LocalScale: {x: 0.08, y: 0.08, z: 0.08}
   m_ConstrainProportionsScale: 1
   m_Children: []
-  m_Father: {fileID: 4984899634101315062}
+  m_Father: {fileID: 7677315823835845727}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &6525212065116530831
 SpriteRenderer:
@@ -176,6 +175,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1281596741044656972
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4932482994350075541}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90ae947c4f7aec2489b6677a1b6f3a59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InfiniteRotation
+  speed: 200
 --- !u!1 &6075834366524612634
 GameObject:
   m_ObjectHideFlags: 0
@@ -186,6 +198,7 @@ GameObject:
   m_Component:
   - component: {fileID: 600137149480043435}
   - component: {fileID: 1357607734432324858}
+  - component: {fileID: 1648606212930375238}
   m_Layer: 0
   m_Name: Circlexp (1)
   m_TagString: Untagged
@@ -202,11 +215,11 @@ Transform:
   m_GameObject: {fileID: 6075834366524612634}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.23, y: -0.17, z: 0}
+  m_LocalPosition: {x: -0.22999954, y: -0.17000008, z: 0}
   m_LocalScale: {x: 0.08, y: 0.08, z: 0.08}
   m_ConstrainProportionsScale: 1
   m_Children: []
-  m_Father: {fileID: 4984899634101315062}
+  m_Father: {fileID: 7677315823835845727}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1357607734432324858
 SpriteRenderer:
@@ -267,6 +280,67 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1648606212930375238
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6075834366524612634}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90ae947c4f7aec2489b6677a1b6f3a59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InfiniteRotation
+  speed: 200
+--- !u!1 &6773331529813136864
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7677315823835845727}
+  - component: {fileID: 2032336511136658513}
+  m_Layer: 0
+  m_Name: Circles
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7677315823835845727
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6773331529813136864}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8985359947390606351}
+  - {fileID: 600137149480043435}
+  - {fileID: 261180477500868507}
+  m_Father: {fileID: 4984899634101315062}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2032336511136658513
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6773331529813136864}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90ae947c4f7aec2489b6677a1b6f3a59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InfiniteRotation
+  speed: -100
 --- !u!1 &8109078643380021772
 GameObject:
   m_ObjectHideFlags: 0
@@ -277,6 +351,7 @@ GameObject:
   m_Component:
   - component: {fileID: 261180477500868507}
   - component: {fileID: 1649723904747038972}
+  - component: {fileID: 7497877135140708465}
   m_Layer: 0
   m_Name: Circlexp (2)
   m_TagString: Untagged
@@ -293,11 +368,11 @@ Transform:
   m_GameObject: {fileID: 8109078643380021772}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.23, y: -0.17, z: 0}
+  m_LocalPosition: {x: 0.22999954, y: -0.17000008, z: 0}
   m_LocalScale: {x: 0.08, y: 0.08, z: 0.08}
   m_ConstrainProportionsScale: 1
   m_Children: []
-  m_Father: {fileID: 4984899634101315062}
+  m_Father: {fileID: 7677315823835845727}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1649723904747038972
 SpriteRenderer:
@@ -358,6 +433,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &7497877135140708465
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8109078643380021772}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90ae947c4f7aec2489b6677a1b6f3a59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InfiniteRotation
+  speed: 200
 --- !u!1001 &9040976493599233831
 PrefabInstance:
   m_ObjectHideFlags: 0
