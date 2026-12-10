@@ -92,6 +92,8 @@ public class MenuPauseManager : MonoBehaviour
     public void ReturnToGameMenu()
     {
         SceneManager.LoadScene("SceneMenus");
+
+
     }
 
     public void SetCanvasActive(GameObject canva)
