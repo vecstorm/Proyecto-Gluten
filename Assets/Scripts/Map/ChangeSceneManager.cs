@@ -1,6 +1,7 @@
 using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VectorGraphics;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -105,7 +106,11 @@ public class ChangeSceneManager : MonoBehaviour
         }
 
         Debug.Log("Vamos a la escena " + sceneNames[sceneIndex]);
-        SceneManager.LoadScene(sceneNames[sceneIndex]);
+        AsyncOperation op = SceneManager.LoadSceneAsync(sceneNames[sceneIndex]);
+        while (!op.isDone)
+        {
+            yield return null;
+        }
     }
 
     public void ChangeSceneByName(string sceneName)
@@ -134,7 +139,7 @@ public class ChangeSceneManager : MonoBehaviour
                 fadeImage.color.r,
                 fadeImage.color.g,
                 fadeImage.color.b,
-                0f
+                1f
             );
         }
     }
@@ -155,10 +160,14 @@ public class ChangeSceneManager : MonoBehaviour
             sceneName = defaultGameSceneName;
         }
 
-        SceneManager.LoadScene(sceneName);
+        AsyncOperation op = SceneManager.LoadSceneAsync(sceneName);
+        while (!op.isDone)
+        {
+            yield return null;
+        }
     }
 
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    private void OnSceneLoaded(UnityEngine.SceneManagement.Scene scene, LoadSceneMode mode)
     {
         Debug.Log("Escena " + scene.name + " Cargada");
         Time.timeScale = 1f;
@@ -298,4 +307,21 @@ public class ChangeSceneManager : MonoBehaviour
         developerSceneChange = true;
         ChangeSceneByName(sceneName);
     }
+
+    // Añade este método público en ChangeSceneManager:
+    public void SetBlackScreenInstant()
+    {
+        if (fadeImage != null)
+        {
+            fadeImage.DOKill();
+            fadeImage.raycastTarget = true;
+            fadeImage.color = new Color(
+                fadeImage.color.r,
+                fadeImage.color.g,
+                fadeImage.color.b,
+                1f
+            );
+        }
+    }
+
 }

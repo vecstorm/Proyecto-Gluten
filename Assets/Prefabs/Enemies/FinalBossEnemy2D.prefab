@@ -332,7 +332,9 @@ GameObject:
   - component: {fileID: 7597697444389051080}
   - component: {fileID: 7185173008940963835}
   - component: {fileID: 409976534213355672}
-  m_Layer: 0
+  - component: {fileID: 3550381254460992082}
+  - component: {fileID: 6306088178510623977}
+  m_Layer: 8
   m_Name: Chest
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -405,7 +407,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -6668545381119151630, guid: dce3185ae97380c418e52e4b7e3706b1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -454,11 +456,77 @@ MonoBehaviour:
   bossAI: {fileID: 1679222458944668521}
   idleTriggerName: Idle
   introTriggerName: Intro
+  introIdleTriggerName: Intro Idle
   openTriggerName: Open
   stunTriggerName: Stun
   closeTriggerName: Close
   hurtTriggerName: Hurt
+  deathPrepareTriggerName: Death Prepare
   deathTriggerName: Death
+--- !u!70 &3550381254460992082
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2804848732247463739}
+  m_Enabled: 0
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: -4}
+  m_Size: {x: 4, y: 1}
+  m_Direction: 1
+--- !u!50 &6306088178510623977
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2804848732247463739}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 3
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 4
 --- !u!1 &2831227581973688476
 GameObject:
   m_ObjectHideFlags: 0
@@ -614,7 +682,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 0052b9315876207438ba7456f8f04599, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -638,7 +706,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 0}
-  m_Color: {r: 0.85882354, g: 0.45882353, b: 0.16470589, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -655,7 +723,7 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3410738848797180868}
-  m_BodyType: 0
+  m_BodyType: 1
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
@@ -709,14 +777,14 @@ MonoBehaviour:
   rainAfterIntro: 0
   shootAfterIntro: 0
   punchAfterIntro: 0
-  spriteRenderer: {fileID: 0}
+  spriteRenderer: {fileID: 7597697444389051080}
   maxArmourHealth: 15
   currentArmourHealth: 0
   leftArm: {fileID: 3592348993365430875}
   rightArm: {fileID: 4252602445565447852}
   armSafeTime: 0.3
   hookPoints: {fileID: 4739460743048480254}
-  chest: {fileID: 0}
+  chest: {fileID: 2804848732247463739}
   neck: {fileID: 6274195536169190015}
   head: {fileID: 4767935140243559126}
   movementSpeed: 3
@@ -725,6 +793,7 @@ MonoBehaviour:
   frontHandOffset: 0.5
   contactDamage: 1
   introTime: 2
+  introAnimationTime: 1
   timesStunned: 0
   stunnedTime: 6
   stunnedUnharmedTime: 15
@@ -768,8 +837,8 @@ MonoBehaviour:
   punchHandBeneathDistance: 10
   warningDelay: 0.3
   hitboxLifetime: 0.1
-  punchRecoveryDelay: 0.5
-  healthToDivideDifficulty: 2
+  punchRecoveryDelay: 0.4
+  pilotPrefab: {fileID: 4089120531732471735, guid: 67075a27daefc57449a5cae6baf28710, type: 3}
 --- !u!114 &7471583580956893165
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -800,6 +869,8 @@ MonoBehaviour:
   healthUpgradeCostIncrease: 20
   initialAttackUpgradeCost: 30
   attackUpgradeCostIncrease: 20
+  pendingHealthUpgrades: 0
+  pendingAttackUpgrades: 0
 --- !u!1 &4177542214372524152
 GameObject:
   m_ObjectHideFlags: 0
@@ -944,6 +1015,9 @@ MonoBehaviour:
   returningSpeed: 20
   offsetSpeed: 3
   hitbox: {fileID: 3086678447228106135}
+  minImpulseForce: 3
+  maxImpulseForce: 5
+  rotationForce: 7
 --- !u!70 &389605795144714910
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -1020,6 +1094,7 @@ MonoBehaviour:
   spoonTriggerName: Spoon
   cutterTriggerName: Cutter
   cannonTriggerName: Cannon
+  deathTriggerName: Death
 --- !u!1 &4739460743048480254
 GameObject:
   m_ObjectHideFlags: 0
@@ -1266,6 +1341,9 @@ MonoBehaviour:
   returningSpeed: 20
   offsetSpeed: 3
   hitbox: {fileID: 1772621718381393498}
+  minImpulseForce: 3
+  maxImpulseForce: 5
+  rotationForce: 7
 --- !u!70 &3069411904712472253
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -1342,6 +1420,7 @@ MonoBehaviour:
   spoonTriggerName: Spoon
   cutterTriggerName: Cutter
   cannonTriggerName: Cannon
+  deathTriggerName: Death
 --- !u!1 &5337575269208772075
 GameObject:
   m_ObjectHideFlags: 0

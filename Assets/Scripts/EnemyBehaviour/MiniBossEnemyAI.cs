@@ -16,6 +16,7 @@ public class MiniBossEnemyAI : BossAI
     [SerializeField] private float minIdleTime = 1f;
     [SerializeField] private float maxIdleTime = 1.7f;
     [SerializeField] private Transform deathSmokeSpawn;
+    [SerializeField] private float introAnimationTime = 1f;
 
     [Header("Attack:")]
     [SerializeField] private int attackDamage = 10;
@@ -211,14 +212,17 @@ public class MiniBossEnemyAI : BossAI
     // Comportamiento en estado INTRO
     private void OnIntro()
     {
-        if (!startedIntro)
-        {
-            startedIntro = true;
-
-            IntroAnimation?.Invoke();
-        }
-
         timer += Time.fixedDeltaTime;
+
+        if (timer >= introAnimationTime)
+        {
+            if (!startedIntro)
+            {
+                startedIntro = true;
+
+                IntroAnimation?.Invoke();
+            }
+        }
 
         if (timer >= introTime)
         {
@@ -269,7 +273,7 @@ public class MiniBossEnemyAI : BossAI
             StartCoroutine(HeavyAttackProcess());
         }
 
-        if (heavyAttackHitboxActive)
+        /*if (heavyAttackHitboxActive)
         {
             Vector3 colliderPosition = transform.position;
 
@@ -278,7 +282,7 @@ public class MiniBossEnemyAI : BossAI
             CombatDamage damage = new CombatDamage(heavyAttackDamage, characterStats, colliderPosition, false);
 
             CombatManager.MakeDamage(transform, hits, hitTargets, damage);
-        }
+        }*/
     }
 
     // Comportamiento en estado PREPARING_JUMP
@@ -500,6 +504,8 @@ public class MiniBossEnemyAI : BossAI
 
         attackHitboxActive = true;
 
+        ParticleManager.SpawnParticles("MiniBossSlashEffect", transform, invertedDirection ? 1 : -1);
+
         rb.linearVelocity = transform.right * attackMovementSpeed;
 
         AudioController.Instance.PlayMiniBoss(MiniBossSFX.AttackSwing, transform);
@@ -698,7 +704,11 @@ public class MiniBossEnemyAI : BossAI
     {
         if (!GroundBeneath())
         {
+            Debug.Log("MINI BOSS: Esperando contacto con el suelo...");
+
             yield return new WaitUntil(() => GroundBeneath());
+
+            Debug.Log("MINI BOSS: Contacto con el suelo detectado!");
         }
 
         yield return new WaitForSeconds(1f);

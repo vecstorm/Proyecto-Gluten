@@ -7,6 +7,7 @@ public class FinalBossHandAnimationController : MonoBehaviour
     [SerializeField] private string spoonTriggerName = "Spoon";
     [SerializeField] private string cutterTriggerName = "Cutter";
     [SerializeField] private string cannonTriggerName = "Cannon";
+    [SerializeField] private string deathTriggerName = "Death";
 
     private FinalBossHand bossHand;
     private Animator animator;
@@ -24,6 +25,7 @@ public class FinalBossHandAnimationController : MonoBehaviour
         bossHand.SpoonAnimation += SpoonTrigger;
         bossHand.CannonAnimation += CannonTrigger;
         bossHand.CutterAnimation += CutterTrigger;
+        bossHand.DeathAnimation += DeathTrigger;
     }
 
     private void OnDisable()
@@ -33,6 +35,7 @@ public class FinalBossHandAnimationController : MonoBehaviour
         bossHand.SpoonAnimation -= SpoonTrigger;
         bossHand.CannonAnimation -= CannonTrigger;
         bossHand.CutterAnimation -= CutterTrigger;
+        bossHand.DeathAnimation -= DeathTrigger;
     }
 
     private void GloveTrigger()
@@ -65,6 +68,12 @@ public class FinalBossHandAnimationController : MonoBehaviour
         animator.SetTrigger(retractNameTrigger);
     }
 
+    private void DeathTrigger()
+    {
+        ResetAllTriggers();
+        animator.SetTrigger(deathTriggerName);
+    }
+
     private void ResetAllTriggers()
     {
         if (HasTrigger(gloveTriggerName)) animator.ResetTrigger(gloveTriggerName);
@@ -72,6 +81,7 @@ public class FinalBossHandAnimationController : MonoBehaviour
         if (HasTrigger(cutterTriggerName)) animator.ResetTrigger(cutterTriggerName);
         if (HasTrigger(cannonTriggerName)) animator.ResetTrigger(cannonTriggerName);
         if (HasTrigger(retractNameTrigger)) animator.ResetTrigger(retractNameTrigger);
+        if (HasTrigger(deathTriggerName)) animator.ResetTrigger(deathTriggerName);
     }
 
     private bool HasTrigger(string triggerName)

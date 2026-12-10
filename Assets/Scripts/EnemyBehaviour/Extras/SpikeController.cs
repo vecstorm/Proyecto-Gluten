@@ -24,4 +24,9 @@ public class SpikeController : MonoBehaviour
     {
         this.contactDamage = contactDamage;
     }
+
+    private void OnDestroy()
+    {
+        ParticleManager.SpawnParticles("SpikeDestroy", center.position, Quaternion.identity);
+    }
 }
