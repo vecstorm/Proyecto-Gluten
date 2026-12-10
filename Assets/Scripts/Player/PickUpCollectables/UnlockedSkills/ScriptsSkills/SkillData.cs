@@ -9,5 +9,7 @@ public class SkillData : ScriptableObject
 
     public string skillDescription;
 
+    public string particleName;
+
     //public Sprite icon;
 }
