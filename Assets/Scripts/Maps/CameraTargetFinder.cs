@@ -15,7 +15,7 @@ public class CameraTargetFinder : MonoBehaviour
         FindPlayer();
     }
 
-    private void FindPlayer()
+    public void FindPlayer()
     {
         GameObject player = GameObject.FindGameObjectWithTag("Player");
 

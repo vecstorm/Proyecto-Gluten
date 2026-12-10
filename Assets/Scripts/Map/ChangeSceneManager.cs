@@ -13,6 +13,7 @@ public class ChangeSceneManager : MonoBehaviour
 
     [SerializeField] private List<string> sceneNames = new List<string>();
     [SerializeField] private GameObject player;
+    [SerializeField] private GameObject playerPrefab;
     private PlayerMovement playerMovement;
     private bool playerStopped = false;
 
@@ -59,7 +60,7 @@ public class ChangeSceneManager : MonoBehaviour
             );
             fadeImage.raycastTarget = false;
         }
-
+        if(player  == null)
         playerMovement = player.GetComponent<PlayerMovement>();
 
     }
@@ -266,6 +267,10 @@ public class ChangeSceneManager : MonoBehaviour
             else
             {
                 Debug.LogWarning($"[ChangeSceneManager] No se encontró el Player al cargar la escena {scene.name}.");
+
+                CameraTargetFinder camera = FindAnyObjectByType<CameraTargetFinder>();
+                Instantiate(playerPrefab, GameSave.data.playerPosition, Quaternion.identity);
+                camera.FindPlayer();
             }
         }
 
