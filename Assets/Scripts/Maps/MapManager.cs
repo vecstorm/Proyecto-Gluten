@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class MapManager : MonoBehaviour
 {
@@ -10,6 +11,9 @@ public class MapManager : MonoBehaviour
     [SerializeField] private bool saveToDiskOnUnlock = true;
     [SerializeField] private string menuSceneName = "SceneMenus";
 
+    [Header("Resaltado de la zona actual")]
+    [SerializeField] private bool highlightCurrentZone = true;
+
     // Array de escenas, lo creamos para poner el ID más alto de las imagenes
     private bool[] unlockedZones;
 
@@ -19,6 +23,14 @@ public class MapManager : MonoBehaviour
     public static MapManager Instance;
 
     public PlayerInputs playerInputs;
+
+    // ID de la escena en la que esta el jugador ahora mismo
+    public int CurrentZoneID { get; private set; } = -1;
+
+    // Comprobamos si el mapa esta abierto
+    public bool IsMapOpen => MapCanva != null && MapCanva.activeSelf;
+
+    private RectTransform highlightRect;
 
     private void Awake()
     {
@@ -93,10 +105,12 @@ public class MapManager : MonoBehaviour
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        // Al volver al menú, el Player persistente se destruye; limpiamos referencia y cerramos el mapa
+        // Al volver al menú, limpiamos la referencia del jugador y cerramos el mapa
         if (scene.name == menuSceneName)
         {
             playerInputs = null;
+            CurrentZoneID = -1;
+
             if (MapCanva != null)
             {
                 MapCanva.SetActive(false);
@@ -125,6 +139,93 @@ public class MapManager : MonoBehaviour
         }
     }
 
+    // Pintamos la zona actual mientras el mapa esta abierto
+    private void LateUpdate()
+    {
+        if (!highlightCurrentZone || !IsMapOpen) return;
+        UpdateHighlight(GetCurrentZoneImage());
+    }
+
+    // Buscamos la imagen de la zona actual si ya esta desbloqueada
+    private MapZoneImage GetCurrentZoneImage()
+    {
+        if (unlockedZones == null || CurrentZoneID < 0 || CurrentZoneID >= unlockedZones.Length) return null;
+
+        // Nunca resaltamos una zona que todavia no esta desbloqueada
+        return unlockedZones[CurrentZoneID] ? GetZoneImage(CurrentZoneID) : null;
+    }
+
+    // Actualizamos el resaltado de la zona actual
+    private void UpdateHighlight(MapZoneImage current)
+    {
+        // Sin zona o sin imagen de color no hay nada que resaltar
+        if (current == null || current.HighlightSprite == null)
+        {
+            if (highlightRect != null) highlightRect.gameObject.SetActive(false);
+            return;
+        }
+
+        if (highlightRect == null) highlightRect = FindHighlight();
+        if (highlightRect == null) return;
+
+        RectTransform zoneRect = current.GetComponent<RectTransform>();
+        if (zoneRect == null) return;
+
+        highlightRect.gameObject.SetActive(true);
+
+        // Colocamos el resaltado detras de las imagenes del mapa
+        if (highlightRect.GetSiblingIndex() != 0) highlightRect.SetAsFirstSibling();
+
+        // Copiamos la posicion y el tamaño de la imagen de la zona
+        highlightRect.anchorMin = zoneRect.anchorMin;
+        highlightRect.anchorMax = zoneRect.anchorMax;
+        highlightRect.pivot = zoneRect.pivot;
+        highlightRect.anchoredPosition = zoneRect.anchoredPosition;
+        highlightRect.localRotation = zoneRect.localRotation;
+        highlightRect.localScale = zoneRect.localScale;
+        highlightRect.sizeDelta = GetDrawnSize(current);
+
+        Image img = highlightRect.GetComponent<Image>();
+        if (img == null) return;
+
+        img.raycastTarget = false;
+        img.type = Image.Type.Simple;
+        img.preserveAspect = false;
+
+        // Utilizamos la imagen coloreada de la zona para resaltarla
+        img.sprite = current.HighlightSprite;
+        img.color = Color.white;
+    }
+
+    // Calculamos el tamaño que ocupa la imagen dentro del rect
+    private Vector2 GetDrawnSize(MapZoneImage zone)
+    {
+        RectTransform rectTransform = zone.GetComponent<RectTransform>();
+        if (rectTransform == null) return Vector2.zero;
+
+        Rect rect = rectTransform.rect;
+        Image img = zone.GetComponent<Image>();
+        if (img == null || img.sprite == null || !img.preserveAspect) return rect.size;
+
+        float spriteAspect = img.sprite.rect.width / img.sprite.rect.height;
+        float rectAspect = rect.width / rect.height;
+
+        return spriteAspect > rectAspect ? new Vector2(rect.width, rect.width / spriteAspect) : new Vector2(rect.height * spriteAspect, rect.height);
+    }
+
+    // Buscamos el objeto que utilizamos para resaltar la zona
+    private RectTransform FindHighlight()
+    {
+        if (MapCanva == null) return null;
+
+        foreach (Transform t in MapCanva.GetComponentsInChildren<Transform>(true))
+        {
+            if (t != null && t.name == "ZoneHighlight") return t as RectTransform;
+        }
+
+        return null;
+    }
+
     // Buscamos todas las imágenes de mapa en el Canvas
     private void CollectImages()
     {
@@ -147,24 +248,33 @@ public class MapManager : MonoBehaviour
             }
         }
 
-        unlockedZones = new bool[maxID + 1];
+        int newSize = maxID + 1;
+
+        // Si ya existia un array, conservamos lo que habia desbloqueado
+        if (unlockedZones != null)
+        {
+            if (newSize < unlockedZones.Length) newSize = unlockedZones.Length;
+
+            bool[] previous = unlockedZones;
+            unlockedZones = new bool[newSize];
+            for (int i = 0; i < previous.Length; i++) unlockedZones[i] = previous[i];
+            return;
+        }
+
+        unlockedZones = new bool[newSize];
     }
 
     public void SyncMapFromSave()
     {
         CollectImages();
-
-        if (unlockedZones == null)
-        {
-            CreateZoneArray();
-        }
+        CreateZoneArray();
 
         if (!GameSave.isLoaded)
         {
             GameSave.LoadFromDisk();
         }
 
-        if (GameSave.data != null && GameSave.data.hasSave && GameSave.data.unlockedMapZones != null)
+        if (GameSave.data != null)
         {
             LoadMapFromSave(GameSave.data);
         }
@@ -177,25 +287,45 @@ public class MapManager : MonoBehaviour
     // Metodo que recibira el ID de la escena actual y marca su booleano como true
     public void UnlockZone(int zoneID)
     {
+        // Guardamos la zona actual para saber cual resaltar
+        CurrentZoneID = zoneID;
+
         if (unlockedZones != null && zoneID >= 0 && zoneID < unlockedZones.Length)
         {
             bool wasAlreadyUnlocked = unlockedZones[zoneID];
             unlockedZones[zoneID] = true;
-            Debug.Log($"Zona {zoneID} desbloqueada en el array de booleanos");
 
             UpdateMapVisuals();
 
-            // Guarda el progreso en disco si hay partida activa y la opción está habilitada
-            if (saveToDiskOnUnlock && !wasAlreadyUnlocked && GameSave.data != null && GameSave.data.hasSave)
+            // Guardamos el progreso en el save
+            if (saveToDiskOnUnlock && GameSave.data != null)
             {
                 DumpMapToSave(GameSave.data);
-                //GameSave.SaveToDisk();
+            }
+
+            if (!wasAlreadyUnlocked)
+            {
+                Debug.Log($"Zona {zoneID} desbloqueada en el array de booleanos");
             }
         }
         else
         {
             Debug.LogWarning($"El ID de zona {zoneID} está fuera del rango del array booleano");
         }
+    }
+
+    // Devuelve la zona del mapa que corresponde a un ID
+    public MapZoneImage GetZoneImage(int zoneID)
+    {
+        if (mapZoneImages == null || mapZoneImages.Length == 0) CollectImages();
+        if (mapZoneImages == null) return null;
+
+        foreach (MapZoneImage zoneImage in mapZoneImages)
+        {
+            if (zoneImage != null && zoneImage.ImageID == zoneID) return zoneImage;
+        }
+
+        return null;
     }
 
     // Función que recorre todas las imagenes del mapa y enciende las que estan en true
@@ -248,6 +378,7 @@ public class MapManager : MonoBehaviour
             : new bool[0];
     }
 
+    // Carga las zonas del save sin bloquear las que ya estaban desbloqueadas
     public void LoadMapFromSave(SaveData data)
     {
         if (unlockedZones == null)
@@ -255,17 +386,22 @@ public class MapManager : MonoBehaviour
             CreateZoneArray();
         }
 
-        for (int i = 0; i < unlockedZones.Length; i++)
+        bool[] saved = data != null ? data.unlockedMapZones : null;
+
+        // Si el save tiene mas zonas que nuestro array, lo ampliamos sin perder nada
+        if (saved != null && saved.Length > unlockedZones.Length)
         {
-            unlockedZones[i] = false;
+            bool[] bigger = new bool[saved.Length];
+            for (int i = 0; i < unlockedZones.Length; i++) bigger[i] = unlockedZones[i];
+            unlockedZones = bigger;
         }
 
-        if (data != null && data.unlockedMapZones != null)
+        if (saved != null)
         {
-            int count = Mathf.Min(unlockedZones.Length, data.unlockedMapZones.Length);
+            int count = Mathf.Min(unlockedZones.Length, saved.Length);
             for (int i = 0; i < count; i++)
             {
-                unlockedZones[i] = data.unlockedMapZones[i];
+                if (saved[i]) unlockedZones[i] = true;
             }
         }
 
