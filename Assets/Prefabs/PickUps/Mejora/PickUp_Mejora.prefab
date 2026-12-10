@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 318691267282082895}
   - component: {fileID: 7951674653820667446}
   - component: {fileID: 3081119822305106612}
+  - component: {fileID: 5944247686173042763}
   m_Layer: 0
   m_Name: PickUp_Mejora
   m_TagString: Untagged
@@ -141,3 +142,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1847c683a40f6c64d9dee4cf86344579, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickUpMejora
+--- !u!114 &5944247686173042763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1158270317921589671}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99f1292623a9c2d42a3a4836b6126119, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IdleHover
+  distance: 0.1
+  minDuration: 1
+  maxDuration: 1.2
