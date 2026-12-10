@@ -10,12 +10,18 @@ public class MenuOptionsController : MonoBehaviour
     [SerializeField] GameObject CanvasRebinding;
     [SerializeField] GameObject keyboardRebinding;
     [SerializeField] GameObject controllerRebinding;
-    [SerializeField] GameObject CanvasOptions;
+
+    [SerializeField] GameObject[] gameObjectsToDisable;
 
     public void SetPanelGeneralOptionsActive()
     {
         CanvasGeneral.SetActive(true);
         CanvasRebinding.SetActive(false);
+
+        foreach (GameObject go in gameObjectsToDisable)
+        {
+            go.SetActive(true);
+        }
 
         MenuButtonSelector selector = CanvasGeneral.GetComponentInChildren<MenuButtonSelector>(true);
         if (selector != null)
@@ -30,6 +36,12 @@ public class MenuOptionsController : MonoBehaviour
     {
         CanvasGeneral.SetActive(false);
         CanvasRebinding.SetActive(true);
+
+        foreach (GameObject go in gameObjectsToDisable)
+        {
+            go.SetActive(false);
+        }
+
 
         MenuButtonSelector selector = CanvasRebinding.GetComponentInChildren<MenuButtonSelector>(true);
         if (selector != null)

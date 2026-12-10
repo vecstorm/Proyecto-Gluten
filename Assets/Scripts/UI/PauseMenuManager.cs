@@ -97,7 +97,13 @@ public class MenuPauseManager : MonoBehaviour
     public void SetCanvasActive(GameObject canva)
     {
         canva.SetActive(true);
+
+        MenuButtonSelector selector = canva.GetComponentInChildren<MenuButtonSelector>(true);
+
+        if (selector != null)
+            selector.SelectButton();
     }
+
 
     public void SetCanvasNotActive(GameObject canva)
     {
