@@ -2258,6 +2258,7 @@ GameObject:
   - component: {fileID: 283314538}
   - component: {fileID: 283314537}
   - component: {fileID: 283314539}
+  - component: {fileID: 283314540}
   m_Layer: 7
   m_Name: Player
   m_TagString: Untagged
@@ -2378,6 +2379,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCreditsAnimationController
   animator: {fileID: 283314537}
+--- !u!111 &283314540
+Animation:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 283314535}
+  m_Enabled: 1
+  serializedVersion: 4
+  m_Animation: {fileID: 7400000, guid: b3e5ca698a238eb41bf0edce7f1af277, type: 2}
+  m_Animations: []
+  m_WrapMode: 0
+  m_PlayAutomatically: 1
+  m_AnimatePhysics: 0
+  m_UpdateMode: 0
+  m_CullingType: 0
 --- !u!1 &288490562
 GameObject:
   m_ObjectHideFlags: 0
@@ -3116,7 +3133,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &381246505
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11257,7 +11274,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1179658924
 MonoBehaviour:
   m_ObjectHideFlags: 0
