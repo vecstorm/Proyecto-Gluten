@@ -168,6 +168,17 @@ public class PlayerMovement : MonoBehaviour
     /// </summary>
     public bool CanDash => canDash && dashCooldownTimer <= 0f;
 
+    /// <summary>
+    /// Progreso de recuperación del cooldown del Dash.
+    /// 0 = recién utilizado, 1 = cooldown completado.
+    /// </summary>
+    public float DashCooldownProgress => dashCooldown > 0f  ? 1f - Mathf.Clamp01(dashCooldownTimer / dashCooldown) : 1f;
+
+    /// <summary>
+    /// Indica si el jugador ha recuperado el uso del Dash.
+    /// </summary>
+    public bool HasDashCharge => canDash;
+
     #endregion
 
     #region Direction

@@ -290,12 +290,13 @@ MonoBehaviour:
   state: 0
   defaultState: 0
   contactDamage: 1
-  introTime: 2
+  introTime: 3
   minIdleTime: 1
   maxIdleTime: 1.7
   deathSmokeSpawn: {fileID: 1511036873813235860}
+  introAnimationTime: 1
   attackDamage: 1
-  attackRadius: 3
+  attackRadius: 2.2
   attackRange: 4
   attackDuration: 0.3
   attackMovementSpeed: 40
@@ -385,7 +386,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterStats
   team: 2
-  maxHealth: 100
+  maxHealth: 50
   currentHealth: 0
   healthUI: {fileID: 0}
   maxStamina: 100
@@ -455,7 +456,9 @@ MonoBehaviour:
   attackPrepareTriggerName: Prepare Attack
   attackTriggerName: Attack
   attackRecoverTriggerName: Recover Attack
+  heavyAttackPrepareTriggerName: Heavy Attack Prepare
   heavyAttackTriggerName: Heavy Attack
+  heavyAttackRecoverTriggerName: Heavy Attack Recover
   jumpPrepareTriggerName: Jump Prepare
   jumpTriggerName: Jump
   jumpLandingTriggerName: Jump Landing
@@ -768,7 +771,7 @@ Transform:
   m_GameObject: {fileID: 7664681563703725318}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.8, z: 0}
+  m_LocalPosition: {x: 0, y: -1.17, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

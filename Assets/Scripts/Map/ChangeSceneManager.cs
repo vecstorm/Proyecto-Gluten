@@ -1,6 +1,7 @@
 using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VectorGraphics;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -12,6 +13,9 @@ public class ChangeSceneManager : MonoBehaviour
 
     [SerializeField] private List<string> sceneNames = new List<string>();
     [SerializeField] private GameObject player;
+    [SerializeField] private GameObject playerPrefab;
+    private PlayerMovement playerMovement;
+    private bool playerStopped = false;
 
     // Coordenadas iniciales cuando no hay partida guardada y no hay salida
     [SerializeField] private Vector3 defaultPlayerPosition = Vector3.zero;
@@ -43,6 +47,8 @@ public class ChangeSceneManager : MonoBehaviour
     {
         SceneManager.sceneLoaded += OnSceneLoaded;
 
+        fadeImage.gameObject.SetActive(true);
+
         if (fadeImage != null)
         {
             fadeImage.DOKill();
@@ -54,6 +60,9 @@ public class ChangeSceneManager : MonoBehaviour
             );
             fadeImage.raycastTarget = false;
         }
+        if(player  == null)
+        playerMovement = player.GetComponent<PlayerMovement>();
+
     }
 
     private void OnDisable()
@@ -61,10 +70,21 @@ public class ChangeSceneManager : MonoBehaviour
         SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
+
+    private void Update()
+    {
+        if (playerStopped)
+        {
+            playerMovement.StopMovement();
+        }
+    }
+
     public void ChangeScene(int sceneIndex, int destinationExitId)
     {
         this.destinationExitId = destinationExitId;
         loadingSavedGame = false;
+
+        playerStopped = true;
 
         if (sceneIndex < 0 || sceneIndex >= sceneNames.Count)
         {
@@ -87,7 +107,11 @@ public class ChangeSceneManager : MonoBehaviour
         }
 
         Debug.Log("Vamos a la escena " + sceneNames[sceneIndex]);
-        SceneManager.LoadScene(sceneNames[sceneIndex]);
+        AsyncOperation op = SceneManager.LoadSceneAsync(sceneNames[sceneIndex]);
+        while (!op.isDone)
+        {
+            yield return null;
+        }
     }
 
     public void ChangeSceneByName(string sceneName)
@@ -116,7 +140,7 @@ public class ChangeSceneManager : MonoBehaviour
                 fadeImage.color.r,
                 fadeImage.color.g,
                 fadeImage.color.b,
-                0f
+                1f
             );
         }
     }
@@ -137,10 +161,14 @@ public class ChangeSceneManager : MonoBehaviour
             sceneName = defaultGameSceneName;
         }
 
-        SceneManager.LoadScene(sceneName);
+        AsyncOperation op = SceneManager.LoadSceneAsync(sceneName);
+        while (!op.isDone)
+        {
+            yield return null;
+        }
     }
 
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    private void OnSceneLoaded(UnityEngine.SceneManagement.Scene scene, LoadSceneMode mode)
     {
         Debug.Log("Escena " + scene.name + " Cargada");
         Time.timeScale = 1f;
@@ -239,6 +267,10 @@ public class ChangeSceneManager : MonoBehaviour
             else
             {
                 Debug.LogWarning($"[ChangeSceneManager] No se encontró el Player al cargar la escena {scene.name}.");
+
+                CameraTargetFinder camera = FindAnyObjectByType<CameraTargetFinder>();
+                Instantiate(playerPrefab, GameSave.data.playerPosition, Quaternion.identity);
+                camera.FindPlayer();
             }
         }
 
@@ -249,12 +281,13 @@ public class ChangeSceneManager : MonoBehaviour
         if (fadeImage != null)
         {
             fadeImage.DOKill();
-            fadeImage.DOFade(0f, fadeTime * 2)
+            fadeImage.DOFade(0f, fadeTime * 3)
                 .SetEase(Ease.Linear)
                 .SetUpdate(true)
                 .OnComplete(() =>
                 {
                     fadeImage.raycastTarget = false;
+                    playerStopped = false;
                 });
         }
     }
@@ -279,4 +312,21 @@ public class ChangeSceneManager : MonoBehaviour
         developerSceneChange = true;
         ChangeSceneByName(sceneName);
     }
+
+    // Añade este método público en ChangeSceneManager:
+    public void SetBlackScreenInstant()
+    {
+        if (fadeImage != null)
+        {
+            fadeImage.DOKill();
+            fadeImage.raycastTarget = true;
+            fadeImage.color = new Color(
+                fadeImage.color.r,
+                fadeImage.color.g,
+                fadeImage.color.b,
+                1f
+            );
+        }
+    }
+
 }
