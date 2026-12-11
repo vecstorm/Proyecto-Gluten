@@ -229,6 +229,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ButtonHover
   scaleMultiplier: 1.1
   animationDuration: 0.2
+  punchScale: 0
+  punchDuration: 0
 --- !u!114 &8072478937875683673
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -616,6 +618,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ButtonHover
   scaleMultiplier: 1.1
   animationDuration: 0.2
+  punchScale: 0
+  punchDuration: 0
 --- !u!114 &2058159563988143
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -776,6 +780,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ButtonHover
   scaleMultiplier: 1.1
   animationDuration: 0.2
+  punchScale: 0
+  punchDuration: 0
 --- !u!114 &2561552862349236823
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -980,6 +986,7 @@ GameObject:
   - component: {fileID: 2267057720740521556}
   - component: {fileID: 7866651040665091433}
   - component: {fileID: 2068205666656686812}
+  - component: {fileID: 3775763400549607911}
   m_Layer: 5
   m_Name: PanelPause
   m_TagString: Untagged
@@ -1047,3 +1054,16 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &3775763400549607911
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7578105316027854288}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d49de573f25bedb439b532d6dbb1adb5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuButtonSelector
+  buttonToSelect: {fileID: 2561552862349236823}

@@ -57,12 +57,21 @@ public class MenuPauseManager : MonoBehaviour
 
         imageToDisable = GameObject.FindGameObjectWithTag("ImageToDisable");
 
-        if(imageToDisable != null)
+        if (imageToDisable != null)
         {
-            imageToDisable.SetActive(false); //Desabilitar la imagen para que el panel de opciones funcione. Sino el raycast lo tapaba
+            imageToDisable.SetActive(false);
         }
 
         pauseMenu.SetActive(true);
+
+        // Buscar el selector aunque estuviera desactivado
+        MenuButtonSelector selector = pauseMenu.GetComponentInChildren<MenuButtonSelector>(true);
+
+        if (selector != null)
+        {
+            selector.SelectButton();
+        }
+
         Time.timeScale = 0f;
         isPaused = true;
     }
@@ -83,12 +92,20 @@ public class MenuPauseManager : MonoBehaviour
     public void ReturnToGameMenu()
     {
         SceneManager.LoadScene("SceneMenus");
+
+
     }
 
     public void SetCanvasActive(GameObject canva)
     {
         canva.SetActive(true);
+
+        MenuButtonSelector selector = canva.GetComponentInChildren<MenuButtonSelector>(true);
+
+        if (selector != null)
+            selector.SelectButton();
     }
+
 
     public void SetCanvasNotActive(GameObject canva)
     {
