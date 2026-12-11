@@ -54,6 +54,8 @@ public class ShowTutorialUI : MonoBehaviour
     private float alphaTexto = 0f;
     private bool dentroDeZona;
 
+    private CharacterStats playerStats;
+
     private CanvasGroup panelCanvasGroup;
 
     public enum MyEnum
@@ -143,6 +145,29 @@ public class ShowTutorialUI : MonoBehaviour
         ActualizarContenido();
 
         AplicarAlpha();
+    }
+
+    void Start()
+    {
+        var player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null)
+        {
+            playerStats = player.GetComponent<CharacterStats>();
+            if (playerStats != null)
+                playerStats.OnDeath += OcultarPorMuerte;
+        }
+    }
+
+    void OnDestroy()
+    {
+        if (playerStats != null)
+            playerStats.OnDeath -= OcultarPorMuerte;
+    }
+
+    private void OcultarPorMuerte()
+    {
+        dentroDeZona = false;
+        alphaTextoObjetivo = 0f;
     }
 
     private void PrepararPanel()
@@ -303,6 +328,8 @@ public class ShowTutorialUI : MonoBehaviour
     {
         PlayerController player = collision.GetComponent<PlayerController>();
         if (player == null || tutorialUI == null || panelTutorial == null || inputActionsAsset == null) return;
+
+        if (playerStats != null && playerStats.CurrentHealth <= 0f) return;
 
         dentroDeZona = true;
 
