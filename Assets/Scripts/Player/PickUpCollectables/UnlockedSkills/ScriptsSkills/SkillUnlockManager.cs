@@ -99,7 +99,7 @@ public class SkillUnlockManager : MonoBehaviour
     public void LoadSkillsFromSave(SaveData data)
     {
         unlockSkills.Clear();
-        Debug.Log(data);
+        Debug.Log(data.unlockedSkillIds);
         if (data == null || data.unlockedSkillIds == null) return;
 
         foreach (string id in data.unlockedSkillIds)
