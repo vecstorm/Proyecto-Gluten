@@ -92,6 +92,7 @@ public class ChangeSceneManager : MonoBehaviour
             return;
         }
 
+        EnemyManager.RegisterEnemiesToScene();
         PrepareFadeIn();
         StartCoroutine(FadeCoroutine(sceneIndex));
     }
@@ -118,6 +119,7 @@ public class ChangeSceneManager : MonoBehaviour
     {
         destinationExitId = 0;
         loadingSavedGame = false;
+        EnemyManager.RegisterEnemiesToScene();
         PrepareFadeIn();
         StartCoroutine(FadeCoroutineByName(sceneName));
     }

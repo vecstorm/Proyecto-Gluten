@@ -159,5 +159,15 @@ public abstract class EnemyAI : MonoBehaviour
         EnemyDied?.Invoke();
     }
 
+    public bool IsDead()
+    {
+        return isDead;
+    }
+
+    public void SetIsDead(bool value)
+    {
+        isDead = value;
+    }
+
     public abstract void ResetEnemy();
 }

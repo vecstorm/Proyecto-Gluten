@@ -67,6 +67,8 @@ public class MeleeEnemyAI : TroopAI
         spawnPosition = transform.position;
         spawnRotation = transform.rotation.eulerAngles;
         material = GetComponent<SpriteRenderer>().material;
+
+        EnemyManager.LoadEnemies();
     }
 
     private void OnEnable()
