@@ -79,6 +79,8 @@ public class MapManager : MonoBehaviour
         // Creamos el array segun las imagenes que haya
         CollectImages();
         CreateZoneArray();
+
+        SyncMapFromSave();
     }
 
     private void OnEnable()
@@ -356,12 +358,24 @@ public class MapManager : MonoBehaviour
     }
 
     // Esta función sirve para abrir o cerrar el mapa
+    //public void HabilityMap()
+    //{
+    //    if (MapCanva != null)
+    //    {
+    //        MapCanva.SetActive(!MapCanva.activeSelf);
+    //    }
+    //}
     public void HabilityMap()
     {
-        if (MapCanva != null)
+        if (MapCanva == null) return;
+
+        // Si se va a abrir, refrescamos las imágenes desde el save
+        if (!MapCanva.activeSelf)
         {
-            MapCanva.SetActive(!MapCanva.activeSelf);
+            SyncMapFromSave();
         }
+
+        MapCanva.SetActive(!MapCanva.activeSelf);
     }
 
     public void DumpMapToSave(SaveData data)
