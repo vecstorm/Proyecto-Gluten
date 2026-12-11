@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
+[ExecuteAlways]
 public class GummyController : MonoBehaviour
 {
     [SerializeField] private float speed = 5f;
@@ -9,12 +10,66 @@ public class GummyController : MonoBehaviour
     [SerializeField] private float maxDeathTime = 7f;
     [SerializeField] private LayerMask collisionLayer;
 
+    [Header("Color:")]
+    [SerializeField] private bool isPink = true;
+    [SerializeField] private bool isMagenta = false;
+    [SerializeField] private bool isPurple = false;
+
+    [Header("Animation Color:")]
+    [SerializeField] private RuntimeAnimatorController pink;
+    [SerializeField] private RuntimeAnimatorController magenta;
+    [SerializeField] private RuntimeAnimatorController purple;
+
+    [Header("Inspector Sprite:")]
+    [SerializeField] private Sprite pinkSprite;
+    [SerializeField] private Sprite magentaSprite;
+    [SerializeField] private Sprite purpleSprite;
+
     private Animator animator;
     private SpriteRenderer sp;
     private Rigidbody2D rb;
     private int direction;
     private bool isDead = false;
     private bool canMove = false;
+    private int previousColor = 0;
+
+    private void OnValidate()
+    {
+        if (sp == null) return;
+
+        if (!isPink && !isMagenta && !isPurple)
+        {
+            isPink = true;
+        }
+
+        if (isPink && previousColor != 0)
+        {
+            sp.sprite = pinkSprite;
+
+            isMagenta = false;
+            isPurple = false;
+
+            previousColor = 0;
+        }
+        else if (isMagenta && previousColor != 1)
+        {
+            sp.sprite = magentaSprite;
+
+            isPink = false;
+            isPurple = false;
+
+            previousColor = 1;
+        }
+        else if (isPurple && previousColor != 2)
+        {
+            sp.sprite = purpleSprite;
+
+            isPink = false;
+            isMagenta = false;
+
+            previousColor = 2;
+        }
+    }
 
     private void Start()
     {
@@ -23,6 +78,7 @@ public class GummyController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         direction = initialDirection;
 
+        SetColor();
         ChangeSprite();
     }
 
@@ -52,6 +108,27 @@ public class GummyController : MonoBehaviour
             animator.SetTrigger("Walk");
             direction = TargetBehind(collision.transform.position);
             ChangeSprite();
+        }
+    }
+
+    private void SetColor()
+    {
+        if (isPink)
+        {
+            animator.runtimeAnimatorController = pink;
+            return;
+        }
+
+        if (isMagenta)
+        {
+            animator.runtimeAnimatorController = magenta;
+            return;
+        }
+
+        if (isPurple)
+        {
+            animator.runtimeAnimatorController = purple;
+            return;
         }
     }
 
