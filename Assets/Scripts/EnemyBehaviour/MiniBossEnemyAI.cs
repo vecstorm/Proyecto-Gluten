@@ -16,6 +16,7 @@ public class MiniBossEnemyAI : BossAI
     [SerializeField] private float minIdleTime = 1f;
     [SerializeField] private float maxIdleTime = 1.7f;
     [SerializeField] private Transform deathSmokeSpawn;
+    [SerializeField] private float introAnimationTime = 1f;
 
     [Header("Attack:")]
     [SerializeField] private int attackDamage = 10;
@@ -99,6 +100,8 @@ public class MiniBossEnemyAI : BossAI
     private bool startedIntro = false;
 
     private bool waitingToAct = false;
+
+    private bool alreadyChangedPhase = false;
 
     private float healthModule = 0;
     private float timer;
@@ -211,14 +214,17 @@ public class MiniBossEnemyAI : BossAI
     // Comportamiento en estado INTRO
     private void OnIntro()
     {
-        if (!startedIntro)
-        {
-            startedIntro = true;
-
-            IntroAnimation?.Invoke();
-        }
-
         timer += Time.fixedDeltaTime;
+
+        if (timer >= introAnimationTime)
+        {
+            if (!startedIntro)
+            {
+                startedIntro = true;
+
+                IntroAnimation?.Invoke();
+            }
+        }
 
         if (timer >= introTime)
         {
@@ -269,7 +275,7 @@ public class MiniBossEnemyAI : BossAI
             StartCoroutine(HeavyAttackProcess());
         }
 
-        if (heavyAttackHitboxActive)
+        /*if (heavyAttackHitboxActive)
         {
             Vector3 colliderPosition = transform.position;
 
@@ -278,7 +284,7 @@ public class MiniBossEnemyAI : BossAI
             CombatDamage damage = new CombatDamage(heavyAttackDamage, characterStats, colliderPosition, false);
 
             CombatManager.MakeDamage(transform, hits, hitTargets, damage);
-        }
+        }*/
     }
 
     // Comportamiento en estado PREPARING_JUMP
@@ -500,6 +506,8 @@ public class MiniBossEnemyAI : BossAI
 
         attackHitboxActive = true;
 
+        ParticleManager.SpawnParticles("MiniBossSlashEffect", transform, invertedDirection ? 1 : -1);
+
         rb.linearVelocity = transform.right * attackMovementSpeed;
 
         AudioController.Instance.PlayMiniBoss(MiniBossSFX.AttackSwing, transform);
@@ -650,6 +658,8 @@ public class MiniBossEnemyAI : BossAI
     {
         if (!HealthCheck()) return;
 
+        alreadyChangedPhase = true;
+
         StopAllCoroutines();
 
         alreadyAttacking = false;
@@ -666,16 +676,11 @@ public class MiniBossEnemyAI : BossAI
     // Devuelve la vida restante del enemigo
     private bool HealthCheck()
     {
+        if (alreadyChangedPhase) return false;
+
         float currenthealth = characterStats.CurrentHealth;
 
-        if (currenthealth == characterStats.MaxHealth || currenthealth == 0)
-        {
-            return false;
-        }
-
-        float healthRemaining = currenthealth % healthModule;
-
-        return Mathf.Abs(healthRemaining) < 0.01f;
+        return currenthealth <= healthToDivideDifficulty;
     }
 
     // Inicia el proceso de muerte del enemigo
@@ -698,7 +703,11 @@ public class MiniBossEnemyAI : BossAI
     {
         if (!GroundBeneath())
         {
+            Debug.Log("MINI BOSS: Esperando contacto con el suelo...");
+
             yield return new WaitUntil(() => GroundBeneath());
+
+            Debug.Log("MINI BOSS: Contacto con el suelo detectado!");
         }
 
         yield return new WaitForSeconds(1f);
@@ -755,6 +764,7 @@ public class MiniBossEnemyAI : BossAI
         multiAttackCount = 0;
         multiJumpCount = 0;
 
+        alreadyChangedPhase = false;
         alreadyAttacking = false;
         attackHitboxActive = false;
         alreadyHeavyAttacking = false;

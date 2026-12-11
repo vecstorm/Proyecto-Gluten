@@ -7,10 +7,11 @@ public class CheckpointInteract : MonoBehaviour
 
     [Header("Efectos Visuales / Opcionales")]
     [SerializeField] private GameObject indicadorUI;
+    [SerializeField] private Transform particleSpawn;
 
     private bool jugadorEnRango = false;
     private bool playerAlreadyInteracted = false;
-    [SerializeField] private string saveSceneName;
+    [SerializeField] private string saveSceneName="Tutorial2";
 
 
     private void Start()
@@ -28,11 +29,19 @@ public class CheckpointInteract : MonoBehaviour
             CharacterStats stats = player.GetComponent<CharacterStats>();
             RespawnPointScript respawn = player.GetComponent<RespawnPointScript>();
             KeyDoorManager keyDoorManager = player.GetComponent<KeyDoorManager>();
+            //ChangeSceneManager changeManager = ChangeSceneManager.Instance;
+            //changeManager.defaultGameSceneName = saveSceneName;
+            player.GetComponent<PlayerController>().SetRespawnScene(saveSceneName);
+            player.GetComponent<RespawnPointScript>().respawnPointPlayer = transform.position;
+            player.GetComponent<RespawnPointScript>().SetRespawnScene(saveSceneName);
 
             if (stats != null)
             {
                 // Asegúrate de tener este método en tu CharacterStats o ajusta la lógica aquí
                 stats.FullHeal();
+
+                ParticleManager.SpawnParticles("HealingEffect", player.transform.position, Quaternion.identity);
+
                 stats.SaveStats(); // Guarda el estado del jugador
                 
                 if (respawn != null)
@@ -69,12 +78,13 @@ public class CheckpointInteract : MonoBehaviour
             if (indicadorUI != null)
                 indicadorUI.SetActive(true);
             GameObject player = GameObject.FindWithTag("Player");
-            player.GetComponent<PlayerController>().SetRespawnScene(saveSceneName);
+            //player.GetComponent<PlayerController>().SetRespawnScene(saveSceneName);
+            //player.GetComponent<RespawnPointScript>().respawnPointPlayer=transform.position;
 
             if (!playerAlreadyInteracted)
             {
                 playerAlreadyInteracted = true;
-                ParticleManager.SpawnParticles("CheckPointEffect", transform);
+                ParticleManager.SpawnParticles("CheckPointEffect", particleSpawn.position, Quaternion.identity);
             }
         }
     }

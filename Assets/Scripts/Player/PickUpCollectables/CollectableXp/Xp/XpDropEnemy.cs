@@ -4,6 +4,7 @@ public class XpDropEnemy : MonoBehaviour
 {
     [SerializeField] private XpData xp;
 	[SerializeField] private KeyData key;
+	[SerializeField] private SkillData skill;
 
     EnemyAI enemyAI;
 
@@ -30,6 +31,11 @@ public class XpDropEnemy : MonoBehaviour
 		if (key)
 		{
 			GameObject keyObject = Instantiate(key.key, transform.position, Quaternion.identity);
+		}
+
+		if (skill)
+		{
+			GameObject skillObject = Instantiate(skill.prefab, transform.position, Quaternion.identity);
 		}
 
         CollectableXp collectableXp = xpObject.GetComponent<CollectableXp>();
