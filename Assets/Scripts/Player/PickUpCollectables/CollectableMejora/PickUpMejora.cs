@@ -16,7 +16,7 @@ public class PickUpMejora : MonoBehaviour
 
         stats.AddHealthUpgradeToken();
 
-        ParticleManager.SpawnParticles("PickObject", transform.position, Quaternion.identity);
+        ParticleManager.SpawnParticles("PickUpgrade", transform.position, Quaternion.identity);
         Destroy(gameObject);
     }
 
