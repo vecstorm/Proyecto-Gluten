@@ -73,7 +73,7 @@ public class SkillPickup : MonoBehaviour
 
     public void DestroyPickeable()
     {
-        ParticleManager.SpawnParticles("PickObject", transform.position, Quaternion.identity);
+        ParticleManager.SpawnParticles(skillToUnlock.particleName, transform.position, Quaternion.identity);
         Destroy(gameObject);
     }
 }
