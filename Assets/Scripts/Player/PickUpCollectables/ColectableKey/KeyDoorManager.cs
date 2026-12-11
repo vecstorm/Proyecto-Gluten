@@ -1,10 +1,14 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class KeyDoorManager : MonoBehaviour
 {
+    private HashSet<int> keys = new HashSet<int>(); //Coleccion de llaves que tiene el personaje
 
-    public HashSet<int> keys = new HashSet<int>(); //Coleccion de llaves que tiene el personaje
+    public HashSet<int> Keys => keys;
+
+    public event Action OnKeyChanged;
 
     private void Start()
     {
@@ -43,6 +47,7 @@ public class KeyDoorManager : MonoBehaviour
         if (keys.Add(key.Id))
         {
             Debug.Log("llave obtenida" + key.Id);
+            OnKeyChanged?.Invoke();
         }
         
     }
@@ -53,5 +58,16 @@ public class KeyDoorManager : MonoBehaviour
         if (key == null) return false;
 
         return keys.Contains(key.Id);
+    }
+
+    public void EraseKey(KeyData key)
+    {
+        if (key == null) return;
+
+        if (keys.Remove(key.Id))
+        {
+            Debug.Log("Llave usada" + key.Id);
+            OnKeyChanged?.Invoke();
+        }
     }
 }

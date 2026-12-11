@@ -38,6 +38,7 @@ public class OpenDoorManager : MonoBehaviour
         if (keyManager.HasKey(idDoor))
         {
             Debug.Log("tiene llave");
+            keyManager.EraseKey(idDoor);
             OpenDoor();
         }
     }
