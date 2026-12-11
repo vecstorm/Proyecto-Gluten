@@ -403,6 +403,8 @@ MonoBehaviour:
   healthUpgradeCostIncrease: 20
   initialAttackUpgradeCost: 30
   attackUpgradeCostIncrease: 20
+  pendingHealthUpgrades: 0
+  pendingAttackUpgrades: 0
 --- !u!114 &-6035772600701282668
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -416,7 +418,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::XpDropEnemy
   xp: {fileID: 11400000, guid: 9176ec461dd75c942ba53da31aadde20, type: 2}
-  key: {fileID: 11400000, guid: 5d24b0409a64e1d40b95701b59fb5f8b, type: 2}
+  key: {fileID: 0}
+  skill: {fileID: 11400000, guid: 312ed2963ee75514f83afdde92f1bbc3, type: 2}
 --- !u!95 &9082822878567999052
 Animator:
   serializedVersion: 7

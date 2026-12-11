@@ -11,5 +11,5 @@ public class SkillData : ScriptableObject
 
     public string particleName;
 
-    //public Sprite icon;
+    public GameObject prefab;
 }
