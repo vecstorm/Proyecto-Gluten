@@ -8,19 +8,16 @@ public class UpgradeStationUI : MonoBehaviour
     private bool playerNearby;
 
     [Header("Player References")]
-
     [SerializeField] private PlayerInputs playerInputs;
     [SerializeField] private PlayerController playerController;
     [SerializeField] private CharacterStats characterStats;
 
     [Header("UI References")]
-
     [SerializeField] public GameObject upgradePanel;
     [SerializeField] private HealthUpgradeMenu healthUpgradeMenu;
     [SerializeField] private Button closeUpgradeButton;
 
     [Header("Checkpoint")]
-
     [SerializeField] private CheckpointInteract checkpointInteract;
 
     #endregion
@@ -29,17 +26,8 @@ public class UpgradeStationUI : MonoBehaviour
 
     private void Awake()
     {
-        if (playerInputs == null)
-            playerInputs = FindFirstObjectByType<PlayerInputs>();
-
-        if (playerController == null)
-            playerController = FindFirstObjectByType<PlayerController>();
-
         if (healthUpgradeMenu == null)
             healthUpgradeMenu = FindFirstObjectByType<HealthUpgradeMenu>();
-
-        if (characterStats == null)
-            characterStats = FindFirstObjectByType<CharacterStats>();
 
         GameObject canvasObject = GameObject.Find("MejoraCanvas");
 
@@ -58,17 +46,13 @@ public class UpgradeStationUI : MonoBehaviour
 
     private void OnEnable()
     {
-        if (playerController != null)
-            playerController.OnStateChanged += HandleStateChanged;
-
         if (closeUpgradeButton != null)
             closeUpgradeButton.onClick.AddListener(CloseUpgradePanel);
     }
 
     private void OnDisable()
     {
-        if (playerController != null)
-            playerController.OnStateChanged -= HandleStateChanged;
+        UnsubscribePlayerEvents();
 
         if (closeUpgradeButton != null)
             closeUpgradeButton.onClick.RemoveListener(CloseUpgradePanel);
@@ -81,11 +65,10 @@ public class UpgradeStationUI : MonoBehaviour
 
     private void Update()
     {
-        if (!playerNearby || playerController == null)
+        if (!playerNearby || playerController == null || playerInputs == null)
             return;
 
-        bool playerSat =
-            playerController.CurrentState == PlayerState.Sit;
+        bool playerSat = playerController.CurrentState == PlayerState.Sit;
 
         // Interacción inicial con la vela.
         if (!playerSat && playerInputs.ActionPressed)
@@ -99,7 +82,6 @@ public class UpgradeStationUI : MonoBehaviour
                 );
 
                 checkpointInteract.ActivarCheckpoint();
-
                 Debug.Log("El jugador se ha sentado en la estación");
             }
         }
@@ -125,6 +107,7 @@ public class UpgradeStationUI : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             playerNearby = true;
+            BindPlayer(other.gameObject);
         }
     }
 
@@ -133,21 +116,38 @@ public class UpgradeStationUI : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             playerNearby = false;
-
             Debug.Log("Te has alejado de la estación");
-
             CloseUpgradePanel();
         }
     }
 
     #endregion
 
-    #region State Management
+    #region Player Binding & State Management
 
-    /// <summary>
-    /// Cierra el menú cuando el jugador abandona
-    /// el estado de sentado.
-    /// </summary>
+    private void BindPlayer(GameObject playerObj)
+    {
+        UnsubscribePlayerEvents();
+
+        // Busca en el objeto que entró o en su padre (por si el collider está en un hijo)
+        playerController = playerObj.GetComponentInParent<PlayerController>();
+        playerInputs = playerObj.GetComponentInParent<PlayerInputs>();
+        characterStats = playerObj.GetComponentInParent<CharacterStats>();
+
+        if (playerController != null)
+        {
+            playerController.OnStateChanged += HandleStateChanged;
+        }
+    }
+
+    private void UnsubscribePlayerEvents()
+    {
+        if (playerController != null)
+        {
+            playerController.OnStateChanged -= HandleStateChanged;
+        }
+    }
+
     private void HandleStateChanged(
         PlayerState previousState,
         PlayerState newState)
@@ -178,7 +178,11 @@ public class UpgradeStationUI : MonoBehaviour
     public void OpenUpgradePanel()
     {
         SetPanel(true, upgradePanel);
-        healthUpgradeMenu.Initialize(characterStats.MaxHealth);
+
+        if (healthUpgradeMenu != null && characterStats != null)
+        {
+            healthUpgradeMenu.Initialize(characterStats.MaxHealth);
+        }
     }
 
     #endregion
