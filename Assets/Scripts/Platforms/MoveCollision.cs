@@ -19,6 +19,9 @@ public class MoveCollision : MonoBehaviour
     // Referencia al punto de teletransporte si el jugador se atasca
     private Transform tpPlayerPoint;
 
+    // Activar o desactivar el daño desde el Inspector (casilla booleana)
+    [SerializeField] private bool enableDamage = true;
+
     // Daño al jugador (visible y editable en el Inspector)
     [SerializeField] private float Damage = 2f;
 
@@ -168,11 +171,15 @@ public class MoveCollision : MonoBehaviour
             {
                 body.position = tpPlayerPoint.position;
 
-                // Obtenemos las estadísticas del jugador desde su propio GameObject para aplicar el daño correctamente
-                CharacterStats playerstats = body.GetComponent<CharacterStats>();
-                if (playerstats != null)
+                // Aplicamos daño solo si está activado en el Inspector
+                if (enableDamage)
                 {
-                    playerstats.TakeDamage(Damage);
+                    // Obtenemos las estadísticas del jugador desde su propio GameObject para aplicar el daño correctamente
+                    CharacterStats playerstats = body.GetComponent<CharacterStats>();
+                    if (playerstats != null)
+                    {
+                        playerstats.TakeDamage(Damage);
+                    }
                 }
             }
         }
@@ -204,11 +211,15 @@ public class MoveCollision : MonoBehaviour
             {
                 currentRider.position = tpPlayerPoint.position;
 
-                // Obtenemos las estadísticas del jugador desde su propio GameObject para aplicar el daño correctamente
-                CharacterStats playerstats = currentRider.GetComponent<CharacterStats>();
-                if (playerstats != null)
+                // Aplicamos daño solo si está activado en el Inspector
+                if (enableDamage)
                 {
-                    playerstats.TakeDamage(Damage);
+                    // Obtenemos las estadísticas del jugador desde su propio GameObject para aplicar el daño correctamente
+                    CharacterStats playerstats = currentRider.GetComponent<CharacterStats>();
+                    if (playerstats != null)
+                    {
+                        playerstats.TakeDamage(Damage);
+                    }
                 }
 
                 return;
