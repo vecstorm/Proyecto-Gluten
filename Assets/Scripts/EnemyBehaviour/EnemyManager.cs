@@ -9,41 +9,60 @@ public static class EnemyManager
 
     private static Dictionary<int, List<EnemyData>> registeredEnemies = new Dictionary<int, List<EnemyData>>();
 
+    private static Dictionary<int, List<EnemyData>> registeredBosses = new Dictionary<int, List<EnemyData>>();
+
     public static List<EnemyAI> EnemiesOnMap => enemiesOnMap;
 
     public static void RegisterEnemiesToScene()
     {
         List<EnemyData> enemyDataList = new List<EnemyData>();
+        List<EnemyData> bossDataList = new List<EnemyData>();
+
+        int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
 
         foreach (EnemyAI enemy in enemiesOnMap)
         {
+            if (enemy is BossAI)
+            {
+                bossDataList.Add(new EnemyData(enemy.gameObject.name, enemy.IsDead()));
+                continue;
+            }
+
             enemyDataList.Add(new EnemyData(enemy.gameObject.name, enemy.IsDead()));
-            Debug.Log("Se ha registrado enemigo con nombre " + enemy.gameObject.name + " en la escena con index " + SceneManager.GetActiveScene().buildIndex);
+            Debug.Log("Se ha registrado enemigo con nombre " + enemy.gameObject.name + " en la escena con index " + currentSceneIndex);
         }
 
-        if (!registeredEnemies.ContainsKey(SceneManager.GetActiveScene().buildIndex))
+        AddToDictionary(registeredEnemies, currentSceneIndex, enemyDataList);
+        AddToDictionary(registeredBosses, currentSceneIndex, bossDataList);
+
+        enemiesOnMap.Clear();
+    }
+
+    private static void AddToDictionary(Dictionary<int, List<EnemyData>> dictionary, int sceneIndex, List<EnemyData> enemyDataList)
+    {
+        if (!dictionary.ContainsKey(sceneIndex))
         {
-            registeredEnemies.Add(SceneManager.GetActiveScene().buildIndex, enemyDataList);
+            dictionary.Add(sceneIndex, enemyDataList);
         }
         else
         {
-            registeredEnemies[SceneManager.GetActiveScene().buildIndex] = enemyDataList;
+            dictionary[sceneIndex] = enemyDataList;
         }
-
-        enemiesOnMap.Clear();
     }
 
     public static void LoadEnemies()
     {
         int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
 
-        Debug.Log("ENEMY MANAGER: Se ha iniciado la funcion Load Enemies");
+        DumpEnemyData(registeredEnemies, currentSceneIndex);
+        DumpEnemyData(registeredBosses, currentSceneIndex);
+    }
 
-        if (!registeredEnemies.ContainsKey(currentSceneIndex)) return;
+    private static void DumpEnemyData(Dictionary<int, List<EnemyData>> dictionary, int sceneIndex)
+    {
+        if (!dictionary.ContainsKey(sceneIndex)) return;
 
-        Debug.Log("ENEMY MANAGER: Registered enemies tiene el indice de la escena actual");
-
-        foreach (EnemyData enemyData in registeredEnemies[currentSceneIndex])
+        foreach (EnemyData enemyData in dictionary[sceneIndex])
         {
             GameObject enemyObject = GameObject.Find(enemyData.GetId());
 
@@ -51,7 +70,7 @@ public static class EnemyManager
             {
                 EnemyAI enemyAi = enemyObject.GetComponent<EnemyAI>();
 
-                Debug.Log("SE HA ENCONTRADO EL ENEMIGO REGISTRADO " + enemyData.GetId() + " EN LA ESCENA " + currentSceneIndex);
+                Debug.Log("SE HA ENCONTRADO EL ENEMIGO REGISTRADO " + enemyData.GetId() + " EN LA ESCENA " + sceneIndex);
 
                 if (enemyData.IsDead())
                 {
