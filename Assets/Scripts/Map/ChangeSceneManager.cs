@@ -172,7 +172,10 @@ public class ChangeSceneManager : MonoBehaviour
     {
         Debug.Log("Escena " + scene.name + " Cargada");
         Time.timeScale = 1f;
-        GameSave.LoadFromDisk();
+        if (!GameSave.isLoaded)
+        {
+            GameSave.LoadFromDisk();
+        }
 
         if (scene.name == menuSceneName)
         {

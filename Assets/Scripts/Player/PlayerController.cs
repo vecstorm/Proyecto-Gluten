@@ -1129,6 +1129,7 @@ public class PlayerController : MonoBehaviour
         AudioController.Instance.PlayPlayerStatus(PlayerStatusSFX.Respawn);
         Vector2 respawnPosition = GetComponent<RespawnPointScript>().respawnPointPlayer;
         respawnScene = GetComponent<RespawnPointScript>().respawnScene;
+        GameSave.LoadFromDisk();
         skillManager.LoadSkillsFromSave(GameSave.data);
 
         // Detenemos completamente la fisica
