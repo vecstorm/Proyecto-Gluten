@@ -70,4 +70,22 @@ public class KeyDoorManager : MonoBehaviour
             OnKeyChanged?.Invoke();
         }
     }
+
+    public void RestoreKeysFromSaveFile()
+    {
+        // Si tienes un método para leer el archivo de guardado en disco sin alterar
+        // el estado en memoria de otras cosas, úsalo aquí; de lo contrario, recarga desde disco.
+        GameSave.LoadFromDisk();
+
+        if (GameSave.data != null && GameSave.data.hasSave)
+        {
+            LoadKeysFromSave(GameSave.data);
+        }
+        else
+        {
+            keys.Clear();
+        }
+
+        OnKeyChanged?.Invoke();
+    }
 }

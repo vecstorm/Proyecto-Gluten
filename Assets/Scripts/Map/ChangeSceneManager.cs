@@ -51,6 +51,7 @@ public class ChangeSceneManager : MonoBehaviour
 
         if (fadeImage != null)
         {
+            fadeImage.gameObject.SetActive(true);
             fadeImage.DOKill();
             fadeImage.color = new Color(
                 fadeImage.color.r,
@@ -60,8 +61,11 @@ public class ChangeSceneManager : MonoBehaviour
             );
             fadeImage.raycastTarget = false;
         }
-        if(player  == null)
-        playerMovement = player.GetComponent<PlayerMovement>();
+
+        if (player != null)
+        {
+            playerMovement = player.GetComponent<PlayerMovement>();
+        }
 
     }
 
@@ -175,7 +179,10 @@ public class ChangeSceneManager : MonoBehaviour
     {
         Debug.Log("Escena " + scene.name + " Cargada");
         Time.timeScale = 1f;
-        GameSave.LoadFromDisk();
+        if (!GameSave.isLoaded)
+        {
+            GameSave.LoadFromDisk();
+        }
         EnemyManager.LoadEnemies();
 
         if (scene.name == menuSceneName)
@@ -273,6 +280,7 @@ public class ChangeSceneManager : MonoBehaviour
                 Debug.LogWarning($"[ChangeSceneManager] No se encontró el Player al cargar la escena {scene.name}.");
 
                 CameraTargetFinder camera = FindAnyObjectByType<CameraTargetFinder>();
+                CachePlayerComponents();
                 Instantiate(playerPrefab, GameSave.data.playerPosition, Quaternion.identity);
                 camera.FindPlayer();
             }
@@ -331,6 +339,11 @@ public class ChangeSceneManager : MonoBehaviour
                 1f
             );
         }
+    }
+
+    private void CachePlayerComponents()
+    {
+        playerMovement = player != null ? player.GetComponent<PlayerMovement>() : null;
     }
 
 }

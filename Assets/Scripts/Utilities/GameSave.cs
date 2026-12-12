@@ -129,8 +129,9 @@ public static class GameSave
 
     public static void MarkUnlocked(string id)
     {
-        if (string.IsNullOrEmpty(id))
-            return;
+        if (!string.IsNullOrEmpty(id) && !data.unlockedIds.Contains(id))
+            if (string.IsNullOrEmpty(id))
+                return;
 
         if (data == null)
             data = new SaveData();

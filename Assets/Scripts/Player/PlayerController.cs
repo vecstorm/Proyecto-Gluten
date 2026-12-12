@@ -1131,6 +1131,11 @@ public class PlayerController : MonoBehaviour
         respawnScene = GetComponent<RespawnPointScript>().respawnScene;
         GameSave.LoadFromDisk();
         skillManager.LoadSkillsFromSave(GameSave.data);
+        KeyDoorManager keyManager = GetComponent<KeyDoorManager>();
+        if (keyManager != null)
+        {
+            keyManager.RestoreKeysFromSaveFile();
+        }
 
         // Detenemos completamente la fisica
         if (rb != null)
