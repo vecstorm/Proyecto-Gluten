@@ -11,7 +11,11 @@ public static class EnemyManager
 
     private static Dictionary<int, List<EnemyData>> registeredBosses = new Dictionary<int, List<EnemyData>>();
 
+    public static Dictionary<int, List<EnemyData>> RegisteredBosses => registeredBosses;
+
     public static List<EnemyAI> EnemiesOnMap => enemiesOnMap;
+
+    private static bool alreadyLoadedBosses = false;
 
     public static void RegisterEnemiesToScene()
     {
@@ -40,6 +44,8 @@ public static class EnemyManager
 
     private static void AddToDictionary(Dictionary<int, List<EnemyData>> dictionary, int sceneIndex, List<EnemyData> enemyDataList)
     {
+        if (enemyDataList.Count <= 0) return;
+
         if (!dictionary.ContainsKey(sceneIndex))
         {
             dictionary.Add(sceneIndex, enemyDataList);
@@ -104,5 +110,13 @@ public static class EnemyManager
 
             enemy.ResetEnemy();
         }
+    }
+
+    public static void LoadRegisteredBosses(Dictionary<int, List<EnemyData>> newRegisteredBosses)
+    {
+        if (alreadyLoadedBosses) return;
+
+        alreadyLoadedBosses = true;
+        registeredBosses = newRegisteredBosses;
     }
 }

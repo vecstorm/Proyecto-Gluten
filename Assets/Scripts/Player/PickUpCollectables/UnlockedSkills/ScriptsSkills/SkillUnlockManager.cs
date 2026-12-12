@@ -7,9 +7,14 @@ public class SkillUnlockManager : MonoBehaviour
     public HashSet<string> unlockSkills = new HashSet<string>();
 
     [SerializeField] public SkillData[] allSkills;
+    [SerializeField] private bool loadFromSave = true;
+
+    public bool LoadFromSave => loadFromSave;
 
     private void Start()
     {
+        if (!loadFromSave) return;
+
         Debug.Log($"[SkillUnlockManager] Start en '{gameObject.name}', active={gameObject.activeInHierarchy}, GameSave.data null={GameSave.data == null}, hasSave={GameSave.data?.hasSave}");
 
         if (!GameSave.isLoaded)
@@ -98,6 +103,8 @@ public class SkillUnlockManager : MonoBehaviour
 
     public void LoadSkillsFromSave(SaveData data)
     {
+        if (!loadFromSave) return;
+
         unlockSkills.Clear();
         Debug.Log(data);
         if (data == null || data.unlockedSkillIds == null) return;
@@ -115,6 +122,8 @@ public class SkillUnlockManager : MonoBehaviour
 
     public void ReloadFromCurrentSave()
     {
+        if (!loadFromSave) return;
+
         if (GameSave.data != null && GameSave.data.hasSave)
         {
             LoadSkillsFromSave(GameSave.data);

@@ -12,6 +12,7 @@ public class CheckpointInteract : MonoBehaviour
     private bool jugadorEnRango = false;
     private bool playerAlreadyInteracted = false;
     [SerializeField] private string saveSceneName="Tutorial2";
+    [SerializeField] private bool canSave = true;
 
 
     private void Start()
@@ -42,25 +43,36 @@ public class CheckpointInteract : MonoBehaviour
 
                 ParticleManager.SpawnParticles("HealingEffect", player.transform.position, Quaternion.identity);
 
-                stats.SaveStats(); // Guarda el estado del jugador
-                
+                if (canSave)
+                {
+                    stats.SaveStats(); // Guarda el estado del jugador
+                }
+                                
                 if (respawn != null)
                 {
                     respawn.respawnPointPlayer = transform.position; // Actualiza el punto de respawn
-                    GameSave.data.playerPosition = transform.position; // Guarda el punto de respawn en GameSave
+
+                    if (canSave)
+                    {
+                        GameSave.data.playerPosition = transform.position; // Guarda el punto de respawn en GameSave
+                    }
                 }
                 if (keyDoorManager != null)
                 {
                     keyDoorManager.DumpKeysToSave(GameSave.data); // Guarda las llaves en GameSave
                 }
-                SkillUnlockManager skillManager = FindFirstObjectByType<SkillUnlockManager>();
 
-                if (skillManager != null)
+                if (canSave)
                 {
-                    skillManager.DumpSkillsToSave(GameSave.data);
-                }
+                    SkillUnlockManager skillManager = FindFirstObjectByType<SkillUnlockManager>();
 
-                GameSave.Save();
+                    if (skillManager != null)
+                    {
+                        skillManager.DumpSkillsToSave(GameSave.data);
+                    }
+
+                    GameSave.Save();
+                }
             }
 
             EnemyManager.ResetEnemies();

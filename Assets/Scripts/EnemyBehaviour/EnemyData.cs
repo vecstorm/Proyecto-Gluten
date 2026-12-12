@@ -1,9 +1,10 @@
 using UnityEngine;
 
+[System.Serializable]
 public class EnemyData
 {
-    private string id = "";
-    private bool isDead;
+    [SerializeField] private string id = "";
+    [SerializeField] private bool isDead;
 
     public EnemyData(string id, bool isDead)
     {

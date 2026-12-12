@@ -3348,6 +3348,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: PuntoMejora
       objectReference: {fileID: 0}
+    - target: {fileID: 1799511790910054465, guid: 8587f0db2aef24d47956b9fbe1af56c4, type: 3}
+      propertyPath: canSave
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2240046711651553405, guid: 8587f0db2aef24d47956b9fbe1af56c4, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2542858497437932823, guid: 8587f0db2aef24d47956b9fbe1af56c4, type: 3}
       propertyPath: playerInputs
       value: 
@@ -6317,17 +6325,6 @@ Transform:
   - {fileID: 369673789}
   m_Father: {fileID: 1274483825}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &603519867 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4141451102031638720, guid: ff26614c56aa32f4aa6249deac721323, type: 3}
-  m_PrefabInstance: {fileID: 5690040569214603309}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de3477631de0c884d9db5372b62af1f6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SkillUnlockManager
 --- !u!4 &609155691 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8683052175985041780, guid: a7875da0a88492343be38690f277047a, type: 3}
@@ -14931,6 +14928,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 901047872336584791, guid: 7bee0321503cc9647a36e1374d1c6c42, type: 3}
+      propertyPath: loadFromSave
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1755780057282232126, guid: 7bee0321503cc9647a36e1374d1c6c42, type: 3}
       propertyPath: m_Name
       value: Player
@@ -14982,11 +14983,11 @@ PrefabInstance:
     - target: {fileID: 5105141283687664930, guid: 7bee0321503cc9647a36e1374d1c6c42, type: 3}
       propertyPath: skillManager
       value: 
-      objectReference: {fileID: 603519867}
+      objectReference: {fileID: 1775233472}
     - target: {fileID: 6413751089638512161, guid: 7bee0321503cc9647a36e1374d1c6c42, type: 3}
       propertyPath: skillManager
       value: 
-      objectReference: {fileID: 603519867}
+      objectReference: {fileID: 0}
     - target: {fileID: 7186232237503182800, guid: 7bee0321503cc9647a36e1374d1c6c42, type: 3}
       propertyPath: m_fontAsset
       value: 
@@ -18749,6 +18750,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1758026494}
   m_CullTransparentMesh: 1
+--- !u!114 &1775233472 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 901047872336584791, guid: 7bee0321503cc9647a36e1374d1c6c42, type: 3}
+  m_PrefabInstance: {fileID: 1430383869}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de3477631de0c884d9db5372b62af1f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SkillUnlockManager
 --- !u!1001 &1786529770
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24013,63 +24025,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 154c5d7881d42c84eb0394b48856f55a, type: 3}
---- !u!1001 &5690040569214603309
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 72479666597007274, guid: ff26614c56aa32f4aa6249deac721323, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 72479666597007274, guid: ff26614c56aa32f4aa6249deac721323, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 72479666597007274, guid: ff26614c56aa32f4aa6249deac721323, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 72479666597007274, guid: ff26614c56aa32f4aa6249deac721323, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 72479666597007274, guid: ff26614c56aa32f4aa6249deac721323, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 72479666597007274, guid: ff26614c56aa32f4aa6249deac721323, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 72479666597007274, guid: ff26614c56aa32f4aa6249deac721323, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 72479666597007274, guid: ff26614c56aa32f4aa6249deac721323, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 72479666597007274, guid: ff26614c56aa32f4aa6249deac721323, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 72479666597007274, guid: ff26614c56aa32f4aa6249deac721323, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7104140170339696127, guid: ff26614c56aa32f4aa6249deac721323, type: 3}
-      propertyPath: m_Name
-      value: SkillManager
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: ff26614c56aa32f4aa6249deac721323, type: 3}
 --- !u!1001 &6906653140390486022
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24209,7 +24164,6 @@ SceneRoots:
   - {fileID: 1274483825}
   - {fileID: 754925159}
   - {fileID: 1430383869}
-  - {fileID: 5690040569214603309}
   - {fileID: 5314050369187704462}
   - {fileID: 984090512}
   - {fileID: 573287986}
