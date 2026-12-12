@@ -30,7 +30,7 @@ public class HealthUpgradeMenu : MonoBehaviour
 
 	[SerializeField] private TextMeshProUGUI numberOfUpgradesText;
 
-	private void Awake()
+	private void Start()
 	{
 		if (healthContainer == null)
 			healthContainer = transform.Find("HealthText/HealthContainer");

@@ -8,11 +8,13 @@ public static class InteractablesManager
 
     public static List<string> DoorList => doorList;
 
-    private static List<PickUpMejora> upgradesList = new List<PickUpMejora>();
+    private static List<int> upgradesList = new List<int>();
+
+    public static List<int> UpgradesList => upgradesList;
 
     private static List<int> keysList = new List<int>();
 
-    private static bool alreadyLoadedDoors = false;
+    private static bool alreadyLoaded = false;
 
     public static void RegisterDoor(OpenDoorManager newDoor)
     {
@@ -22,7 +24,7 @@ public static class InteractablesManager
 
     public static void RegisterUpgrade(PickUpMejora newUpgrade)
     {
-        upgradesList.Add(newUpgrade);
+        upgradesList.Add(newUpgrade.Id);
     }
 
     public static void RegisterKey(KeyPickUp newKey)
@@ -56,12 +58,26 @@ public static class InteractablesManager
         return false;
     }
 
-    public static void LoadRegisteredDoors(List<string> registeredDoors)
+    public static bool CheckIfUpgradeRegistered(PickUpMejora upgradeCheck)
     {
-        if (alreadyLoadedDoors) return;
-        alreadyLoadedDoors = true;
+        foreach (int upgrade in upgradesList)
+        {
+            if (upgrade == upgradeCheck.Id)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public static void LoadRegisteredInteractables(List<string> registeredDoors, List<int> registeredUpgrades)
+    {
+        if (alreadyLoaded) return;
+        alreadyLoaded = true;
 
         doorList = registeredDoors;
+        upgradesList = registeredUpgrades;
     }
 
     public static void ClearAllRegisters()

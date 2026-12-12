@@ -24,6 +24,7 @@ public class SaveData
     public List<int> keyIds = new List<int>();
     public List<string> unlockedIds = new List<string>();
     public List<string> unlockedSkillIds = new List<string>();
+    public List<int> upgradesIds = new List<int>();
 
     public List<EnemyDictionarySaveData> bossesData = new List<EnemyDictionarySaveData>();
 }
@@ -80,6 +81,7 @@ public static class GameSave
         }
 
         data.unlockedIds = InteractablesManager.DoorList;
+        data.upgradesIds = InteractablesManager.UpgradesList;
 
         data.bossesData = newBossesData;
 
@@ -127,7 +129,7 @@ public static class GameSave
         }
 
         EnemyManager.LoadRegisteredBosses(loadedBossesData);
-        InteractablesManager.LoadRegisteredDoors(data.unlockedIds);
+        InteractablesManager.LoadRegisteredInteractables(data.unlockedIds, data.upgradesIds);
     }
 
     public static void MarkUnlocked(string id)
