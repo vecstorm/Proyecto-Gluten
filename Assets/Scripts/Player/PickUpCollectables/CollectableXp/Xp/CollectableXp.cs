@@ -17,7 +17,7 @@ public class CollectableXp : MonoBehaviour
             {
                 player.AddXp(xpValue);
                 AudioController.Instance.PlayPlayerInteraction(PlayerInteractionSFX.CollectExperience);
-                ParticleManager.SpawnParticles("PickObject", transform.position, Quaternion.identity);
+                ParticleManager.SpawnParticles("PickXp", transform.position, Quaternion.identity);
                 Destroy(gameObject);
             }
         }
