@@ -18,6 +18,7 @@ public static class EnemyManager
         foreach (EnemyAI enemy in enemiesOnMap)
         {
             enemyDataList.Add(new EnemyData(enemy.gameObject.name, enemy.IsDead()));
+            Debug.Log("Se ha registrado enemigo con nombre " + enemy.gameObject.name + " en la escena con index " + SceneManager.GetActiveScene().buildIndex);
         }
 
         if (!registeredEnemies.ContainsKey(SceneManager.GetActiveScene().buildIndex))
@@ -36,7 +37,11 @@ public static class EnemyManager
     {
         int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
 
+        Debug.Log("ENEMY MANAGER: Se ha iniciado la funcion Load Enemies");
+
         if (!registeredEnemies.ContainsKey(currentSceneIndex)) return;
+
+        Debug.Log("ENEMY MANAGER: Registered enemies tiene el indice de la escena actual");
 
         foreach (EnemyData enemyData in registeredEnemies[currentSceneIndex])
         {
@@ -46,7 +51,7 @@ public static class EnemyManager
             {
                 EnemyAI enemyAi = enemyObject.GetComponent<EnemyAI>();
 
-                Debug.Log("SE HA ENCONTRADO EL ENEMIGO REGISTRADO " + enemyData.GetId());
+                Debug.Log("SE HA ENCONTRADO EL ENEMIGO REGISTRADO " + enemyData.GetId() + " EN LA ESCENA " + currentSceneIndex);
 
                 if (enemyData.IsDead())
                 {

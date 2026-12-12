@@ -62,9 +62,9 @@ public class CheckpointInteract : MonoBehaviour
 
                 GameSave.Save();
             }
-        }
 
-        EnemyManager.ResetEnemies();
+            EnemyManager.ResetEnemies();
+        }
 
         Debug.Log("Checkpoint activado en: " + transform.position);
     }

@@ -75,6 +75,7 @@ public class ChangeSceneManager : MonoBehaviour
     {
         if (player != null && playerStopped)
         {
+            if (playerMovement == null) return;
             playerMovement.StopMovement();
         }
     }
@@ -175,6 +176,7 @@ public class ChangeSceneManager : MonoBehaviour
         Debug.Log("Escena " + scene.name + " Cargada");
         Time.timeScale = 1f;
         GameSave.LoadFromDisk();
+        EnemyManager.LoadEnemies();
 
         if (scene.name == menuSceneName)
         {
