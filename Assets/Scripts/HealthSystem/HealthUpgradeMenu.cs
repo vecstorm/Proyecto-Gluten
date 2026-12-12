@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections.Generic;
@@ -11,57 +10,82 @@ public class HealthUpgradeMenu : MonoBehaviour
     [SerializeField] private Transform attackContainer;
 
     [Header("Prefabs")]
-	[SerializeField] private Image healthPointPrefab;
-	[SerializeField] private Image attackPointPrefab;
-	[SerializeField] private Button lockedPointPrefab;
-	[SerializeField] private Button upgradeButtonPrefab;
+    [SerializeField] private Image healthPointPrefab;
+    [SerializeField] private Image attackPointPrefab;
+    [SerializeField] private Button lockedPointPrefab;
+    [SerializeField] private Button upgradeButtonPrefab;
 
-	private Button healthUpgradeButton;
-	private Button attackUpgradeButton;
+    private Button healthUpgradeButton;
+    private Button attackUpgradeButton;
 
-	[SerializeField] private PlayerCombat playerCombat;
+    [SerializeField] private PlayerCombat playerCombat;
     [SerializeField] private CharacterStats characterStats;
 
-	[SerializeField] private int initialHealthUpgradeCost = 30;
-	[SerializeField] private int healthUpgradeCostIncrease = 20;
+    [SerializeField] private int initialHealthUpgradeCost = 30;
+    [SerializeField] private int healthUpgradeCostIncrease = 20;
 
-	[SerializeField] private int initialAttackUpgradeCost = 30;
-	[SerializeField] private int attackUpgradeCostIncrease = 20;
+    [SerializeField] private int initialAttackUpgradeCost = 30;
+    [SerializeField] private int attackUpgradeCostIncrease = 20;
 
-	[SerializeField] private TextMeshProUGUI numberOfUpgradesText;
+    [SerializeField] private TextMeshProUGUI numberOfUpgradesText;
 
-	private void Awake()
-	{
-		if (healthContainer == null)
-			healthContainer = transform.Find("HealthText/HealthContainer");
+    private void Awake()
+    {
+        EnsureReferences();
+    }
 
-		if (attackContainer == null)
-			attackContainer = transform.Find("AttackText/AttackContainer");
+    private void EnsureReferences()
+    {
+        if (healthContainer == null)
+        {
+            Transform t = transform.Find("HealthText/HealthContainer");
+            if (t != null)
+                healthContainer = t;
+        }
 
-		if (numberOfUpgradesText == null)
-			numberOfUpgradesText = transform.Find("UpgradesImage/UpgradesText").GetComponent<TextMeshProUGUI>();
+        if (attackContainer == null)
+        {
+            Transform t = transform.Find("AttackText/AttackContainer");
+            if (t != null)
+                attackContainer = t;
+        }
 
-		if (playerCombat == null)
-			playerCombat = FindFirstObjectByType<PlayerCombat>();
+        if (numberOfUpgradesText == null)
+        {
+            Transform t = transform.Find("UpgradesImage/UpgradesText");
+            if (t != null)
+                numberOfUpgradesText = t.GetComponent<TextMeshProUGUI>();
+        }
 
-		if (characterStats == null)
-			characterStats = FindFirstObjectByType<CharacterStats>();
+        if (playerCombat == null)
+            playerCombat = FindFirstObjectByType<PlayerCombat>();
 
-		if (healthPointPrefab == null)
-			healthPointPrefab = Resources.Load<Image>("UpgradePrefabs/RanuraUpgradeVida");
+        if (characterStats == null)
+            characterStats = FindFirstObjectByType<CharacterStats>();
 
-		if (attackPointPrefab == null)
-			attackPointPrefab = Resources.Load<Image>("UpgradePrefabs/RanuraUpgradeDaño");
+        if (healthPointPrefab == null)
+            healthPointPrefab = Resources.Load<Image>("UpgradePrefabs/RanuraUpgradeVida");
 
-		if (lockedPointPrefab == null)
-			lockedPointPrefab = Resources.Load<Button>("UpgradePrefabs/RanuraUpgradeLocked");
+        if (attackPointPrefab == null)
+            attackPointPrefab = Resources.Load<Image>("UpgradePrefabs/RanuraUpgradeDaño");
 
-		if (upgradeButtonPrefab == null)
-			upgradeButtonPrefab = Resources.Load<Button>("UpgradePrefabs/UpgradeButton");
-	}
+        if (lockedPointPrefab == null)
+            lockedPointPrefab = Resources.Load<Button>("UpgradePrefabs/RanuraUpgradeLocked");
+
+        if (upgradeButtonPrefab == null)
+            upgradeButtonPrefab = Resources.Load<Button>("UpgradePrefabs/UpgradeButton");
+    }
 
     public void Initialize(float maxHealth)
     {
+        EnsureReferences();
+
+        if (healthContainer == null || attackContainer == null || characterStats == null || playerCombat == null)
+        {
+            Debug.LogWarning("[HealthUpgradeMenu] Faltan referencias clave para inicializar el menú.", this);
+            return;
+        }
+
         // Limpiar imágenes anteriores.
         foreach (Transform child in healthContainer)
         {
@@ -93,6 +117,9 @@ public class HealthUpgradeMenu : MonoBehaviour
     /// </summary>
     private void GenerateLockedPoints()
     {
+        if (characterStats == null)
+            return;
+
         for (int i = 0; i < characterStats.PendingHealthUpgrades; i++)
         {
             CreateLockedHealthPoint(i);
@@ -105,13 +132,13 @@ public class HealthUpgradeMenu : MonoBehaviour
     }
 
     /// <summary>
-    /// Crea una ranura bloqueada de vida.
-    /// </summary>
-    /// <summary>
     /// Crea una ranura bloqueada de vida y muestra su coste.
     /// </summary>
     private void CreateLockedHealthPoint(int index)
     {
+        if (lockedPointPrefab == null || healthContainer == null || characterStats == null)
+            return;
+
         Button lockedPoint = Instantiate(
             lockedPointPrefab, healthContainer, false);
 
@@ -120,10 +147,13 @@ public class HealthUpgradeMenu : MonoBehaviour
             healthUpgradeCostIncrease
         ) + index * healthUpgradeCostIncrease;
 
-        TextMeshProUGUI costText = lockedPoint.transform
-            .Find("XPImage/XPText").GetComponent<TextMeshProUGUI>();
-
-        costText.text = cost.ToString();
+        Transform xpText = lockedPoint.transform.Find("XPImage/XPText");
+        if (xpText != null)
+        {
+            TextMeshProUGUI costText = xpText.GetComponent<TextMeshProUGUI>();
+            if (costText != null)
+                costText.text = cost.ToString();
+        }
 
         lockedPoint.onClick.AddListener(UpgradeHealth);
 
@@ -135,13 +165,13 @@ public class HealthUpgradeMenu : MonoBehaviour
     }
 
     /// <summary>
-    /// Crea una ranura bloqueada de ataque.
-    /// </summary>
-    /// <summary>
     /// Crea una ranura bloqueada de ataque y muestra su coste.
     /// </summary>
     private void CreateLockedAttackPoint(int index)
     {
+        if (lockedPointPrefab == null || attackContainer == null || characterStats == null)
+            return;
+
         Button lockedPoint = Instantiate(
             lockedPointPrefab, attackContainer, false);
 
@@ -150,10 +180,13 @@ public class HealthUpgradeMenu : MonoBehaviour
             attackUpgradeCostIncrease
         ) + index * attackUpgradeCostIncrease;
 
-        TextMeshProUGUI costText = lockedPoint.transform
-            .Find("XPImage/XPText").GetComponent<TextMeshProUGUI>();
-
-        costText.text = cost.ToString();
+        Transform xpText = lockedPoint.transform.Find("XPImage/XPText");
+        if (xpText != null)
+        {
+            TextMeshProUGUI costText = xpText.GetComponent<TextMeshProUGUI>();
+            if (costText != null)
+                costText.text = cost.ToString();
+        }
 
         lockedPoint.onClick.AddListener(UpgradeAttack);
 
@@ -169,6 +202,9 @@ public class HealthUpgradeMenu : MonoBehaviour
     /// </summary>
     public void UnlockHealthUpgrade()
     {
+        if (characterStats == null)
+            return;
+
         if (!characterStats.ReserveHealthUpgrade())
             return;
 
@@ -183,6 +219,9 @@ public class HealthUpgradeMenu : MonoBehaviour
     /// </summary>
     public void UnlockAttackUpgrade()
     {
+        if (characterStats == null)
+            return;
+
         if (!characterStats.ReserveAttackUpgrade())
             return;
 
@@ -193,44 +232,56 @@ public class HealthUpgradeMenu : MonoBehaviour
     }
 
     private void GenerateHealthPoints(float maxHealth)
-	{
-		int amount = Mathf.CeilToInt(maxHealth);
+    {
+        if (healthPointPrefab == null || healthContainer == null)
+            return;
 
-		for (int i = 0; i < amount; i++)
-		{
-			Instantiate(healthPointPrefab, healthContainer, false);
-		}
-	}
+        int amount = Mathf.CeilToInt(maxHealth);
 
-	private void GenerateAttackPoints(float attackDamage)
-	{
-		int amount = Mathf.CeilToInt(attackDamage);
+        for (int i = 0; i < amount; i++)
+        {
+            Instantiate(healthPointPrefab, healthContainer, false);
+        }
+    }
 
-		for (int i = 0; i < amount; i++)
-		{
-			Instantiate(attackPointPrefab, attackContainer, false);
-		}
-	}
+    private void GenerateAttackPoints(float attackDamage)
+    {
+        if (attackPointPrefab == null || attackContainer == null)
+            return;
 
-	private void RefreshUpgradeButtons()
-	{
-		bool hasTokens = characterStats.HealthUpgradeTokens > 0;
+        int amount = Mathf.CeilToInt(attackDamage);
 
-		numberOfUpgradesText.text = characterStats.HealthUpgradeTokens.ToString();
+        for (int i = 0; i < amount; i++)
+        {
+            Instantiate(attackPointPrefab, attackContainer, false);
+        }
+    }
+
+    private void RefreshUpgradeButtons()
+    {
+        if (characterStats == null)
+            return;
+
+        bool hasTokens = characterStats.HealthUpgradeTokens > 0;
+
+        if (numberOfUpgradesText != null)
+            numberOfUpgradesText.text = characterStats.HealthUpgradeTokens.ToString();
 
         if (healthUpgradeButton != null)
-			healthUpgradeButton.gameObject.SetActive(hasTokens);
+            healthUpgradeButton.gameObject.SetActive(hasTokens);
 
-		if (attackUpgradeButton != null)
-			attackUpgradeButton.gameObject.SetActive(hasTokens);
-	}
-
+        if (attackUpgradeButton != null)
+            attackUpgradeButton.gameObject.SetActive(hasTokens);
+    }
 
     /// <summary>
     /// Compra una mejora de vida pendiente consumiendo experiencia.
     /// </summary>
     public void UpgradeHealth()
     {
+        if (characterStats == null)
+            return;
+
         if (characterStats.PendingHealthUpgrades <= 0)
             return;
 
@@ -253,8 +304,11 @@ public class HealthUpgradeMenu : MonoBehaviour
 
         characterStats.FullHeal();
 
-        AudioController.Instance.PlayPlayerInteraction(
-            PlayerInteractionSFX.UpgradePoints);
+        if (AudioController.Instance != null)
+        {
+            AudioController.Instance.PlayPlayerInteraction(
+                PlayerInteractionSFX.UpgradePoints);
+        }
     }
 
     /// <summary>
@@ -262,6 +316,9 @@ public class HealthUpgradeMenu : MonoBehaviour
     /// </summary>
     public void UpgradeAttack()
     {
+        if (characterStats == null || playerCombat == null)
+            return;
+
         if (characterStats.PendingAttackUpgrades <= 0)
             return;
 
@@ -283,8 +340,11 @@ public class HealthUpgradeMenu : MonoBehaviour
 
         Initialize(characterStats.MaxHealth);
 
-        AudioController.Instance.PlayPlayerInteraction(
-            PlayerInteractionSFX.UpgradePoints);
+        if (AudioController.Instance != null)
+        {
+            AudioController.Instance.PlayPlayerInteraction(
+                PlayerInteractionSFX.UpgradePoints);
+        }
     }
 
     private void CreateUpgradeButtons()
@@ -292,16 +352,24 @@ public class HealthUpgradeMenu : MonoBehaviour
         healthUpgradeButton = null;
         attackUpgradeButton = null;
 
+        if (characterStats == null || upgradeButtonPrefab == null)
+            return;
+
         if (characterStats.HealthUpgradeTokens <= 0)
             return;
 
-        healthUpgradeButton = Instantiate(
-            upgradeButtonPrefab, healthContainer, false);
+        if (healthContainer != null)
+        {
+            healthUpgradeButton = Instantiate(
+                upgradeButtonPrefab, healthContainer, false);
+            healthUpgradeButton.onClick.AddListener(UnlockHealthUpgrade);
+        }
 
-        attackUpgradeButton = Instantiate(
-            upgradeButtonPrefab, attackContainer, false);
-
-        healthUpgradeButton.onClick.AddListener(UnlockHealthUpgrade);
-        attackUpgradeButton.onClick.AddListener(UnlockAttackUpgrade);
+        if (attackContainer != null)
+        {
+            attackUpgradeButton = Instantiate(
+                upgradeButtonPrefab, attackContainer, false);
+            attackUpgradeButton.onClick.AddListener(UnlockAttackUpgrade);
+        }
     }
 }
