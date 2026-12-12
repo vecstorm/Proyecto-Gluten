@@ -1,4 +1,3 @@
-
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -31,6 +30,9 @@ public class PlayerProjectile : MonoBehaviour
     [Tooltip("Capas que detienen el proyectil, como paredes y obstáculos")]
     [SerializeField] private LayerMask obstacleLayers;
 
+    [Header("Impact Projectil")]
+    [SerializeField] private float impactDuration = 0.4f;
+
     #endregion
 
     #region State
@@ -54,6 +56,16 @@ public class PlayerProjectile : MonoBehaviour
     /// Evita que un mismo objetivo reciba daño varias veces.
     /// </summary>
     private readonly HashSet<IDamageable> hitTargets = new HashSet<IDamageable>();
+
+    /// <summary>
+    /// Cuando el projectil impacte
+    /// </summary>
+    private bool isImpactPlaying;
+
+    /// <summary>
+    /// La animación del projectil
+    /// </summary>
+    private Animator animator;
 
     #endregion
 
@@ -81,7 +93,14 @@ public class PlayerProjectile : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (isImpactPlaying) return;
         MoveProjectile();
+    }
+
+    private void Awake()
+    {
+        if (animator == null)
+            animator = GetComponent<Animator>();
     }
 
     #endregion
@@ -131,7 +150,7 @@ public class PlayerProjectile : MonoBehaviour
         if (obstacleHit.collider != null)
         {
             transform.position = currentPosition + direction * obstacleHit.distance;
-            Destroy(gameObject);
+            PlayImpact();
             return;
         }
 
@@ -142,6 +161,26 @@ public class PlayerProjectile : MonoBehaviour
 
         if (distanceTravelled >= maxDistance)
             Destroy(gameObject);
+    }
+
+    #endregion
+
+    #region Impact
+
+    // Detiene el proyectil, reproduce la animación de impacto y lo destruye al terminar
+    private void PlayImpact()
+    {
+        isImpactPlaying = true;
+
+        if (animator != null)
+        {
+            animator.SetTrigger("Impact");
+            Destroy(gameObject, impactDuration);
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
     }
 
     #endregion
