@@ -59,9 +59,9 @@ public static class EnemyManager
 
     public static void ResetEnemies()
     {
-        Debug.Log($"Entered in ResetEnemies: {enemiesOnMap.Count} enemies on map.");
+        registeredEnemies.Clear();
 
-        //enemiesOnMap.RemoveAll(enemy => enemy == null);
+        Debug.Log($"Entered in ResetEnemies: {enemiesOnMap.Count} enemies on map.");
 
         int enemiesResetedCount = 0;
 

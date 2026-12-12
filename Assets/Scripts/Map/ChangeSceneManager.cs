@@ -73,7 +73,7 @@ public class ChangeSceneManager : MonoBehaviour
 
     private void Update()
     {
-        if (playerStopped)
+        if (player != null && playerStopped)
         {
             playerMovement.StopMovement();
         }
