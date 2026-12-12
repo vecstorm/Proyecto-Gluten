@@ -279,7 +279,7 @@ MonoBehaviour:
   speed: 3
   pointTag: PlatformPointMove
   tpPointTag: TpPlayer
-  Damage: 2
+  Damage: 0
 --- !u!1 &5668005383061119129
 GameObject:
   m_ObjectHideFlags: 0
@@ -456,6 +456,10 @@ PrefabInstance:
     - target: {fileID: 6680507930634603027, guid: 12d7e15e515215948bb19c984fff86e0, type: 3}
       propertyPath: m_Name
       value: H_1x3_Block (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7232703952138905548, guid: 12d7e15e515215948bb19c984fff86e0, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
