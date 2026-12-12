@@ -125,5 +125,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapManager
   MapCanva: {fileID: 1057524298079258563, guid: 817167def7bd8ac45b6d4041b06d57d1, type: 3}
-  MapViewport: {fileID: 0}
-  MapContent: {fileID: 0}
+  saveToDiskOnUnlock: 1
+  menuSceneName: SceneMenus
+  highlightCurrentZone: 1
+  highlightColor: {r: 1, g: 0.018452026, b: 0, a: 0.4}
+  highlightSpeed: 2
+  highlightAlphaMin: 0.2
+  highlightAlphaMax: 0.45
+  playerInputs: {fileID: 0}

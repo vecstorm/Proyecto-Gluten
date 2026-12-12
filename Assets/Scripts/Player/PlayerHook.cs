@@ -1,4 +1,3 @@
-
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -144,7 +143,7 @@ public class PlayerHook : MonoBehaviour
 
     #region Unity Callbacks
 
-    private void Awake()
+    private void Awake()    
     {
         hookOriginalParent = hookVisual.parent;
 

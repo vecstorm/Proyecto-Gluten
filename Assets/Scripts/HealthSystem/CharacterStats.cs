@@ -38,6 +38,7 @@ public class CharacterStats : MonoBehaviour, IDamageable, IStunnable
     public event Action<CombatDamage> OnDamageBlocked;
     public event Action OnStunApplied;
     public event Action OnParrySuccess;
+    public event Action OnUpgradeChanged;
 
     public float CurrentHealth => currentHealth;
     public float CurrentStamina => currentStamina;
@@ -176,7 +177,8 @@ public class CharacterStats : MonoBehaviour, IDamageable, IStunnable
     {
         healthUpgradeTokens++;
 
-	}
+        OnUpgradeChanged?.Invoke();
+    }
 
     public bool UseHealthUpgradeToken()
     {
@@ -184,7 +186,8 @@ public class CharacterStats : MonoBehaviour, IDamageable, IStunnable
             return false;
 
         healthUpgradeTokens--;
-        //IncreaseMaxHealth(1f);
+
+        OnUpgradeChanged?.Invoke();
 
         return true;
     }
