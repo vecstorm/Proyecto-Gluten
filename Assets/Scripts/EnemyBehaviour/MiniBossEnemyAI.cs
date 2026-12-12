@@ -101,6 +101,8 @@ public class MiniBossEnemyAI : BossAI
 
     private bool waitingToAct = false;
 
+    private bool alreadyChangedPhase = false;
+
     private float healthModule = 0;
     private float timer;
     private Vector3 originalScale;
@@ -656,6 +658,8 @@ public class MiniBossEnemyAI : BossAI
     {
         if (!HealthCheck()) return;
 
+        alreadyChangedPhase = true;
+
         StopAllCoroutines();
 
         alreadyAttacking = false;
@@ -672,16 +676,11 @@ public class MiniBossEnemyAI : BossAI
     // Devuelve la vida restante del enemigo
     private bool HealthCheck()
     {
+        if (alreadyChangedPhase) return false;
+
         float currenthealth = characterStats.CurrentHealth;
 
-        if (currenthealth == characterStats.MaxHealth || currenthealth == 0)
-        {
-            return false;
-        }
-
-        float healthRemaining = currenthealth % healthModule;
-
-        return Mathf.Abs(healthRemaining) < 0.01f;
+        return currenthealth <= healthToDivideDifficulty;
     }
 
     // Inicia el proceso de muerte del enemigo
@@ -765,6 +764,7 @@ public class MiniBossEnemyAI : BossAI
         multiAttackCount = 0;
         multiJumpCount = 0;
 
+        alreadyChangedPhase = false;
         alreadyAttacking = false;
         attackHitboxActive = false;
         alreadyHeavyAttacking = false;

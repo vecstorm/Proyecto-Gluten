@@ -14,6 +14,7 @@ public class MeleeEnemyAI : TroopAI
     [SerializeField] private float detectedAreaRadius = 10f;
     private bool detectedAreaActive = true;
     private VisionCone detection;
+    [SerializeField] private float patrolTime = 2f;
 
     [Header("Edge Detection:")]
     [SerializeField] private Transform edgeCheck;
@@ -45,6 +46,7 @@ public class MeleeEnemyAI : TroopAI
     private bool alreadyStopped = false; 
 
     private Vector3 lastTargetPos;
+    private Vector3 lastPosition;
 
     private Collider2D hitbox;
 
@@ -267,7 +269,32 @@ public class MeleeEnemyAI : TroopAI
             }
 
             localMovement = new Vector3(0, rb.linearVelocity.y, 0);
+
+            return;
         }
+
+        if (transform.position == lastPosition && !TargetDetectedOnArea(areaRadius))
+        {
+            if (!alreadyStopped)
+            {
+                timer = patrolTime;
+
+                alreadyStopped = true;
+                InvokeAnimationTrigger(ENEMY_STATE.IDLE);
+            }
+
+            timer -= Time.fixedDeltaTime;
+
+            if (timer <= 0f)
+            {
+                alreadyStopped = false;
+
+                Flip();
+                ToPatrol();
+            }
+        }
+
+        lastPosition = transform.position;
     }
 
     // Comportamiento en estado SEARCHING
@@ -335,12 +362,14 @@ public class MeleeEnemyAI : TroopAI
 
         if (targetDetected && !onAttackRange && !alreadyAttacking) 
         {
+            StopCoroutine(AttackProcess());
             ToChasing();
             return;
         }
 
         if (!targetDetected && !onAttackRange && !alreadyAttacking) 
         {
+            StopCoroutine(AttackProcess());
             ToSearching();
             return;
         } 
@@ -598,7 +627,7 @@ public class MeleeEnemyAI : TroopAI
                 return;
             }
 
-            if (Mathf.Abs(contact.normal.x) > 0.5f)
+            if (Mathf.Abs(contact.normal.x) > 0.5f && state != ENEMY_STATE.CHASING)
             {
                 Flip();
             }
@@ -632,6 +661,7 @@ public class MeleeEnemyAI : TroopAI
         ResetColor();
         localMovement = Vector3.zero;
         externalMovement = Vector3.zero;
+        lastPosition = Vector3.zero;
         isDead = false;
         hitbox.enabled = true;
         state = defaultState;
