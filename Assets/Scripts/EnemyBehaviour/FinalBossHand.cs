@@ -47,13 +47,18 @@ public class FinalBossHand : MonoBehaviour
 
     public Transform ProjectileSpawn => projectileSpawn;
 
-    private void Start()
+    private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
 
         spawnRotation = transform.rotation.eulerAngles;
 
         damageCollider = GetComponent<CapsuleCollider2D>();
+    }
+
+    private void Start()
+    {
+        
     }
 
     private void FixedUpdate()
@@ -105,6 +110,7 @@ public class FinalBossHand : MonoBehaviour
     // Logica de reseteo del brazo
     public void ResetHand()
     {
+        if (rb == null) return;
         rb.linearVelocity = Vector3.zero;
 
         ReturnToOrigin();

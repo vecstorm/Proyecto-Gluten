@@ -55,4 +55,6 @@ public abstract class BossAI : EnemyAI
     {
         return isDead;
     }
+
+    public abstract void Kill();
 }

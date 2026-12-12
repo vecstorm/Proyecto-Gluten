@@ -149,6 +149,9 @@ public class FinalBossEnemyAI : BossAI
 
         defaultState = state;
         currentArmourHealth = maxArmourHealth;
+
+        chestCollider = chest.GetComponent<Collider2D>();
+        chestRigidBody = chest.GetComponent<Rigidbody2D>();
     }
 
     private void OnEnable()
@@ -181,9 +184,6 @@ public class FinalBossEnemyAI : BossAI
         rightArm.SetSafeTime(armSafeTime);
 
         material = spriteRenderer.material;
-
-        chestCollider = chest.GetComponent<Collider2D>();
-        chestRigidBody = chest.GetComponent<Rigidbody2D>();
 
         secondaryMaterials.Add(leftArm.GetComponent<SpriteRenderer>().material);
         secondaryMaterials.Add(rightArm.GetComponent<SpriteRenderer>().material);
@@ -847,6 +847,8 @@ public class FinalBossEnemyAI : BossAI
     {
         currentArmourHealth -= (int)damage.Amount;
 
+        if (targetTransform == null) return;
+
         Vector3 damageDirection = ((Vector3)damage.HitPoint - targetTransform.position).normalized;
 
         ParticleManager.SpawnParticles("ArmourImpact", damage.HitPoint, new Vector3(damageDirection.x, 0, 0));
@@ -1045,6 +1047,37 @@ public class FinalBossEnemyAI : BossAI
                 Destroy(spawneables[i]);
             }
         }
+    }
+
+    public override void Kill()
+    {
+        InstantDeath();
+    }
+
+    private void InstantDeath()
+    {
+        ExitCombat();
+        isDead = true;
+
+        bossArea.DisableDoors();
+        hookPoints.SetActive(false);
+        head.SetActive(false);
+
+        rightArm.SetColliderActive(false);
+        leftArm.SetColliderActive(false);
+
+        leftArm.InvokeAnimation("Death");
+        leftArm.DisableHand(chest.transform.position, -1f);
+
+        rightArm.InvokeAnimation("Death");
+        rightArm.DisableHand(chest.transform.position, 1f);
+
+        chestRigidBody.bodyType = RigidbodyType2D.Dynamic;
+        chestCollider.enabled = true;
+
+        Instantiate(pilotPrefab, head.transform.position, Quaternion.identity);
+
+        DeathAnimation?.Invoke();
     }
 
     // Logica de reseteo del enemigo

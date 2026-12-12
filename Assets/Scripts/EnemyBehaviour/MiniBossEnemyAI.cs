@@ -742,6 +742,20 @@ public class MiniBossEnemyAI : BossAI
         FlashColor();
     }
 
+    public override void Kill()
+    {
+        InstantDeath();
+    }
+
+    private void InstantDeath()
+    {
+        ExitCombat();
+        isDead = true;
+        GetComponent<Collider2D>().enabled = false;
+        bossArea.DisableDoors();
+        DeathAnimation?.Invoke();
+    }
+
     // Logica de reseteo del enemigo
     public override void ResetEnemy()
     {

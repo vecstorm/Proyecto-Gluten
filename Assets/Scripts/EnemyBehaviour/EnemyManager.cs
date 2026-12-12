@@ -74,8 +74,16 @@ public static class EnemyManager
 
                 if (enemyData.IsDead())
                 {
-                    enemyObject.SetActive(false);
-                    enemyAi.SetIsDead(enemyData.IsDead());
+                    if (enemyAi is TroopAI)
+                    {
+                        enemyObject.SetActive(false);
+                        enemyAi.SetIsDead(enemyData.IsDead());
+                    }
+                    else if (enemyAi is BossAI)
+                    {
+                        BossAI bossAi = (BossAI)enemyAi;
+                        bossAi.Kill();
+                    }
                 }
             }
         }
