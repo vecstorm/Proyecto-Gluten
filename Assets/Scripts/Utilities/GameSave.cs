@@ -24,6 +24,8 @@ public class SaveData
     public List<int> keyIds = new List<int>();
     public List<string> unlockedIds = new List<string>();
     public List<string> unlockedSkillIds = new List<string>();
+
+    public List<EnemyDictionarySaveData> bossesData = new List<EnemyDictionarySaveData>();
 }
 
 public static class GameSave
@@ -70,6 +72,15 @@ public static class GameSave
             }
         }
 
+        List<EnemyDictionarySaveData> newBossesData = new List<EnemyDictionarySaveData>();
+
+        foreach (KeyValuePair<int, List<EnemyData>> value in EnemyManager.RegisteredBosses)
+        {
+            newBossesData.Add(new EnemyDictionarySaveData(value.Key, value.Value));
+        }
+
+        data.bossesData = newBossesData;
+
         File.WriteAllText(SavePath, JsonUtility.ToJson(data, true));
         Debug.Log("Partida guardada en: " + SavePath);
     }
@@ -105,6 +116,15 @@ public static class GameSave
         {
             MapManager.Instance.LoadMapFromSave(data);
         }
+
+        Dictionary<int, List<EnemyData>> loadedBossesData = new Dictionary<int, List<EnemyData>>();
+
+        foreach (EnemyDictionarySaveData enemyData in data.bossesData)
+        {
+            loadedBossesData.Add(enemyData.GetSceneId(), enemyData.GetEnemyData());
+        }
+
+        EnemyManager.LoadRegisteredBosses(loadedBossesData);
     }
 
     public static void MarkUnlocked(string id)

@@ -29,6 +29,8 @@ public class SkillPickup : MonoBehaviour
 
         Debug.Log($"SkillPickup Start ({gameObject.name}): skillName='{skillToUnlock.skillName}', skillId='{skillToUnlock.skillId}', enSave={alreadyUnlockedInSave}, enManager={alreadyUnlockedInManager}");
 
+        if (!manager.LoadFromSave) return;
+
         if (alreadyUnlockedInSave || alreadyUnlockedInManager)
         {
             Debug.Log("Habilidad ya desbloqueada, destruyendo pickup: " + skillToUnlock.skillName);
