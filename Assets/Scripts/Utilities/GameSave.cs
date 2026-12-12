@@ -79,6 +79,8 @@ public static class GameSave
             newBossesData.Add(new EnemyDictionarySaveData(value.Key, value.Value));
         }
 
+        data.unlockedIds = InteractablesManager.DoorList;
+
         data.bossesData = newBossesData;
 
         File.WriteAllText(SavePath, JsonUtility.ToJson(data, true));
@@ -125,12 +127,16 @@ public static class GameSave
         }
 
         EnemyManager.LoadRegisteredBosses(loadedBossesData);
+        InteractablesManager.LoadRegisteredDoors(data.unlockedIds);
     }
 
     public static void MarkUnlocked(string id)
     {
         if (!string.IsNullOrEmpty(id) && !data.unlockedIds.Contains(id))
+        {
             data.unlockedIds.Add(id);
+            Debug.Log("SE HA AÑADIDO LA PUERTA AL SAVE");
+        }
     }
 
     public static bool IsUnlocked(string id) => data != null && data.unlockedIds != null && data.unlockedIds.Contains(id);

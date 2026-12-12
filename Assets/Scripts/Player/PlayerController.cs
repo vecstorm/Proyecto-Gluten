@@ -1114,6 +1114,7 @@ public class PlayerController : MonoBehaviour
         if (currentState == PlayerState.Dead)
             return;
 
+        InteractablesManager.ClearAllRegisters();
         ChangeState(PlayerState.Dead);
     }
 

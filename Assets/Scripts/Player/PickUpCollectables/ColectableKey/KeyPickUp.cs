@@ -8,6 +8,11 @@ public class KeyPickUp : MonoBehaviour
     {
         if (key == null || GameSave.data == null || !GameSave.data.hasSave) return;
 
+        if (InteractablesManager.CheckIfKeyRegistered(this))
+        {
+            gameObject.SetActive(false);
+        }
+
         if (GameSave.data.keyIds.Contains(key.Id)) // Cambia key.id por el nombre del campo int de tu KeyData
         {
             Destroy(gameObject);
@@ -27,6 +32,12 @@ public class KeyPickUp : MonoBehaviour
         keyManager.SaveKey(key);
 
         ParticleManager.SpawnParticles("PickKey", transform.position, Quaternion.identity);
+        InteractablesManager.RegisterKey(this);
         Destroy(gameObject);
+    }
+
+    public KeyData GetKeyData()
+    {
+        return key;
     }
 }
