@@ -9,13 +9,18 @@ using UnityEngine.UI;
 public class ChangeSceneManager : MonoBehaviour
 {
     [SerializeField] private Image fadeImage;
-    [SerializeField] private float fadeTime = 0.35f;
+    [SerializeField] private float fadeTime = 0.5f;
 
     [SerializeField] private List<string> sceneNames = new List<string>();
     [SerializeField] private GameObject player;
     [SerializeField] private GameObject playerPrefab;
     private PlayerMovement playerMovement;
     private bool playerStopped = false;
+
+    private Rigidbody2D playerRb;
+    private RigidbodyConstraints2D previousConstraints;
+
+    public bool IsPlayerStopped => playerStopped;
 
     // Coordenadas iniciales cuando no hay partida guardada y no hay salida
     [SerializeField] private Vector3 defaultPlayerPosition = Vector3.zero;
@@ -60,8 +65,9 @@ public class ChangeSceneManager : MonoBehaviour
             );
             fadeImage.raycastTarget = false;
         }
-        if(player  == null)
-        playerMovement = player.GetComponent<PlayerMovement>();
+
+        if (player != null)
+            playerMovement = player.GetComponent<PlayerMovement>();
 
     }
 
@@ -70,21 +76,10 @@ public class ChangeSceneManager : MonoBehaviour
         SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
-
-    private void Update()
-    {
-        if (playerStopped)
-        {
-            playerMovement.StopMovement();
-        }
-    }
-
     public void ChangeScene(int sceneIndex, int destinationExitId)
     {
         this.destinationExitId = destinationExitId;
         loadingSavedGame = false;
-
-        playerStopped = true;
 
         if (sceneIndex < 0 || sceneIndex >= sceneNames.Count)
         {
@@ -132,16 +127,15 @@ public class ChangeSceneManager : MonoBehaviour
 
     private void PrepareFadeIn()
     {
+        StopPlayer();
+
         if (fadeImage != null)
         {
             fadeImage.DOKill();
             fadeImage.raycastTarget = true;
-            fadeImage.color = new Color(
-                fadeImage.color.r,
-                fadeImage.color.g,
-                fadeImage.color.b,
-                1f
-            );
+            fadeImage.DOFade(1f, fadeTime)
+                .SetEase(Ease.Linear)
+                .SetUpdate(true);
         }
     }
 
@@ -192,6 +186,9 @@ public class ChangeSceneManager : MonoBehaviour
 
             if (player != null)
             {
+                if (playerStopped)
+                    StopPlayer();
+
                 // Lo sacamos de la escena anterior y lo hacemos persistente entre escenas de juego
                 if (player.transform.parent != null)
                 {
@@ -269,7 +266,11 @@ public class ChangeSceneManager : MonoBehaviour
                 Debug.LogWarning($"[ChangeSceneManager] No se encontró el Player al cargar la escena {scene.name}.");
 
                 CameraTargetFinder camera = FindAnyObjectByType<CameraTargetFinder>();
-                Instantiate(playerPrefab, GameSave.data.playerPosition, Quaternion.identity);
+                player = Instantiate(playerPrefab, GameSave.data.playerPosition, Quaternion.identity);
+
+                if (playerStopped)
+                    StopPlayer();
+
                 camera.FindPlayer();
             }
         }
@@ -281,14 +282,19 @@ public class ChangeSceneManager : MonoBehaviour
         if (fadeImage != null)
         {
             fadeImage.DOKill();
-            fadeImage.DOFade(0f, fadeTime * 3)
+            fadeImage.DOFade(0f, fadeTime)
                 .SetEase(Ease.Linear)
                 .SetUpdate(true)
                 .OnComplete(() =>
                 {
                     fadeImage.raycastTarget = false;
-                    playerStopped = false;
+
+                    ResumePlayer();
                 });
+        }
+        else
+        {
+            ResumePlayer();
         }
     }
 
@@ -329,4 +335,47 @@ public class ChangeSceneManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Bloquea el movimiento del jugador durante una transición.
+    /// </summary>
+    private void StopPlayer()
+    {
+        playerStopped = true;
+
+        if (player == null)
+            return;
+
+        playerMovement = player.GetComponent<PlayerMovement>();
+
+        Rigidbody2D rb = player.GetComponent<Rigidbody2D>();
+
+        if (rb == null || playerRb == rb)
+            return;
+
+        playerRb = rb;
+
+        previousConstraints = playerRb.constraints;
+
+        playerRb.linearVelocity = Vector2.zero;
+        playerRb.angularVelocity = 0f;
+
+        playerRb.constraints = RigidbodyConstraints2D.FreezeAll;
+    }
+
+    /// <summary>
+    /// Devuelve al jugador el control después de una transición.
+    /// </summary>
+    private void ResumePlayer()
+    {
+        if (playerRb != null)
+        {
+            playerRb.linearVelocity = Vector2.zero;
+            playerRb.angularVelocity = 0f;
+
+            playerRb.constraints = previousConstraints;
+        }
+
+        playerRb = null;
+        playerStopped = false;
+    }
 }

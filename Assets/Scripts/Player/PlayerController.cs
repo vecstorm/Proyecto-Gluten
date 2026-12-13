@@ -23,6 +23,7 @@ public class PlayerController : MonoBehaviour
 
     //escena donde reaparecera el jugador
     public string respawnScene;
+
     #region State Machine
 
     [Header("State")]
@@ -84,6 +85,10 @@ public class PlayerController : MonoBehaviour
     private Rigidbody2D rb;
     private Vector3 initialSpawnPosition;
     private FMOD.Studio.EventInstance wallSlideInstance;
+
+    private bool IsChangingScene =>
+    ChangeSceneManager.Instance != null &&
+    ChangeSceneManager.Instance.IsPlayerStopped;
 
     #endregion
 
@@ -269,6 +274,9 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
+        if (IsChangingScene)
+            return;
+
         UpdateDeveloperNoClip();
         UpdateDeveloperFly();
 
@@ -289,6 +297,9 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (IsChangingScene)
+            return;
+
         if (isFlying)
             return;
 

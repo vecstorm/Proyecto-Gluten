@@ -4,7 +4,7 @@ public class PlayerCreditsAnimationController : MonoBehaviour
 {
     [SerializeField] Animator animator;
 
-    void Start()
+    void OnEnable()
     {
         animator.SetFloat("Speed", 8);
     }

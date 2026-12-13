@@ -60858,22 +60858,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1564824030884194563, guid: 3c4ae757c471637499ff08e1c537d6b6, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1628239687890079928, guid: 3c4ae757c471637499ff08e1c537d6b6, type: 3}
-      propertyPath: m_Color.b
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1628239687890079928, guid: 3c4ae757c471637499ff08e1c537d6b6, type: 3}
-      propertyPath: m_Color.g
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1628239687890079928, guid: 3c4ae757c471637499ff08e1c537d6b6, type: 3}
-      propertyPath: m_Color.r
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 3930053197503829505, guid: 3c4ae757c471637499ff08e1c537d6b6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1274.793
@@ -60914,29 +60898,13 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4023918390242134760, guid: 3c4ae757c471637499ff08e1c537d6b6, type: 3}
-      propertyPath: m_TagString
-      value: ImageToDisable
-      objectReference: {fileID: 0}
     - target: {fileID: 4088605874635451176, guid: 3c4ae757c471637499ff08e1c537d6b6, type: 3}
       propertyPath: m_Name
       value: MANAGERS
       objectReference: {fileID: 0}
-    - target: {fileID: 4152988899422021156, guid: 3c4ae757c471637499ff08e1c537d6b6, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 7993384836589504775, guid: 3c4ae757c471637499ff08e1c537d6b6, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 7993384836589504775, guid: 3c4ae757c471637499ff08e1c537d6b6, type: 3}
-      propertyPath: fadeImage
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 7993384836589504775, guid: 3c4ae757c471637499ff08e1c537d6b6, type: 3}
-      propertyPath: playerPrefab
-      value: 
+      propertyPath: fadeTime
+      value: 0.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -82329,6 +82297,10 @@ PrefabInstance:
     - target: {fileID: 5284879378559292357, guid: 7522621923bf21c44892c2a092e48d16, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8589013324455942674, guid: 7522621923bf21c44892c2a092e48d16, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -5.4277344
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
