@@ -27,7 +27,7 @@ public class UpgradeStationUI : MonoBehaviour
     private void Awake()
     {
         if (healthUpgradeMenu == null)
-            healthUpgradeMenu = FindFirstObjectByType<HealthUpgradeMenu>();
+            healthUpgradeMenu = FindFirstObjectByType<HealthUpgradeMenu>(FindObjectsInactive.Include);
 
         GameObject canvasObject = GameObject.Find("MejoraCanvas");
 
