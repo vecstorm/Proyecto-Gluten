@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class DontDestroyInChange : MonoBehaviour
 {
@@ -26,5 +27,23 @@ public class DontDestroyInChange : MonoBehaviour
         // Si es el primero, lo guardamos en el diccionario y evitamos que se destruya
         instances[uniqueID] = gameObject;
         DontDestroyOnLoad(gameObject);
+    }
+
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (uniqueID == "Player" && scene.name == "SceneMenus")
+        {
+            Destroy(gameObject);
+        }
     }
 }

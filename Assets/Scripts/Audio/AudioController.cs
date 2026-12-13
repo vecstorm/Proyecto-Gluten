@@ -207,6 +207,7 @@ public class AudioController : MonoBehaviour
     #endregion
 
     private int activeMusicLevel = -1;
+    private bool musicInitialized = false;
     private int currentMusicState = 0;
 
     [Header("Music Scene Configuration")]
@@ -263,6 +264,8 @@ public class AudioController : MonoBehaviour
 
     private void Start()
     {
+        musicInitialized = true;
+
         UpdateMusicForScene(SceneManager.GetActiveScene().name);
     }
 
@@ -431,6 +434,10 @@ public class AudioController : MonoBehaviour
     /// </summary>
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        // La primera escena se gestiona desde Start.
+        if (!musicInitialized)
+            return;
+
         UpdateMusicForScene(scene.name);
     }
 
@@ -443,13 +450,47 @@ public class AudioController : MonoBehaviour
         // y cambiar al estado musical de menú.
         if (sceneName == menuSceneName)
         {
+            // Si acabamos de iniciar el juego.
             if (activeMusicLevel == -1)
             {
                 currentMusicState = 0;
-                PlayMusicLevel0();
+
+                // Música del tutorial por defecto.
+                int targetMenuLevel = 0;
+
+                // Obtener el nivel musical de la partida guardada.
+                if (GameSave.data != null && GameSave.data.hasSave)
+                {
+                    int savedMusicLevel =
+                        GetMusicLevelForScene(GameSave.data.sceneName);
+
+                    if (savedMusicLevel != -1)
+                        targetMenuLevel = savedMusicLevel;
+                }
+
+                Debug.Log(
+                    $"[AudioController] Música inicial del menú: Nivel {targetMenuLevel}"
+                );
+
+                switch (targetMenuLevel)
+                {
+                    case 0:
+                        PlayMusicLevel0();
+                        break;
+
+                    case 1:
+                        PlayMusicLevel1();
+                        break;
+
+                    case 2:
+                        PlayMusicLevel2();
+                        break;
+                }
             }
             else
             {
+                // Si volvemos desde una partida,
+                // mantener la canción actual.
                 SetCurrentMusicState(0);
             }
 
