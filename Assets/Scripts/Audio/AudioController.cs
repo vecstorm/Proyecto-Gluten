@@ -206,8 +206,17 @@ public class AudioController : MonoBehaviour
 
     #endregion
 
-    private int activeMusicLevel = 0;
+    private int activeMusicLevel = -1;
+    private bool musicInitialized = false;
     private int currentMusicState = 0;
+
+    [Header("Music Scene Configuration")]
+
+    [SerializeField] private string menuSceneName = "SceneMenus";
+
+    [SerializeField] private string[] level0Scenes;
+    [SerializeField] private string[] level1Scenes;
+    [SerializeField] private string[] level2Scenes;
 
     #region Singleton
 
@@ -223,6 +232,17 @@ public class AudioController : MonoBehaviour
         DontDestroyOnLoad(gameObject);
 
         CreateMusicInstances();
+    }
+
+    private void OnEnable()
+    {
+        if (Instance == this)
+            SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
     private void OnDestroy()
@@ -244,7 +264,9 @@ public class AudioController : MonoBehaviour
 
     private void Start()
     {
-        PlayMusicLevel0();
+        musicInitialized = true;
+
+        UpdateMusicForScene(SceneManager.GetActiveScene().name);
     }
 
     private void CreateMusicInstances()
@@ -405,6 +427,135 @@ public class AudioController : MonoBehaviour
         state = Mathf.Clamp(state, 0, 2);
 
         level2Instance.setParameterByName("Level2MusicState", state);
+    }
+
+    /// <summary>
+    /// Actualiza la música cuando se carga una nueva escena.
+    /// </summary>
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        // La primera escena se gestiona desde Start.
+        if (!musicInitialized)
+            return;
+
+        UpdateMusicForScene(scene.name);
+    }
+
+    /// <summary>
+    /// Gestiona la canción y el estado musical según la escena.
+    /// </summary>
+    private void UpdateMusicForScene(string sceneName)
+    {
+        // Menú principal: mantener la canción actual
+        // y cambiar al estado musical de menú.
+        if (sceneName == menuSceneName)
+        {
+            // Si acabamos de iniciar el juego.
+            if (activeMusicLevel == -1)
+            {
+                currentMusicState = 0;
+
+                // Música del tutorial por defecto.
+                int targetMenuLevel = 0;
+
+                // Obtener el nivel musical de la partida guardada.
+                if (GameSave.data != null && GameSave.data.hasSave)
+                {
+                    int savedMusicLevel =
+                        GetMusicLevelForScene(GameSave.data.sceneName);
+
+                    if (savedMusicLevel != -1)
+                        targetMenuLevel = savedMusicLevel;
+                }
+
+                Debug.Log(
+                    $"[AudioController] Música inicial del menú: Nivel {targetMenuLevel}"
+                );
+
+                switch (targetMenuLevel)
+                {
+                    case 0:
+                        PlayMusicLevel0();
+                        break;
+
+                    case 1:
+                        PlayMusicLevel1();
+                        break;
+
+                    case 2:
+                        PlayMusicLevel2();
+                        break;
+                }
+            }
+            else
+            {
+                // Si volvemos desde una partida,
+                // mantener la canción actual.
+                SetCurrentMusicState(0);
+            }
+
+            return;
+        }
+
+        int targetMusicLevel = GetMusicLevelForScene(sceneName);
+
+        // Si la escena no está configurada,
+        // mantener la música y el estado actuales.
+        if (targetMusicLevel == -1)
+        {
+            Debug.LogWarning(
+                $"[AudioController] Escena sin música asignada: {sceneName}"
+            );
+
+            return;
+        }
+
+        // Si pertenece al mismo nivel, mantener la canción
+        // y establecer el estado musical de juego.
+        if (targetMusicLevel == activeMusicLevel)
+        {
+            SetCurrentMusicState(1);
+            return;
+        }
+
+        // Si cambia de nivel, reproducir la nueva canción
+        // directamente en el estado musical de juego.
+        currentMusicState = 1;
+
+        switch (targetMusicLevel)
+        {
+            case 0:
+                PlayMusicLevel0();
+                break;
+
+            case 1:
+                PlayMusicLevel1();
+                break;
+
+            case 2:
+                PlayMusicLevel2();
+                break;
+        }
+    }
+
+    /// <summary>
+    /// Devuelve el nivel musical asociado a una escena.
+    /// </summary>
+    private int GetMusicLevelForScene(string sceneName)
+    {
+        if (level0Scenes != null &&
+            System.Array.IndexOf(level0Scenes, sceneName) >= 0)
+            return 0;
+
+        if (level1Scenes != null &&
+            System.Array.IndexOf(level1Scenes, sceneName) >= 0)
+            return 1;
+
+        if (level2Scenes != null &&
+            System.Array.IndexOf(level2Scenes, sceneName) >= 0)
+            return 2;
+
+        return -1;
     }
 
     #endregion
