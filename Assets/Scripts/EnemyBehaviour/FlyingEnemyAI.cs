@@ -320,7 +320,16 @@ public class FlyingEnemyAI : TroopAI
             }
         }
 
-        Vector3 targetDirection = (targetTransform.position - transform.position).normalized;
+        Vector3 targetDirection;
+
+        if (targetTransform != null)
+        {
+            targetDirection = (targetTransform.position - transform.position).normalized;
+        }
+        else
+        {
+            targetDirection = Random.insideUnitCircle.normalized;
+        }
 
         if (timer >= rammingDelay)
         {

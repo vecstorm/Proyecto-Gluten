@@ -7,7 +7,7 @@ public class OpenDoorManager : MonoBehaviour
     [SerializeField] public KeyData salida;
     [SerializeField] private string fallbackDoorId = "Door_01";
 
-    private string GetDoorKey()
+    public string GetDoorKey()
     {
         if (idDoor != null)
         {
@@ -19,9 +19,9 @@ public class OpenDoorManager : MonoBehaviour
 
     private void Start()
     {
-        if (GameSave.IsUnlocked(GetDoorKey()))
+        if (InteractablesManager.CheckIfDoorRegistered(this))
         {
-            Destroy(gameObject);
+            gameObject.SetActive(false);
         }
     }
 
@@ -40,6 +40,7 @@ public class OpenDoorManager : MonoBehaviour
             Debug.Log("tiene llave");
             keyManager.EraseKey(idDoor);
             OpenDoor();
+            InteractablesManager.RegisterDoor(this);
         }
     }
 

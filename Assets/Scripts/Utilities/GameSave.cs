@@ -24,6 +24,10 @@ public class SaveData
     public List<int> keyIds = new List<int>();
     public List<string> unlockedIds = new List<string>();
     public List<string> unlockedSkillIds = new List<string>();
+    public List<int> upgradesIds = new List<int>();
+    public int availableUpgrades;
+    public int pendingAttackUpgrades;
+    public int pendingHealthUpgrades;
 
     public List<EnemyDictionarySaveData> bossesData = new List<EnemyDictionarySaveData>();
 }
@@ -59,7 +63,7 @@ public static class GameSave
             MapManager.Instance.DumpMapToSave(data);
         }
 
-        // 3. Guardar posición y estadísticas actuales del Player si está en escena
+        // 3. Guardar posiciï¿½n y estadï¿½sticas actuales del Player si estï¿½ en escena
         PlayerController player = UnityEngine.Object.FindFirstObjectByType<PlayerController>();
         if (player != null)
         {
@@ -78,6 +82,9 @@ public static class GameSave
         {
             newBossesData.Add(new EnemyDictionarySaveData(value.Key, value.Value));
         }
+
+        data.unlockedIds = InteractablesManager.DoorList;
+        data.upgradesIds = InteractablesManager.UpgradesList;
 
         data.bossesData = newBossesData;
 
@@ -125,6 +132,7 @@ public static class GameSave
         }
 
         EnemyManager.LoadRegisteredBosses(loadedBossesData);
+        InteractablesManager.LoadRegisteredInteractables(data.unlockedIds, data.upgradesIds);
     }
 
     public static void MarkUnlocked(string id)
@@ -139,8 +147,10 @@ public static class GameSave
         if (data.unlockedIds == null)
             data.unlockedIds = new List<string>();
 
-        if (!data.unlockedIds.Contains(id))
+        if (!data.unlockedIds.Contains(id)) {
             data.unlockedIds.Add(id);
+            Debug.Log("SE HA Aï¿½ADIDO LA PUERTA AL SAVE");
+        }
     }
 
     public static bool IsUnlocked(string id) => data != null && data.unlockedIds != null && data.unlockedIds.Contains(id);
