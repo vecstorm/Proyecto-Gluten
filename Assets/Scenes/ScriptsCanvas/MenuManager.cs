@@ -117,4 +117,9 @@ public class MenuManager : MonoBehaviour
         Time.timeScale = 1f;
         Application.Quit();
     }
+
+    public void StartCredits()
+    {
+
+    }
 }

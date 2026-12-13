@@ -1021,6 +1021,10 @@ public class FinalBossEnemyAI : BossAI
         Instantiate(pilotPrefab, head.transform.position, Quaternion.identity);
 
         DeathAnimation?.Invoke();
+
+        yield return new WaitForSeconds(10f);
+
+        ChangeSceneManager.Instance.ChangeSceneByName("SceneMenus");
     }
 
     // Destruye todos los objetos activos que ha spawneado el enemigo
