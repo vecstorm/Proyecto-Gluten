@@ -16,6 +16,12 @@ public static class InteractablesManager
 
     private static bool alreadyLoaded = false;
 
+    public static int upgradeTokens = 0;
+
+    public static int pendingHealthUpgrades = 0;
+
+    public static int pendingAttackUpgrades = 0;
+
     public static void RegisterDoor(OpenDoorManager newDoor)
     {
         Debug.Log("Puerta registrada");
@@ -84,6 +90,9 @@ public static class InteractablesManager
     {
         doorList = GameSave.data.unlockedIds;
         keysList = GameSave.data.keyIds;
-        upgradesList.Clear();
+        upgradesList = GameSave.data.upgradesIds;
+        upgradeTokens = GameSave.data.availableUpgrades;
+        pendingAttackUpgrades = GameSave.data.pendingAttackUpgrades;
+        pendingHealthUpgrades = GameSave.data.pendingHealthUpgrades;
     }
 }

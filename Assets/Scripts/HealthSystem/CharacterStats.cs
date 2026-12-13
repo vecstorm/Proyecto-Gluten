@@ -136,11 +136,16 @@ public class CharacterStats : MonoBehaviour, IDamageable, IStunnable
         {
             LoadStats();
         }
+
+        healthUpgradeTokens = InteractablesManager.upgradeTokens;
+        pendingHealthUpgrades = InteractablesManager.pendingHealthUpgrades;
+        pendingAttackUpgrades = InteractablesManager.pendingAttackUpgrades;
     }
 
     private void Start()
     {
         if (!isPlayer) return;
+
         //healthUI.Initialize(maxHealth);
         //healthUI.UpdateHealth(currentHealth);
     }
@@ -176,6 +181,7 @@ public class CharacterStats : MonoBehaviour, IDamageable, IStunnable
     {
         healthUpgradeTokens++;
 
+        InteractablesManager.upgradeTokens++;
 	}
 
     public bool UseHealthUpgradeToken()
@@ -184,7 +190,7 @@ public class CharacterStats : MonoBehaviour, IDamageable, IStunnable
             return false;
 
         healthUpgradeTokens--;
-        //IncreaseMaxHealth(1f);
+        InteractablesManager.upgradeTokens--;
 
         return true;
     }
@@ -223,6 +229,8 @@ public class CharacterStats : MonoBehaviour, IDamageable, IStunnable
             return false;
 
         pendingHealthUpgrades++;
+        InteractablesManager.pendingHealthUpgrades++;
+
         return true;
     }
 
@@ -235,6 +243,8 @@ public class CharacterStats : MonoBehaviour, IDamageable, IStunnable
             return false;
 
         pendingAttackUpgrades++;
+        InteractablesManager.pendingAttackUpgrades++;
+
         return true;
     }
 
@@ -243,8 +253,12 @@ public class CharacterStats : MonoBehaviour, IDamageable, IStunnable
     /// </summary>
     public void CompleteHealthUpgrade()
     {
-        if (pendingHealthUpgrades > 0)
+        if (pendingHealthUpgrades > 0) 
+        {
             pendingHealthUpgrades--;
+
+            InteractablesManager.pendingHealthUpgrades--;
+        }
     }
 
     /// <summary>
@@ -253,7 +267,11 @@ public class CharacterStats : MonoBehaviour, IDamageable, IStunnable
     public void CompleteAttackUpgrade()
     {
         if (pendingAttackUpgrades > 0)
+        {
             pendingAttackUpgrades--;
+
+            InteractablesManager.pendingAttackUpgrades--;
+        }
     }
     public void RegisterHealthUpgrade()
     {
@@ -498,6 +516,11 @@ public class CharacterStats : MonoBehaviour, IDamageable, IStunnable
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
         OnStaminaChanged?.Invoke(currentStamina, maxStamina);
 
+        healthUpgradeTokens = GameSave.data.availableUpgrades;
+        InteractablesManager.upgradeTokens = healthUpgradeTokens;
+        pendingHealthUpgrades = GameSave.data.pendingHealthUpgrades;
+        pendingAttackUpgrades = GameSave.data.pendingAttackUpgrades;
+
         OnDeath?.Invoke();
     }
 
@@ -616,6 +639,11 @@ public class CharacterStats : MonoBehaviour, IDamageable, IStunnable
         GameSave.data.currentHealth = currentHealth;
         GameSave.data.maxHealth = maxHealth;
         GameSave.data.experience = currentXp;
+
+        GameSave.data.availableUpgrades = healthUpgradeTokens;
+        GameSave.data.pendingHealthUpgrades = pendingHealthUpgrades;
+        GameSave.data.pendingAttackUpgrades = pendingAttackUpgrades;
+
         GameSave.data.bonusHealthPoints = healthUpgradeCount;
         GameSave.data.healthUpgradeCost = GetHealthUpgradeCost(initialHealthUpgradeCost, healthUpgradeCostIncrease);
         GameSave.data.bonusAttackPoints = attackUpgradeCount;
@@ -635,9 +663,14 @@ public class CharacterStats : MonoBehaviour, IDamageable, IStunnable
         maxHealth = GameSave.data.maxHealth > 0f ? GameSave.data.maxHealth : maxHealth;
         currentHealth = Mathf.Clamp(GameSave.data.currentHealth, 0f, maxHealth);
         currentXp = GameSave.data.experience;
+
+        healthUpgradeTokens = GameSave.data.availableUpgrades;
+        InteractablesManager.upgradeTokens = healthUpgradeTokens;
+        pendingAttackUpgrades = GameSave.data.pendingAttackUpgrades;
+        pendingHealthUpgrades = GameSave.data.pendingHealthUpgrades;
+
         healthUpgradeCount = GameSave.data.bonusHealthPoints;
         attackUpgradeCount = GameSave.data.bonusAttackPoints;
-        healthUpgradeTokens = 0;
         currentStamina = maxStamina;
 
         if (isPlayer)

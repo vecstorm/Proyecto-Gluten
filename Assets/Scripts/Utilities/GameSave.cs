@@ -25,6 +25,9 @@ public class SaveData
     public List<string> unlockedIds = new List<string>();
     public List<string> unlockedSkillIds = new List<string>();
     public List<int> upgradesIds = new List<int>();
+    public int availableUpgrades;
+    public int pendingAttackUpgrades;
+    public int pendingHealthUpgrades;
 
     public List<EnemyDictionarySaveData> bossesData = new List<EnemyDictionarySaveData>();
 }
