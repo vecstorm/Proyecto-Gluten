@@ -17,6 +17,6 @@ public class TotalXPCounter : MonoBehaviour
 
     private void UpdateText()
     {
-        textTotalXP.text = "XP: " + totalXPCounter.ToString();
+        textTotalXP.text = totalXPCounter.ToString();
     }
 }

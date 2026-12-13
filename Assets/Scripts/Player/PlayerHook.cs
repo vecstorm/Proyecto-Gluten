@@ -1,4 +1,3 @@
-
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -133,13 +132,18 @@ public class PlayerHook : MonoBehaviour
 
     public HookState CurrentState => currentState;
 
+    /// <summary>
+    /// Progreso de recuperación del cooldown del gancho.
+    /// </summary>
+    public float HookCooldownProgress => IsBusy ? 0f : cooldown > 0f ? 1f - Mathf.Clamp01(cooldownTimer / cooldown) : 1f;
+
     #endregion
 
     #endregion
 
     #region Unity Callbacks
 
-    private void Awake()
+    private void Awake()    
     {
         hookOriginalParent = hookVisual.parent;
 

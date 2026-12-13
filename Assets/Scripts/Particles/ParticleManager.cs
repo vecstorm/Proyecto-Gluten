@@ -130,6 +130,26 @@ public static class ParticleManager
     /// Instancia un prefab de particulas con una posición especifica y flipeado en torno una dirección.
     /// </summary>
     /// <param name="name">Nombre del prefab de particulas</param>
+    /// <param name="position">Padre de las particulas a instanciar</param>
+    /// <param name="facingDirection">Dirección en la que flipear el prefab</param>
+    public static void SpawnParticles(string name, Vector3 position, int facingDirection)
+    {
+        if (!CheckDictionary(name)) return;
+
+        ParticleSystem particle = Object.Instantiate(particleDictionary[name], position, Quaternion.identity);
+
+        ParticleSystemRenderer renderer = particle.GetComponent<ParticleSystemRenderer>();
+
+        if (renderer != null)
+        {
+            renderer.flip = new Vector3(facingDirection < 0 ? 1f : 0f, 0f, 0f);
+        }
+    }
+
+    /// <summary>
+    /// Instancia un prefab de particulas con una posición especifica y flipeado en torno una dirección.
+    /// </summary>
+    /// <param name="name">Nombre del prefab de particulas</param>
     /// <param name="position">Posición donde instanciar el prefab</param>
     /// <param name="direction">Dirección en la que rotar el prefab</param>
     /// <param name="facingDirection">Dirección en la que flipear el prefab</param>

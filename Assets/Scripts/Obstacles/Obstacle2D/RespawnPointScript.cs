@@ -12,7 +12,7 @@ public class RespawnPointScript : MonoBehaviour
     public Vector2 respawnPointPlayer;
 
     //escena donde reaparecera el jugador
-    private string respawnScene;
+    public string respawnScene;
     //private Vector2 lastSafePosition;
 
     private void Awake()
@@ -123,6 +123,7 @@ public class RespawnPointScript : MonoBehaviour
     {
         if (rb != null) {
         respawnPointPlayer = GameSave.data.playerPosition;
+        respawnScene = GameSave.data.sceneName;
         transform.position = new Vector3(respawnPointPlayer.x, respawnPointPlayer.y, transform.position.z);
         }
     }

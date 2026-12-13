@@ -39,7 +39,8 @@ public class FinalBossEnemyAI : BossAI
 
     [Header("Intro / Idle:")]
     [SerializeField] private int contactDamage = 10;
-    [SerializeField] private float introTime = 1f;
+    [SerializeField] private float introTime = 3f;
+    [SerializeField] private float introAnimationTime = 1f;
 
     [Header("Stunned:")]
     [SerializeField] private int timesStunned = 0;
@@ -95,8 +96,8 @@ public class FinalBossEnemyAI : BossAI
     [SerializeField] private float hitboxLifetime = 0.1f;
     [SerializeField] private float punchRecoveryDelay = 1f;
 
-    [Header("Difficulty:")]
-    [SerializeField, Min(2)] private int healthToDivideDifficulty = 2;
+    [Header("Death:")]
+    [SerializeField] GameObject pilotPrefab;
 
     private float anticipation = 0f;
 
@@ -127,12 +128,17 @@ public class FinalBossEnemyAI : BossAI
 
     private List<GameObject> spawneables = new List<GameObject>();
 
+    private Collider2D chestCollider;
+    private Rigidbody2D chestRigidBody;
+
     public event Action IdleAnimation;
     public event Action IntroAnimation;
+    public event Action IntroIdleAnimation;
     public event Action OpenAnimation;
     public event Action StunAnimation;
     public event Action CloseAnimation;
     public event Action HurtAnimation;
+    public event Action DeathPrepareAnimation;
     public event Action DeathAnimation;
 
     #region MAIN LOOP
@@ -176,13 +182,18 @@ public class FinalBossEnemyAI : BossAI
 
         material = spriteRenderer.material;
 
+        chestCollider = chest.GetComponent<Collider2D>();
+        chestRigidBody = chest.GetComponent<Rigidbody2D>();
+
         secondaryMaterials.Add(leftArm.GetComponent<SpriteRenderer>().material);
         secondaryMaterials.Add(rightArm.GetComponent<SpriteRenderer>().material);
+
+        timer = introTime;
     }
 
     private void FixedUpdate()
     {
-        if (!bossActive)
+        if (!bossActive || isDead)
         {
             return;
         }
@@ -232,14 +243,17 @@ public class FinalBossEnemyAI : BossAI
     // Comportamiento en estado INTRO
     private void OnIntro()
     {
-        if (!startedIntro)
-        {
-            startedIntro = true;
-
-            IntroAnimation?.Invoke();
-        }
-
         timer -= Time.fixedDeltaTime;
+
+        if (timer <= introAnimationTime)
+        {
+            if (!startedIntro)
+            {
+                startedIntro = true;
+
+                IntroAnimation?.Invoke();
+            }
+        }
 
         if (timer <= 0)
         {
@@ -936,8 +950,75 @@ public class FinalBossEnemyAI : BossAI
         AudioController.Instance.PlayFinalBoss(FinalBossSFX.Death, transform);
 
         isDead = true;
-        gameObject.SetActive(false);
+
+        StopAllCoroutines();
+        FlashColor();
+        StartCoroutine(DeathSequence());
+
+        DeathPrepareAnimation?.Invoke();
+
         bossArea.DisableDoors();
+        hookPoints.SetActive(false);
+        head.SetActive(false);
+    }
+
+    private IEnumerator DeathSequence()
+    {
+        DestroyWarnings();
+
+        ResetArmsOffset();
+
+        rightArm.ResetHand();
+        rightArm.SetColliderActive(false);
+        leftArm.ResetHand();
+        leftArm.SetColliderActive(false);
+
+        rightArm.InvokeAnimation("Retract");
+        rightArm.InvokeAnimation("Glove");
+
+        leftArm.InvokeAnimation("Retract");
+        leftArm.InvokeAnimation("Glove");
+
+        yield return new WaitForSeconds(1f);
+
+        ParticleManager.SpawnParticles("BossDeathPreparation", head.transform.position, Quaternion.identity);
+
+        yield return new WaitForSeconds(3f);
+
+        for (int i = 0; i < 2; i++)
+        {
+            Vector3 position = UnityEngine.Random.insideUnitCircle * 3;
+
+            ParticleManager.SpawnParticles("BossDeathExplosionEffect", leftArm.transform.position + new Vector3(position.x, position.y, 0), Quaternion.identity);
+
+            yield return new WaitForSeconds(0.3f);
+        }
+
+        leftArm.InvokeAnimation("Death");
+        leftArm.DisableHand(chest.transform.position, -1f);
+
+        for (int i = 0; i < 3; i++)
+        {
+            Vector3 position = UnityEngine.Random.insideUnitCircle * 3;
+
+            ParticleManager.SpawnParticles("BossDeathExplosionEffect", rightArm.transform.position + new Vector3(position.x, position.y, 0), Quaternion.identity);
+
+            yield return new WaitForSeconds(0.3f);
+        }
+
+        rightArm.InvokeAnimation("Death");
+        rightArm.DisableHand(chest.transform.position, 1f);
+
+        yield return new WaitForSeconds(1.5f);
+
+        ParticleManager.SpawnParticles("BossDeathFinalExplosionEffect", head.transform.position, Quaternion.identity);
+
+        chestRigidBody.bodyType = RigidbodyType2D.Dynamic;
+        chestCollider.enabled = true;
+
+        Instantiate(pilotPrefab, head.transform.position, Quaternion.identity);
+
+        DeathAnimation?.Invoke();
     }
 
     // Destruye todos los objetos activos que ha spawneado el enemigo
@@ -979,7 +1060,7 @@ public class FinalBossEnemyAI : BossAI
 
         gameObject.SetActive(true);
 
-        timer = 1f;
+        timer = introTime;
         consecutivePunches = 0;
 
         isFollowing = false;
@@ -996,6 +1077,8 @@ public class FinalBossEnemyAI : BossAI
         targetTransform = null;
 
         lastHandUsed = null;
+
+        IntroIdleAnimation?.Invoke();
 
         rightArm.InvokeAnimation("Retract");
         rightArm.InvokeAnimation("Glove");

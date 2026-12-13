@@ -38,6 +38,7 @@ public class CharacterStats : MonoBehaviour, IDamageable, IStunnable
     public event Action<CombatDamage> OnDamageBlocked;
     public event Action OnStunApplied;
     public event Action OnParrySuccess;
+    public event Action OnUpgradeChanged;
 
     public float CurrentHealth => currentHealth;
     public float CurrentStamina => currentStamina;
@@ -108,6 +109,19 @@ public class CharacterStats : MonoBehaviour, IDamageable, IStunnable
 
     public Vector3 LastDamagePosition => lastDamagePosition;
 
+    /// <summary>
+    /// Número de mejoras de vida pendientes de comprar.
+    /// </summary>
+    [SerializeField] private int pendingHealthUpgrades;
+
+    /// <summary>
+    /// Número de mejoras de ataque pendientes de comprar.
+    /// </summary>
+    [SerializeField] private int pendingAttackUpgrades;
+
+    public int PendingHealthUpgrades => pendingHealthUpgrades;
+    public int PendingAttackUpgrades => pendingAttackUpgrades;
+
     private void Awake()
     {
         ownerCollider = GetComponent<Collider2D>();
@@ -163,7 +177,8 @@ public class CharacterStats : MonoBehaviour, IDamageable, IStunnable
     {
         healthUpgradeTokens++;
 
-	}
+        OnUpgradeChanged?.Invoke();
+    }
 
     public bool UseHealthUpgradeToken()
     {
@@ -171,15 +186,18 @@ public class CharacterStats : MonoBehaviour, IDamageable, IStunnable
             return false;
 
         healthUpgradeTokens--;
-        //IncreaseMaxHealth(1f);
+
+        OnUpgradeChanged?.Invoke();
 
         return true;
     }
 
 	public void IncreaseMaxHealth(float amount)
 	{
-		maxHealth += amount;
-	}
+        maxHealth += amount;
+
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
+    }
 
     public int GetHealthUpgradeCost(int initialCost, int costIncrease)
     {
@@ -199,7 +217,48 @@ public class CharacterStats : MonoBehaviour, IDamageable, IStunnable
 		return true;
 	}
 
-	public void RegisterHealthUpgrade()
+    /// <summary>
+    /// Reserva una mejora de vida consumiendo un token.
+    /// </summary>
+    public bool ReserveHealthUpgrade()
+    {
+        if (!UseHealthUpgradeToken())
+            return false;
+
+        pendingHealthUpgrades++;
+        return true;
+    }
+
+    /// <summary>
+    /// Reserva una mejora de ataque consumiendo un token.
+    /// </summary>
+    public bool ReserveAttackUpgrade()
+    {
+        if (!UseHealthUpgradeToken())
+            return false;
+
+        pendingAttackUpgrades++;
+        return true;
+    }
+
+    /// <summary>
+    /// Elimina una mejora de vida pendiente.
+    /// </summary>
+    public void CompleteHealthUpgrade()
+    {
+        if (pendingHealthUpgrades > 0)
+            pendingHealthUpgrades--;
+    }
+
+    /// <summary>
+    /// Elimina una mejora de ataque pendiente.
+    /// </summary>
+    public void CompleteAttackUpgrade()
+    {
+        if (pendingAttackUpgrades > 0)
+            pendingAttackUpgrades--;
+    }
+    public void RegisterHealthUpgrade()
     {
 		healthUpgradeCount++;
     }
@@ -215,6 +274,9 @@ public class CharacterStats : MonoBehaviour, IDamageable, IStunnable
 	/// <returns>Devuelve false si el impacto no se ha aplicado.</returns>
 	public bool ReceiveDamage(CombatDamage damage)
     {
+        if (isPlayer && DeveloperController.GodMode)
+            return false;
+
         if (currentHealth <= 0f || damage.Amount <= 0f)
             return false;
 
@@ -252,6 +314,9 @@ public class CharacterStats : MonoBehaviour, IDamageable, IStunnable
 
     public void TakeDamage(float amount)
     {
+        if (isPlayer && DeveloperController.GodMode)
+            return;
+
         if (currentHealth <= 0f) return;
 
         currentHealth = Mathf.Max(0f, currentHealth - amount);
@@ -426,8 +491,16 @@ public class CharacterStats : MonoBehaviour, IDamageable, IStunnable
     }
 
     public void Death() {
+
+        if (isPlayer && DeveloperController.GodMode)
+            return;
+
         currentHealth = 0f;
         currentStamina = 0f;
+
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
+        OnStaminaChanged?.Invoke(currentStamina, maxStamina);
+
         OnDeath?.Invoke();
     }
 

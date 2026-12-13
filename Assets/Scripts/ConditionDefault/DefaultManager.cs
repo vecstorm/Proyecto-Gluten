@@ -106,6 +106,10 @@ public class DefaultManager : MonoBehaviour
         yield return ShowElement(ImageDefeat, imageStart, 0f, 1f);
 
         yield return ShowElement(ImageDefeat, imageHide, 1f, 0f);
+        if (ChangeSceneManager.Instance != null)
+        {
+            ChangeSceneManager.Instance.SetBlackScreenInstant();
+        }
         yield return ShowElement(ControlPanel, panelHide, 1f, 0f);
     }
 

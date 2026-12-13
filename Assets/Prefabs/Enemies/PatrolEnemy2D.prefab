@@ -195,7 +195,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.2, y: 1.2, z: 1.2}
-  m_ConstrainProportionsScale: 1
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8359697859429855696}
   - {fileID: 1942774061149538162}
@@ -425,7 +425,6 @@ MonoBehaviour:
   stunTriggerName: Stun
   retreatTriggerName: Retreat
   deathTriggerName: Death
-  controller: 0
 --- !u!95 &8774595226767012664
 Animator:
   serializedVersion: 7

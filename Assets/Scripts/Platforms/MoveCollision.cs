@@ -14,10 +14,13 @@ public class MoveCollision : MonoBehaviour
 
     // Jugador cuando esta encima de la plataforma
     private Rigidbody2D currentRider;
-    private float originalGravity;
+    private float originalGravity = 1f;
 
     // Referencia al punto de teletransporte si el jugador se atasca
     private Transform tpPlayerPoint;
+
+    // Activar o desactivar el daño desde el Inspector (casilla booleana)
+    [SerializeField] private bool enableDamage = true;
 
     // Daño al jugador (visible y editable en el Inspector)
     [SerializeField] private float Damage = 2f;
@@ -128,14 +131,14 @@ public class MoveCollision : MonoBehaviour
         // Calculamos la distancia que se desplazará la plataforma en este paso
         Vector2 movementStep = nextPos - currentPos;
 
+        // Movemos primero al jugador para evitar que pierda la detección de la plataforma
+        HandlePlayerRider(movementStep);
+
         // Movemos la plataforma a la siguiente posición
         rb.position = nextPos;
 
         // Comprobamos si el jugador colapsa o queda aplastado contra la plataforma para teletransportarlo y dañarlo
         CheckCollapsedPlayer(movementStep);
-
-        // Movemos primero al jugador para evitar que pierda la detección de la plataforma
-        HandlePlayerRider(movementStep);
 
         // Comprobamos si la plataforma ha llegado a su punto de destino
         if (Vector2.Distance(nextPos, target) <= 0.001f)
@@ -168,11 +171,15 @@ public class MoveCollision : MonoBehaviour
             {
                 body.position = tpPlayerPoint.position;
 
-                // Obtenemos las estadísticas del jugador desde su propio GameObject para aplicar el daño correctamente
-                CharacterStats playerstats = body.GetComponent<CharacterStats>();
-                if (playerstats != null)
+                // Aplicamos daño solo si está activado en el Inspector
+                if (enableDamage)
                 {
-                    playerstats.TakeDamage(Damage);
+                    // Obtenemos las estadísticas del jugador desde su propio GameObject para aplicar el daño correctamente
+                    CharacterStats playerstats = body.GetComponent<CharacterStats>();
+                    if (playerstats != null)
+                    {
+                        playerstats.TakeDamage(Damage);
+                    }
                 }
             }
         }
@@ -192,8 +199,8 @@ public class MoveCollision : MonoBehaviour
             // Guardamos el nuevo jugador que está encima de la plataforma
             currentRider = playerOnTop;
 
-            // Guardamos la gravedad original del nuevo jugador
-            if (currentRider != null) originalGravity = currentRider.gravityScale;
+            // Guardamos la gravedad original del nuevo jugador (solo si es válida)
+            if (currentRider != null && currentRider.gravityScale > 0f) originalGravity = currentRider.gravityScale;
         }
 
         // Comprobamos si hay un jugador encima para moverlo junto a la plataforma
@@ -204,11 +211,15 @@ public class MoveCollision : MonoBehaviour
             {
                 currentRider.position = tpPlayerPoint.position;
 
-                // Obtenemos las estadísticas del jugador desde su propio GameObject para aplicar el daño correctamente
-                CharacterStats playerstats = currentRider.GetComponent<CharacterStats>();
-                if (playerstats != null)
+                // Aplicamos daño solo si está activado en el Inspector
+                if (enableDamage)
                 {
-                    playerstats.TakeDamage(Damage);
+                    // Obtenemos las estadísticas del jugador desde su propio GameObject para aplicar el daño correctamente
+                    CharacterStats playerstats = currentRider.GetComponent<CharacterStats>();
+                    if (playerstats != null)
+                    {
+                        playerstats.TakeDamage(Damage);
+                    }
                 }
 
                 return;
@@ -218,19 +229,12 @@ public class MoveCollision : MonoBehaviour
             if (movementStep != Vector2.zero)
                 currentRider.position += movementStep;
 
+            // La gravedad se queda activa para que el jugador se asiente sobre la plataforma.
             // Comprobamos si el jugador está saltando mediante su velocidad vertical
             if (currentRider.linearVelocity.y > 0.5f)
             {
                 // Restauramos la gravedad original del jugador mientras salta
                 currentRider.gravityScale = originalGravity;
-            }
-            else
-            {
-                // Anulamos la gravedad del jugador para evitar vibraciones sobre la plataforma
-                currentRider.gravityScale = 0f;
-
-                // Eliminamos su velocidad vertical para evitar movimientos no deseados
-                currentRider.linearVelocity = new Vector2(currentRider.linearVelocity.x, 0f);
             }
         }
     }
@@ -251,7 +255,7 @@ public class MoveCollision : MonoBehaviour
         ColliderDistance2D platformContact = platformCol.Distance(playerCol);
 
         if (platformContact.distance > 0.05f ||
-            Vector2.Dot(platformContact.normal, direction) < 0.5f)
+            Vector2.Dot(-platformContact.normal, direction) < 0.5f)
         {
             return false;
         }

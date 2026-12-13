@@ -10,6 +10,7 @@ public class SceneExit : MonoBehaviour
     {
         if (!collision.CompareTag("Player"))
             return;
+        //collision.gameObject.GetComponent<>().
 
         ChangeSceneManager.Instance.ChangeScene(destinationIndex, destinationSceneExitId);
     }
