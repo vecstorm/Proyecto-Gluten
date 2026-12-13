@@ -287,7 +287,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 3
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -670,7 +670,7 @@ ParticleSystem:
     boxThickness: {x: 0, y: 0, z: 0}
     radiusThickness: 1
     donutRadius: 0.2
-    m_Position: {x: 1, y: 0, z: 0}
+    m_Position: {x: 1, y: 0.5, z: 0}
     m_Rotation: {x: 0, y: 0, z: 0}
     m_Scale: {x: 1, y: 1, z: 1}
     placementMode: 0
@@ -1545,15 +1545,12 @@ ParticleSystem:
     uvChannelMask: -1
     rowMode: 1
     sprites:
-    - sprite: {fileID: 895903383, guid: ac4247bf4c4c7784c830c3a734fa272a, type: 3}
-    - sprite: {fileID: -2217949597323951281, guid: ac4247bf4c4c7784c830c3a734fa272a, type: 3}
-    - sprite: {fileID: -578468430, guid: ac4247bf4c4c7784c830c3a734fa272a, type: 3}
-    - sprite: {fileID: -2017615511, guid: ac4247bf4c4c7784c830c3a734fa272a, type: 3}
-    - sprite: {fileID: 1735088586, guid: ac4247bf4c4c7784c830c3a734fa272a, type: 3}
-    - sprite: {fileID: -1429706091, guid: ac4247bf4c4c7784c830c3a734fa272a, type: 3}
-    - sprite: {fileID: -69050054, guid: ac4247bf4c4c7784c830c3a734fa272a, type: 3}
-    - sprite: {fileID: 1641438182, guid: ac4247bf4c4c7784c830c3a734fa272a, type: 3}
-    - sprite: {fileID: -2121509748, guid: ac4247bf4c4c7784c830c3a734fa272a, type: 3}
+    - sprite: {fileID: -2541020817322123833, guid: 05331e430c193be40a20c7a572abbeb3, type: 3}
+    - sprite: {fileID: 931058114, guid: 05331e430c193be40a20c7a572abbeb3, type: 3}
+    - sprite: {fileID: 909644918, guid: 05331e430c193be40a20c7a572abbeb3, type: 3}
+    - sprite: {fileID: 527090549, guid: 05331e430c193be40a20c7a572abbeb3, type: 3}
+    - sprite: {fileID: 1573091281, guid: 05331e430c193be40a20c7a572abbeb3, type: 3}
+    - sprite: {fileID: -1934003546, guid: 05331e430c193be40a20c7a572abbeb3, type: 3}
     flipU: 0
     flipV: 0
   VelocityModule:
@@ -4848,7 +4845,7 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 225481bd2d874f645bbcb8238098b997, type: 2}
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -4869,7 +4866,7 @@ ParticleSystemRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 8
   m_MaskInteraction: 0
   m_RenderMode: 0
   m_MeshDistribution: 0

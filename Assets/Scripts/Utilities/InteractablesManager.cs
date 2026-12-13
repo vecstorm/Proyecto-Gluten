@@ -89,7 +89,7 @@ public static class InteractablesManager
     public static void ClearAllRegisters()
     {
         doorList = GameSave.data.unlockedIds;
-        keysList = GameSave.data.keyIds;
+        //keysList = GameSave.data.keyIds;
         upgradesList = GameSave.data.upgradesIds;
         upgradeTokens = GameSave.data.availableUpgrades;
         pendingAttackUpgrades = GameSave.data.pendingAttackUpgrades;

@@ -216,7 +216,7 @@ public class PlayerCombat : MonoBehaviour
                 ParticleManager.SpawnParticles(
                     "SlashEffect",
                     particlePosition,
-                    -facingDirection
+                    facingDirection
                 );
 
                 slashEffectsSpawned = true;
