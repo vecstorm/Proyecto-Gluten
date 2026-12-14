@@ -170962,6 +170962,88 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1034522108180695280, guid: afa4ae2fa61621f4089d063fad460298, type: 3}
   m_PrefabInstance: {fileID: 1459017305}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1459686682
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1854949146}
+    m_Modifications:
+    - target: {fileID: 10366135112289129, guid: aad409ed638b08241bb2d62c397ddb60, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -699.43
+      objectReference: {fileID: 0}
+    - target: {fileID: 10366135112289129, guid: aad409ed638b08241bb2d62c397ddb60, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -714.87
+      objectReference: {fileID: 0}
+    - target: {fileID: 10366135112289129, guid: aad409ed638b08241bb2d62c397ddb60, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 10366135112289129, guid: aad409ed638b08241bb2d62c397ddb60, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 10366135112289129, guid: aad409ed638b08241bb2d62c397ddb60, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 10366135112289129, guid: aad409ed638b08241bb2d62c397ddb60, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 10366135112289129, guid: aad409ed638b08241bb2d62c397ddb60, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 10366135112289129, guid: aad409ed638b08241bb2d62c397ddb60, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 10366135112289129, guid: aad409ed638b08241bb2d62c397ddb60, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 10366135112289129, guid: aad409ed638b08241bb2d62c397ddb60, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 20275634126978522, guid: aad409ed638b08241bb2d62c397ddb60, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.06
+      objectReference: {fileID: 0}
+    - target: {fileID: 4849318586125038213, guid: aad409ed638b08241bb2d62c397ddb60, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 11.559999
+      objectReference: {fileID: 0}
+    - target: {fileID: 5905230485862989506, guid: aad409ed638b08241bb2d62c397ddb60, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -3.23
+      objectReference: {fileID: 0}
+    - target: {fileID: 5905230485862989506, guid: aad409ed638b08241bb2d62c397ddb60, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.95
+      objectReference: {fileID: 0}
+    - target: {fileID: 6981708678488850359, guid: aad409ed638b08241bb2d62c397ddb60, type: 3}
+      propertyPath: m_Name
+      value: Plataforma (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8864403025044451203, guid: aad409ed638b08241bb2d62c397ddb60, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -5.32
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: aad409ed638b08241bb2d62c397ddb60, type: 3}
+--- !u!4 &1459686683 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 10366135112289129, guid: aad409ed638b08241bb2d62c397ddb60, type: 3}
+  m_PrefabInstance: {fileID: 1459686682}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1459723097
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -219397,6 +219479,7 @@ Transform:
   - {fileID: 400741210}
   - {fileID: 149655107}
   - {fileID: 1392785256}
+  - {fileID: 1459686683}
   m_Father: {fileID: 1546670243}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1855341049
